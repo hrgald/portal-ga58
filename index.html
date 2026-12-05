@@ -4577,6 +4577,35 @@
         fotoUrl = await uploadToBucket('asset-so-photos', file);
       }
 
+      // Pastikan kode_qr sudah ada di tabel master assets di Supabase agar tidak gagal foreign key 23503
+      const existingDbAssets = await sbRequest(`/rest/v1/assets?select=kode_qr&kode_qr=eq.${encodeURIComponent(kodeQr)}`);
+      if (!Array.isArray(existingDbAssets) || existingDbAssets.length === 0) {
+        const masterToInsert = asset || {
+          kode_qr: kodeQr,
+          nama_aset: `Aset ${kodeQr}`,
+          kategori: 'Equipment',
+          outlet_terdaftar: outletScan,
+          kondisi_terkini: kondisiScan,
+          status_aset: 'Aktif',
+          garansi_berakhir: null,
+          foto_url: null
+        };
+        await sbRequest('/rest/v1/assets', {
+          method: 'POST',
+          headers: { 'Prefer': 'resolution=ignore-duplicates' },
+          body: JSON.stringify({
+            kode_qr: masterToInsert.kode_qr,
+            nama_aset: masterToInsert.nama_aset,
+            kategori: masterToInsert.kategori || 'Equipment',
+            outlet_terdaftar: masterToInsert.outlet_terdaftar || outletScan,
+            kondisi_terkini: masterToInsert.kondisi_terkini || kondisiScan,
+            status_aset: masterToInsert.status_aset || 'Aktif',
+            garansi_berakhir: masterToInsert.garansi_berakhir || null,
+            foto_url: masterToInsert.foto_url || null
+          })
+        });
+      }
+
       const bedaLokasi = asset && asset.outlet_terdaftar !== outletScan;
       await sbRequest('/rest/v1/stock_opname_scans', {
         method: 'POST',
