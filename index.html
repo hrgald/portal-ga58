@@ -650,7 +650,7 @@
       font-size: 13px;
       font-weight: 600;
       box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-      z-index: 100;
+      z-index: 9999;
       display: none;
       border-left: 4px solid var(--gold);
       max-width: 440px;
@@ -669,6 +669,35 @@
       .menu-toggle { display: inline-flex; }
       .hero-graphic { display: none; }
       .form-grid { grid-template-columns: 1fr; }
+      .topbar {
+        height: auto;
+        min-height: var(--topbar-h);
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .topbar-left { gap: 8px; flex: 1 1 100%; justify-content: space-between; }
+      .page-title-top { font-size: 15px; }
+      .role-switcher { padding: 3px; gap: 2px; }
+      .role-btn { padding: 5px 10px; font-size: 11px; }
+      .topbar-right { width: 100%; justify-content: space-between; gap: 6px; }
+      .db-status-pill { font-size: 10.5px; padding: 4px 8px; }
+      .notif-pill { font-size: 11px; padding: 5px 9px; }
+      .content { padding: 12px 12px 68px; }
+      .hero-strip { padding: 12px 14px; margin-bottom: 12px; }
+      .hero-text h1 { font-size: 17px; flex-wrap: wrap; }
+      .card { padding: 13px 14px; }
+      .card-header { flex-wrap: wrap; gap: 6px; }
+      .card-title { font-size: 14px; flex-wrap: wrap; }
+      .toast {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        max-width: none;
+        width: auto;
+        font-size: 12px;
+        z-index: 9999;
+      }
     }
   </style>
 </head>
@@ -895,12 +924,29 @@
     { id: 'Riwayat Pengajuan', label: 'Riwayat Pengajuan', icon: '📋' }
   ];
 
+  let lastActionNotice = "";
+
   function showToast(msg) {
+    lastActionNotice = msg || "";
     const t = document.getElementById('toastBox');
-    t.textContent = msg;
-    t.style.display = 'block';
-    clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 4200);
+    if (t) {
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 5500);
+    }
+    const noticeBox = document.getElementById('soActionNoticeBox');
+    if (noticeBox && msg) {
+      const isErr = msg.toLowerCase().includes('gagal') || msg.includes('⚠️') || msg.includes('🔒') || msg.includes('error');
+      noticeBox.innerHTML = `
+        <div style="padding:10px 12px; border-radius:10px; font-size:12px; font-weight:700; word-break:break-word;
+          background:${isErr ? 'var(--red-soft)' : 'var(--green-soft)'};
+          color:${isErr ? 'var(--red-dark)' : 'var(--green)'};
+          border:1px solid ${isErr ? '#F7C6C2' : '#9AE6B4'};">
+          ${msg}
+        </div>
+      `;
+    }
   }
 
   function setDbStatus(ok, label) {
@@ -3423,6 +3469,9 @@
               <button type="button" class="btn btn-primary" id="btnSubmitQR" ${(isSubmitting || !canUserScanToday) ? 'disabled' : ''} onclick="submitQRScanSupabase()">
                 ${isSubmitting ? '⏳ Menyimpan...' : (canUserScanToday ? '🔍 Simpan Hasil Scan QR ke Supabase' : '🔒 Terkunci (Butuh ACC GA)')}
               </button>
+              <div id="soActionNoticeBox" style="margin-top:8px;">
+                ${lastActionNotice ? `<div style="padding:10px 12px; border-radius:10px; font-size:12px; font-weight:700; word-break:break-word; background:var(--cream-bg); border:1px solid var(--border);">${lastActionNotice}</div>` : ''}
+              </div>
             </div>
           </div>
         </div>
