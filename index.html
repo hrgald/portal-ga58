@@ -665,25 +665,39 @@
     @media (max-width: 768px) {
       .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
-      .main-wrap { margin-left: 0; }
+      .main-wrap { margin-left: 0; width: 100%; }
       .menu-toggle { display: inline-flex; }
       .hero-graphic { display: none; }
       .form-grid { grid-template-columns: 1fr; }
       .topbar {
         height: auto;
-        min-height: var(--topbar-h);
+        min-height: 0;
         padding: 8px 12px;
-        flex-wrap: wrap;
-        gap: 8px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
       }
-      .topbar-left { gap: 8px; flex: 1 1 100%; justify-content: space-between; }
-      .page-title-top { font-size: 15px; }
-      .role-switcher { padding: 3px; gap: 2px; }
-      .role-btn { padding: 5px 10px; font-size: 11px; }
-      .topbar-right { width: 100%; justify-content: space-between; gap: 6px; }
-      .db-status-pill { font-size: 10.5px; padding: 4px 8px; }
-      .notif-pill { font-size: 11px; padding: 5px 9px; }
-      .content { padding: 12px 12px 68px; }
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+      }
+      .page-title-top { font-size: 15px; white-space: nowrap; }
+      .role-switcher { padding: 3px; gap: 2px; flex-shrink: 0; }
+      .role-btn { padding: 5px 9px; font-size: 11px; white-space: nowrap; }
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+        width: 100%;
+      }
+      .db-status-pill { font-size: 11px; padding: 4px 9px; white-space: nowrap; }
+      .notif-pill { font-size: 11px; padding: 5px 10px; white-space: nowrap; }
+      .content { padding: 10px 12px 72px; }
       .hero-strip { padding: 12px 14px; margin-bottom: 12px; }
       .hero-text h1 { font-size: 17px; flex-wrap: wrap; }
       .card { padding: 13px 14px; }
@@ -787,6 +801,7 @@
         </div>
       </section>
 
+      <div id="globalNoticeBanner" style="margin-bottom:12px;"></div>
       <div id="moduleViewport"></div>
     </main>
   </div>
@@ -933,20 +948,21 @@
       t.textContent = msg;
       t.style.display = 'block';
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 5500);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 6000);
     }
+    const isErr = msg && (msg.toLowerCase().includes('gagal') || msg.includes('⚠️') || msg.includes('🔒') || msg.includes('error'));
+    const cardHtml = msg ? `
+      <div style="padding:10px 12px; border-radius:10px; font-size:12px; font-weight:700; word-break:break-word;
+        background:${isErr ? 'var(--red-soft)' : 'var(--green-soft)'};
+        color:${isErr ? 'var(--red-dark)' : 'var(--green)'};
+        border:1px solid ${isErr ? '#F7C6C2' : '#9AE6B4'};">
+        ${msg}
+      </div>
+    ` : '';
     const noticeBox = document.getElementById('soActionNoticeBox');
-    if (noticeBox && msg) {
-      const isErr = msg.toLowerCase().includes('gagal') || msg.includes('⚠️') || msg.includes('🔒') || msg.includes('error');
-      noticeBox.innerHTML = `
-        <div style="padding:10px 12px; border-radius:10px; font-size:12px; font-weight:700; word-break:break-word;
-          background:${isErr ? 'var(--red-soft)' : 'var(--green-soft)'};
-          color:${isErr ? 'var(--red-dark)' : 'var(--green)'};
-          border:1px solid ${isErr ? '#F7C6C2' : '#9AE6B4'};">
-          ${msg}
-        </div>
-      `;
-    }
+    if (noticeBox) noticeBox.innerHTML = cardHtml;
+    const topBanner = document.getElementById('globalNoticeBanner');
+    if (topBanner) topBanner.innerHTML = cardHtml;
   }
 
   function setDbStatus(ok, label) {
