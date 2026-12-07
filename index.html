@@ -2516,6 +2516,54 @@
     renderCurrentView();
   }
 
+  async function addVehicleSupabase() {
+    await runGuardedAction(async () => {
+      const plat = (document.getElementById('addVehPlat')?.value || '').trim().toUpperCase();
+      const namaUnit = (document.getElementById('addVehNama')?.value || '').trim();
+      const lokasiBase = (document.getElementById('addVehBase')?.value || 'Head Office 58').trim();
+      const kmAwal = Math.max(0, parseInt(document.getElementById('addVehKm')?.value, 10) || 0);
+      const statusAwal = (document.getElementById('addVehStatus')?.value || 'Tersedia').trim();
+      const tglServis = (document.getElementById('addVehServis')?.value || '').trim() || null;
+      const tglKir = (document.getElementById('addVehKir')?.value || '').trim() || null;
+      const tglStnk = (document.getElementById('addVehStnk')?.value || '').trim() || null;
+
+      if (!plat || !namaUnit) {
+        showToast("Silakan isi Plat Nomor dan Nama Unit kendaraan terlebih dahulu.");
+        return;
+      }
+
+      const payload = {
+        plat_nomor: plat,
+        nama_unit: namaUnit,
+        lokasi_base: lokasiBase,
+        km_terkini: kmAwal,
+        status: statusAwal,
+        servis_berikutnya: tglServis,
+        kir_jatuh_tempo: tglKir,
+        stnk_jatuh_tempo: tglStnk
+      };
+
+      await sbRequest('/rest/v1/vehicles', {
+        method: 'POST',
+        headers: { 'Prefer': 'resolution=merge-duplicates' },
+        body: JSON.stringify(payload)
+      });
+
+      await syncAllFromSupabase(false);
+      showToast(`✅ Kendaraan ${plat} (${namaUnit}) berhasil ditambahkan ke Supabase!`);
+    });
+  }
+
+  function toggleAddVehicleBox() {
+    const box = document.getElementById('addVehicleFormCard');
+    if (!box) return;
+    const isHidden = box.style.display === 'none';
+    box.style.display = isHidden ? 'block' : 'none';
+    if (isHidden) {
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
   async function saveVehicleMaintenanceSupabase() {
     await runGuardedAction(async () => {
       const plat = (document.getElementById('mntPlat')?.value || '').trim();
@@ -3992,10 +4040,68 @@
     }
 
     return gaKendTabBar + `
+      <div class="card" style="margin-bottom:16px;" id="addVehicleFormCard">
+        <div class="card-header">
+          <div class="card-title">➕ Tambah Kendaraan Baru</div>
+          <span class="badge badge-green">Langsung ke Supabase</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Plat Nomor</label>
+            <input type="text" id="addVehPlat" placeholder="Contoh: L 1234 AB" />
+          </div>
+          <div class="form-group">
+            <label>Nama / Tipe Unit</label>
+            <input type="text" id="addVehNama" placeholder="Contoh: Daihatsu Gran Max Box" />
+          </div>
+          <div class="form-group">
+            <label>Lokasi Base / Outlet</label>
+            <select id="addVehBase">
+              <option value="Head Office 58">Head Office 58</option>
+              <option value="Outlet Barata">Outlet Barata</option>
+              <option value="Outlet Manyar">Outlet Manyar</option>
+              <option value="Outlet Wiyung">Outlet Wiyung</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Kilometer Awal (KM)</label>
+            <input type="number" id="addVehKm" value="0" min="0" />
+          </div>
+          <div class="form-group">
+            <label>Status Awal</label>
+            <select id="addVehStatus">
+              <option value="Tersedia">Tersedia</option>
+              <option value="Servis / Bengkel">Servis / Bengkel</option>
+              <option value="Dipakai">Dipakai</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Jadwal Servis Berikutnya (Opsional)</label>
+            <input type="date" id="addVehServis" />
+          </div>
+          <div class="form-group">
+            <label>Jatuh Tempo Uji KIR (Opsional)</label>
+            <input type="date" id="addVehKir" />
+          </div>
+          <div class="form-group">
+            <label>Jatuh Tempo STNK (Opsional)</label>
+            <input type="date" id="addVehStnk" />
+          </div>
+          <div class="form-group full">
+            <button type="button" class="btn btn-primary" id="btnAddVehicle" ${isSubmitting ? 'disabled' : ''} onclick="addVehicleSupabase()">
+              ${isSubmitting ? '⏳ Menyimpan...' : '➕ Tambah Kendaraan'}
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div class="card" style="margin-bottom:16px;">
         <div class="card-header">
           <div class="card-title">🚐 Armada & Kilometer Mutakhir (Sinkron Jadwal)</div>
-          <span class="badge badge-gold">KM Mengikuti Peminjam Terakhir Harian</span>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold btn-sm" onclick="toggleAddVehicleBox()">➕ Tambah Kendaraan</button>
+            <span class="badge badge-gold">KM Mengikuti Peminjam Terakhir Harian</span>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
