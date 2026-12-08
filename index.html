@@ -10,6 +10,7 @@
       --primary: #7a1c1c;
       --primary-dark: #571212;
       --gold: #c8963e;
+      --gold-light: #fef3c7;
       --bg: #f6f4f0;
       --card: #ffffff;
       --text: #1f2937;
@@ -34,11 +35,10 @@
       display: none !important;
     }
 
-    /* Header */
     .topbar {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 18px 24px;
+      padding: 16px 24px;
       border-bottom: 3px solid var(--gold);
       display: flex;
       justify-content: space-between;
@@ -54,14 +54,14 @@
     }
 
     .topbar p {
-      margin: 4px 0 0;
+      margin: 3px 0 0;
       font-size: 13px;
       color: #f3e8d2;
     }
 
     .container {
-      max-width: 1020px;
-      margin: 28px auto;
+      max-width: 1160px;
+      margin: 24px auto;
       padding: 0 16px;
     }
 
@@ -69,9 +69,9 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .auth-box {
@@ -82,7 +82,7 @@
     .tabs {
       display: flex;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
     }
@@ -104,38 +104,91 @@
       border-color: var(--primary);
     }
 
+    .module-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .mod-btn {
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .mod-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-box {
+      background: #faf8f5;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-top: 4px;
+    }
+
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .form-group label {
       display: block;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .form-group input,
-    .form-group select {
+    .form-group select,
+    .form-group textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border: 1px solid #d1d5db;
       border-radius: 8px;
       font-size: 14px;
     }
 
-    .form-group input:focus,
-    .form-group select:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
     .btn {
-      padding: 10px 16px;
+      padding: 9px 15px;
       border: none;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -146,45 +199,40 @@
     .btn-primary {
       background: var(--primary);
       color: #fff;
-      width: 100%;
     }
 
     .btn-primary:hover {
       background: var(--primary-dark);
     }
 
+    .btn-full {
+      width: 100%;
+    }
+
     .btn-acc {
       background: var(--success);
       color: #fff;
-      padding: 6px 14px;
-      font-size: 13px;
-    }
-
-    .btn-acc:hover {
-      background: #166534;
+      padding: 6px 12px;
+      font-size: 12px;
     }
 
     .btn-outline {
       background: #fff;
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      font-size: 13px;
     }
 
     .btn-logout {
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 8px 14px;
-      font-size: 13px;
     }
 
     .alert {
       padding: 10px 12px;
       border-radius: 8px;
       font-size: 13px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .alert-error {
@@ -206,11 +254,11 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     th, td {
-      padding: 11px 12px;
+      padding: 10px 12px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
@@ -225,7 +273,7 @@
       display: inline-block;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
     }
 
@@ -240,12 +288,12 @@
     }
 
     .badge-role {
-      background: #fef3c7;
+      background: var(--gold-light);
       color: var(--primary-dark);
       border: 1px solid var(--gold);
+      padding: 4px 10px;
     }
 
-    /* Modal Wajib Ganti Password */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -265,17 +313,6 @@
       padding: 24px;
       box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
     }
-
-    .modal-card h3 {
-      margin: 0 0 8px;
-      color: var(--primary);
-    }
-
-    .modal-card p {
-      margin: 0 0 16px;
-      font-size: 13px;
-      color: var(--muted);
-    }
   </style>
 </head>
 <body>
@@ -284,9 +321,10 @@
   <header class="topbar">
     <div>
       <h1>GA MANAGEMENT SYSTEM • MAPAN GROUP</h1>
-      <p id="header-subtitle">Portal Layanan & Administrasi General Affair</p>
+      <p>Portal Layanan & Administrasi General Affair</p>
     </div>
-    <div id="topbar-actions" class="hidden">
+    <div id="topbar-actions" class="hidden" style="display:flex; gap:10px; align-items:center;">
+      <span id="topbar-user-info" style="font-size:13px;"></span>
       <button type="button" class="btn btn-logout" onclick="logoutAkun()">Keluar</button>
     </div>
   </header>
@@ -299,7 +337,6 @@
         <button type="button" id="tab-request-btn" class="tab-btn" onclick="switchAuthTab('request')">Ajukan Akun Baru</button>
       </div>
 
-      <!-- FORM LOGIN -->
       <form id="login-form" onsubmit="handleLogin(event)">
         <div class="form-group">
           <label for="login-nik">ID Karyawan</label>
@@ -309,11 +346,10 @@
           <label for="login-password">Password</label>
           <input type="password" id="login-password" placeholder="Masukkan password Anda" required />
         </div>
-        <button type="submit" id="btn-login-submit" class="btn btn-primary">Masuk ke Sistem</button>
+        <button type="submit" id="btn-login-submit" class="btn btn-primary btn-full">Masuk ke Sistem</button>
         <div id="login-msg" class="alert hidden"></div>
       </form>
 
-      <!-- FORM PENGAJUAN AKUN -->
       <form id="request-form" class="hidden" onsubmit="handleAccountRequest(event)">
         <div class="form-group">
           <label for="req-nik">ID Karyawan</label>
@@ -327,36 +363,287 @@
           <label for="req-dept">Lokasi Kerja / Divisi</label>
           <input type="text" id="req-dept" placeholder="Contoh: General Affair / Mie Mapan Kediri" required />
         </div>
-        <button type="submit" id="btn-req-submit" class="btn btn-primary">Kirim Pengajuan Akun</button>
+        <button type="submit" id="btn-req-submit" class="btn btn-primary btn-full">Kirim Pengajuan Akun</button>
         <div id="req-msg" class="alert hidden"></div>
       </form>
     </div>
   </main>
 
-  <!-- HALAMAN DASHBOARD SETELAH LOGIN -->
+  <!-- DASHBOARD UTAMA 6 MODUL -->
   <section id="dashboard-section" class="container hidden">
+    <!-- KARTU PROFIL & ROLE -->
     <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
       <div>
-        <h2 id="welcome-title" style="margin:0 0 6px; color:var(--primary);">Selamat Datang</h2>
-        <div id="welcome-meta" style="font-size:14px; color:var(--muted);"></div>
+        <h2 id="welcome-title" style="margin:0 0 4px; color:var(--primary);">Selamat Datang</h2>
+        <div id="welcome-meta" style="font-size:13.5px; color:var(--muted);"></div>
       </div>
-      <div style="display:flex; gap:8px; align-items:center;">
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
         <span id="role-badge" class="badge badge-role">USER</span>
-        <button type="button" class="btn btn-outline" onclick="muatDaftarPengajuan()">↻ Muat Ulang</button>
+        <button type="button" class="btn btn-outline" onclick="refreshActiveView()">↻ Muat Ulang</button>
       </div>
     </div>
 
-    <!-- PANEL ADMIN / SUPER ADMIN: DAFTAR PENGAJUAN AKUN -->
-    <div id="admin-requests-panel" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+    <!-- NAVIGASI 6 MODUL OPERASIONAL -->
+    <nav id="module-nav" class="module-nav">
+      <button type="button" class="mod-btn active" data-mod="kendaraan" onclick="switchModule('kendaraan')">1. Kendaraan</button>
+      <button type="button" class="mod-btn" data-mod="inventaris" onclick="switchModule('inventaris')">2. Inventaris</button>
+      <button type="button" class="mod-btn" data-mod="aset" onclick="switchModule('aset')">3. Aset & Stock Opname</button>
+      <button type="button" class="mod-btn" data-mod="garansi" onclick="switchModule('garansi')">4. Garansi</button>
+      <button type="button" class="mod-btn" data-mod="perencanaan" onclick="switchModule('perencanaan')">5. Perencanaan Kerja</button>
+      <button type="button" class="mod-btn" data-mod="kinerja" onclick="switchModule('kinerja')">6. Laporan Kinerja</button>
+      <button type="button" class="mod-btn hidden" id="nav-akun-btn" data-mod="akun" onclick="switchModule('akun')">Persetujuan Akun</button>
+    </nav>
+
+    <!-- MODUL 1: KENDARAAN (KIR, STNK, SERVICE, BOOKING) -->
+    <div id="mod-kendaraan" class="card module-panel">
+      <h3 style="margin:0 0 6px;">1. Manajemen Kendaraan (KIR, STNK, Servis & Booking)</h3>
+      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
+        Pengajuan pemakaian unit dan pemantauan jatuh tempo STNK, KIR, serta servis berkala.
+      </p>
+
+      <div class="grid-2">
+        <form onsubmit="submitVehicleBooking(event)" style="border:1px solid var(--border); border-radius:10px; padding:14px;">
+          <h4 style="margin:0 0 10px;">Form Booking Kendaraan</h4>
+          <div class="form-group">
+            <label for="book-date">Tanggal Pakai</label>
+            <input type="date" id="book-date" required />
+          </div>
+          <div class="form-group">
+            <label for="book-unit">Unit Kendaraan</label>
+            <input type="text" id="book-unit" placeholder="Contoh: Daihatsu Gran Max / Operasional" required />
+          </div>
+          <div class="form-group">
+            <label for="book-dest">Tujuan & Keperluan</label>
+            <input type="text" id="book-dest" placeholder="Contoh: Kunjungan Outlet / Pengiriman" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Ajukan Booking</button>
+          <div id="book-msg" class="alert hidden"></div>
+        </form>
+
         <div>
-          <h3 style="margin:0 0 4px;">Daftar Pengajuan Akun Karyawan (<code>ga_account_requests</code>)</h3>
-          <p style="margin:0; font-size:13px; color:var(--muted);">
-            Klik <strong>ACC</strong> pada pengajuan <em>pending</em> untuk menyetujui pengajuan dan menyinkronkan profil pengguna.
-          </p>
+          <h4 style="margin:0 0 10px;">Daftar Unit & Jadwal Booking</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Unit / Pemohon</th>
+                  <th>Tanggal / Keperluan</th>
+                  <th>Status</th>
+                  <th id="th-book-aksi" class="hidden">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-vehicles">
+                <tr><td colspan="4">Memuat data kendaraan...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
+    </div>
 
+    <!-- MODUL 2: INVENTARIS (ATK, SERAGAM, NON-ASET) -->
+    <div id="mod-inventaris" class="card module-panel hidden">
+      <h3 style="margin:0 0 6px;">2. Manajemen Inventaris (ATK, Seragam & Barang Non-Aset)</h3>
+      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
+        Ajukan kebutuhan barang operasional dan pantau stok / status pengajuan.
+      </p>
+
+      <div class="grid-2">
+        <form onsubmit="submitInventoryRequest(event)" style="border:1px solid var(--border); border-radius:10px; padding:14px;">
+          <h4 style="margin:0 0 10px;">Form Pengajuan Barang</h4>
+          <div class="form-group">
+            <label for="inv-category">Kategori</label>
+            <select id="inv-category">
+              <option value="ATK">ATK</option>
+              <option value="Seragam">Seragam</option>
+              <option value="Barang Non-Aset">Barang Non-Aset</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inv-item">Nama Barang & Ukuran/Keterangan</label>
+            <input type="text" id="inv-item" placeholder="Contoh: Kertas Struk Thermal / Seragam L" required />
+          </div>
+          <div class="form-group">
+            <label for="inv-qty">Jumlah</label>
+            <input type="number" id="inv-qty" min="1" value="1" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Kirim Pengajuan Barang</button>
+          <div id="inv-msg" class="alert hidden"></div>
+        </form>
+
+        <div>
+          <h4 style="margin:0 0 10px;">Riwayat Pengajuan Barang</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Barang</th>
+                  <th>Jumlah</th>
+                  <th>Status</th>
+                  <th id="th-inv-aksi" class="hidden">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-inventory">
+                <tr><td colspan="4">Memuat data inventaris...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODUL 3: ASET (STOCK OPNAME & MUTASI) -->
+    <div id="mod-aset" class="card module-panel hidden">
+      <h3 style="margin:0 0 6px;">3. Manajemen Aset (Stock Opname & Mutasi)</h3>
+      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
+        Pencatatan hasil pengecekan fisik aset (Stock Opname) dan mutasi lokasi/PIC.
+      </p>
+
+      <form onsubmit="submitStockOpname(event)" class="grid-3" style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px;">
+        <div class="form-group" style="margin:0;">
+          <label for="so-code">Kode / Nama Aset</label>
+          <input type="text" id="so-code" placeholder="Contoh: AST-58-001 • POS Kasir" required />
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label for="so-location">Lokasi / Outlet</label>
+          <input type="text" id="so-location" placeholder="Contoh: Mie Mapan Kediri" required />
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label for="so-condition">Kondisi Fisik</label>
+          <select id="so-condition">
+            <option value="Baik">Baik</option>
+            <option value="Rusak Ringan">Rusak Ringan</option>
+            <option value="Rusak Berat">Rusak Berat</option>
+            <option value="Mutasi">Mutasi</option>
+          </select>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <button type="submit" class="btn btn-primary">Simpan Stock Opname / Mutasi</button>
+          <span id="so-msg" class="alert hidden" style="margin-left:10px;"></span>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aset</th>
+              <th>Lokasi</th>
+              <th>Kondisi</th>
+              <th>Pemeriksa</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-assets">
+            <tr><td colspan="4">Memuat data aset & stock opname...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MODUL 4: MANAJEMEN GARANSI -->
+    <div id="mod-garansi" class="card module-panel hidden">
+      <h3 style="margin:0 0 6px;">4. Manajemen Garansi</h3>
+      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
+        Daftar masa berlaku garansi peralatan/aset dan status klaim vendor.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item / Aset</th>
+              <th>Vendor</th>
+              <th>Masa Garansi Berakhir</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-warranties">
+            <tr>
+              <td>POS Kasir Touchscreen</td>
+              <td>Vendor POS Resmi</td>
+              <td>2027-06-30</td>
+              <td><span class="badge badge-approved">Aktif</span></td>
+            </tr>
+            <tr>
+              <td>Chiller Showcase Outlet</td>
+              <td>Service Center Pendingin</td>
+              <td>2027-03-15</td>
+              <td><span class="badge badge-approved">Aktif</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MODUL 5: PERENCANAAN KERJA -->
+    <div id="mod-perencanaan" class="card module-panel hidden">
+      <h3 style="margin:0 0 6px;">5. Perencanaan Kerja Tim GA</h3>
+      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
+        Rencana program kerja, perawatan rutin, dan jadwal eksekusi General Affair.
+      </p>
+
+      <form id="plan-form" onsubmit="submitWorkPlan(event)" class="grid-3 admin-only-block" style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px;">
+        <div class="form-group" style="margin:0;">
+          <label for="plan-title">Nama Program / Rencana</label>
+          <input type="text" id="plan-title" placeholder="Contoh: Stock Opname Bulanan Outlet" required />
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label for="plan-pic">PIC GA</label>
+          <input type="text" id="plan-pic" placeholder="Nama penanggung jawab" required />
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label for="plan-date">Target Tanggal</label>
+          <input type="date" id="plan-date" required />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <button type="submit" class="btn btn-primary">Tambah Rencana Kerja</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Program Kerja</th>
+              <th>PIC</th>
+              <th>Target</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-plans">
+            <tr><td colspan="4">Memuat perencanaan kerja...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MODUL 6: LAPORAN KINERJA -->
+    <div id="mod-kinerja" class="card module-panel hidden">
+      <h3 style="margin:0 0 6px;">6. Laporan Kinerja General Affair</h3>
+      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
+        Ringkasan capaian operasional, pemrosesan pengajuan, dan keterlaksanaan program kerja.
+      </p>
+      <div class="grid-3">
+        <div class="stat-box">
+          <div class="stat-label">Pengajuan Akun Diproses</div>
+          <div id="kpi-requests-count" class="stat-val">-</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Aktivitas Kendaraan & Barang</div>
+          <div id="kpi-ops-count" class="stat-val">-</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Rencana Kerja Tercatat</div>
+          <div id="kpi-plans-count" class="stat-val">-</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL PERSETUJUAN AKUN (KHUSUS ADMIN_GA & SUPER_ADMIN) -->
+    <div id="mod-akun" class="card module-panel hidden">
+      <h3 style="margin:0 0 4px;">Daftar Pengajuan Akun Karyawan (<code>ga_account_requests</code>)</h3>
+      <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
+        Klik <strong>ACC</strong> pada pengajuan <em>pending</em> untuk menyetujui pengajuan dan menyinkronkan profil pengguna.
+      </p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -369,28 +656,20 @@
             </tr>
           </thead>
           <tbody id="tbody-account-requests">
-            <tr>
-              <td colspan="5">Memuat data pengajuan...</td>
-            </tr>
+            <tr><td colspan="5">Memuat data pengajuan...</td></tr>
           </tbody>
         </table>
       </div>
     </div>
-
-    <!-- PANEL PENGGUNA BIASA -->
-    <div id="user-portal-panel" class="card">
-      <h3 style="margin:0 0 8px;">Portal Layanan Karyawan GA</h3>
-      <p style="margin:0; font-size:14px; color:var(--muted);">
-        Akun Anda aktif dan terhubung dengan sistem General Affair Mapan Group.
-      </p>
-    </div>
   </section>
 
-  <!-- MODAL WAJIB GANTI PASSWORD (TERSEMBUNYI SECARA BAWAAN) -->
+  <!-- MODAL WAJIB GANTI PASSWORD -->
   <div id="force-pw-modal" class="modal-backdrop hidden">
     <div class="modal-card">
-      <h3>Wajib Ganti Password</h3>
-      <p>Demi keamanan akun, silakan buat password baru (minimal 6 karakter) sebelum melanjutkan ke dashboard.</p>
+      <h3 style="margin:0 0 8px; color:var(--primary);">Wajib Ganti Password</h3>
+      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
+        Silakan buat password baru (minimal 6 karakter) sebelum melanjutkan ke portal.
+      </p>
       <form onsubmit="handleForceChangePassword(event)">
         <div class="form-group">
           <label for="new-password">Password Baru</label>
@@ -400,7 +679,7 @@
           <label for="confirm-password">Ulangi Password Baru</label>
           <input type="password" id="confirm-password" minlength="6" placeholder="Ketik ulang password baru" required />
         </div>
-        <button type="submit" id="btn-save-new-pw" class="btn btn-primary">Simpan Password Baru</button>
+        <button type="submit" id="btn-save-new-pw" class="btn btn-primary btn-full">Simpan Password Baru</button>
         <div id="force-pw-msg" class="alert hidden"></div>
       </form>
     </div>
@@ -408,7 +687,7 @@
 
   <script>
     // =========================================================
-    // KONFIGURASI SUPABASE PROYEK hdfylnsnqhppppbebfcy
+    // GANTI NILAI SUPABASE_ANON_KEY DENGAN PUBLISHABLE / ANON KEY ANDA
     // =========================================================
     const SUPABASE_URL = 'https://hdfylnsnqhppppbebfcy.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_K4pzNbNtVMl3JAjK008w6Q_ARII7_Bm';
@@ -417,6 +696,13 @@
 
     let currentUser = null;
     let currentProfile = null;
+    let activeModule = 'kendaraan';
+
+    let cacheBookings = [];
+    let cacheInventory = [];
+    let cacheAssets = [];
+    let cachePlans = [];
+    let cacheRequests = [];
 
     function escapeHtml(text) {
       return String(text ?? '')
@@ -440,6 +726,16 @@
       el.textContent = '';
     }
 
+    function isSuperAdminUser() {
+      const role = String(currentProfile?.role || '').toLowerCase();
+      return role === 'super_admin' || String(currentProfile?.employee_nik || '').trim() === '12252';
+    }
+
+    function isAdminGAUser() {
+      const role = String(currentProfile?.role || '').toLowerCase();
+      return isSuperAdminUser() || role === 'admin_ga';
+    }
+
     function switchAuthTab(tab) {
       hideAlert('login-msg');
       hideAlert('req-msg');
@@ -454,34 +750,24 @@
       return `${String(nik).trim().toLowerCase()}@ga-internal.local`;
     }
 
-    // =========================================================
-    // LOGIN MENGGUNAKAN ID KARYAWAN + PASSWORD
-    // =========================================================
     async function handleLogin(e) {
       e.preventDefault();
       hideAlert('login-msg');
-
       const nik = document.getElementById('login-nik').value.trim();
       const password = document.getElementById('login-password').value;
       const btn = document.getElementById('btn-login-submit');
 
-      if (!nik || !password) return;
-
       btn.disabled = true;
       btn.textContent = 'Memeriksa akun...';
-
       try {
-        const email = nikToInternalEmail(nik);
         const { data, error } = await supabaseClient.auth.signInWithPassword({
-          email,
+          email: nikToInternalEmail(nik),
           password,
         });
-
         if (error || !data?.user) {
           showAlert('login-msg', 'ID Karyawan atau password salah: ' + (error?.message || 'Gagal masuk'));
           return;
         }
-
         await loadUserSessionAndProfile(data.user);
       } catch (err) {
         showAlert('login-msg', 'Terjadi kesalahan saat masuk: ' + err.message);
@@ -493,7 +779,6 @@
 
     async function loadUserSessionAndProfile(user) {
       currentUser = user;
-
       const { data: profile, error } = await supabaseClient
         .from('ga_user_profiles')
         .select('*')
@@ -501,54 +786,42 @@
         .maybeSingle();
 
       if (error || !profile) {
-        showAlert(
-          'login-msg',
-          'Akun ditemukan di Auth, tetapi profil belum tersedia di ga_user_profiles.'
-        );
+        showAlert('login-msg', 'Akun ditemukan di Auth, tetapi profil belum tersedia di ga_user_profiles.');
         return;
       }
 
       currentProfile = profile;
-
-      // Tampilkan dashboard
       document.getElementById('auth-section').classList.add('hidden');
       document.getElementById('dashboard-section').classList.remove('hidden');
       document.getElementById('topbar-actions').classList.remove('hidden');
 
       const role = String(profile.role || 'user').toLowerCase();
-      const isSuperAdmin = role === 'super_admin' || String(profile.employee_nik).trim() === '12252';
-      const isAdmin = isSuperAdmin || role === 'admin_ga';
+      const adminMode = isAdminGAUser();
 
       document.getElementById('welcome-title').textContent = `Selamat Datang, ${profile.full_name || profile.employee_nik}`;
       document.getElementById('welcome-meta').textContent =
         `ID Karyawan: ${profile.employee_nik} • Lokasi/Divisi: ${profile.department || '-'}`;
       document.getElementById('role-badge').textContent = role.toUpperCase();
+      document.getElementById('topbar-user-info').textContent = `${profile.employee_nik} (${role})`;
 
-      // Modal wajib ganti password HANYA muncul untuk non-super_admin dengan must_change_password === true
+      document.getElementById('nav-akun-btn').classList.toggle('hidden', !adminMode);
+      document.getElementById('th-book-aksi').classList.toggle('hidden', !adminMode);
+      document.getElementById('th-inv-aksi').classList.toggle('hidden', !adminMode);
+      document.querySelectorAll('.admin-only-block').forEach((el) => el.classList.toggle('hidden', !adminMode));
+
       const forceModal = document.getElementById('force-pw-modal');
-      if (!isSuperAdmin && profile.must_change_password === true) {
+      if (!isSuperAdminUser() && profile.must_change_password === true) {
         forceModal.classList.remove('hidden');
       } else {
         forceModal.classList.add('hidden');
       }
 
-      // Panel antrean pengajuan hanya untuk admin / super_admin
-      const adminPanel = document.getElementById('admin-requests-panel');
-      if (isAdmin) {
-        adminPanel.classList.remove('hidden');
-        await muatDaftarPengajuan();
-      } else {
-        adminPanel.classList.add('hidden');
-      }
+      await refreshActiveView();
     }
 
-    // =========================================================
-    // GANTI PASSWORD WAJIB SAAT PERTAMA KALI LOGIN
-    // =========================================================
     async function handleForceChangePassword(e) {
       e.preventDefault();
       hideAlert('force-pw-msg');
-
       const newPw = document.getElementById('new-password').value.trim();
       const confirmPw = document.getElementById('confirm-password').value.trim();
       const btn = document.getElementById('btn-save-new-pw');
@@ -557,7 +830,6 @@
         showAlert('force-pw-msg', 'Password baru minimal 6 karakter.');
         return;
       }
-
       if (newPw !== confirmPw) {
         showAlert('force-pw-msg', 'Konfirmasi password tidak cocok.');
         return;
@@ -565,21 +837,15 @@
 
       btn.disabled = true;
       btn.textContent = 'Menyimpan...';
-
       try {
         const { error: authErr } = await supabaseClient.auth.updateUser({ password: newPw });
         if (authErr) {
           showAlert('force-pw-msg', 'Gagal memperbarui password: ' + authErr.message);
           return;
         }
-
         if (currentUser?.id) {
-          await supabaseClient
-            .from('ga_user_profiles')
-            .update({ must_change_password: false })
-            .eq('id', currentUser.id);
+          await supabaseClient.from('ga_user_profiles').update({ must_change_password: false }).eq('id', currentUser.id);
         }
-
         document.getElementById('force-pw-modal').classList.add('hidden');
         alert('Password baru berhasil disimpan!');
       } catch (err) {
@@ -590,44 +856,29 @@
       }
     }
 
-    // =========================================================
-    // PENGAJUAN AKUN BARU DARI KARYAWAN
-    // =========================================================
     async function handleAccountRequest(e) {
       e.preventDefault();
       hideAlert('req-msg');
-
       const nik = document.getElementById('req-nik').value.trim();
       const fullName = document.getElementById('req-name').value.trim();
       const dept = document.getElementById('req-dept').value.trim();
       const btn = document.getElementById('btn-req-submit');
 
-      if (!nik || !fullName || !dept) return;
-
       btn.disabled = true;
       btn.textContent = 'Mengirim...';
-
       try {
-        const { error } = await supabaseClient
-          .from('ga_account_requests')
-          .insert({
-            employee_nik: nik,
-            full_name: fullName,
-            department: dept,
-            status: 'pending',
-          });
-
+        const { error } = await supabaseClient.from('ga_account_requests').insert({
+          employee_nik: nik,
+          full_name: fullName,
+          department: dept,
+          status: 'pending',
+        });
         if (error) {
           showAlert('req-msg', 'Gagal mengirim pengajuan: ' + error.message);
           return;
         }
-
         document.getElementById('request-form').reset();
-        showAlert(
-          'req-msg',
-          'Pengajuan akun berhasil dikirim! Silakan tunggu persetujuan Admin GA.',
-          false
-        );
+        showAlert('req-msg', 'Pengajuan akun berhasil dikirim! Menunggu ACC Admin GA.', false);
       } catch (err) {
         showAlert('req-msg', 'Terjadi kesalahan: ' + err.message);
       } finally {
@@ -636,13 +887,300 @@
       }
     }
 
-    // =========================================================
-    // DAFTAR PENGAJUAN & TOMBOL ACC (LANGSUNG UPDATE KE DATABASE)
-    // =========================================================
+    function switchModule(modKey) {
+      if (modKey === 'akun' && !isAdminGAUser()) return;
+      activeModule = modKey;
+
+      document.querySelectorAll('.mod-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mod === modKey);
+      });
+      document.querySelectorAll('.module-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== `mod-${modKey}`);
+      });
+
+      refreshActiveView();
+    }
+
+    async function refreshActiveView() {
+      if (activeModule === 'akun' && isAdminGAUser()) {
+        await muatDaftarPengajuan();
+      } else if (activeModule === 'kendaraan') {
+        await loadVehicleBookings();
+      } else if (activeModule === 'inventaris') {
+        await loadInventoryRequests();
+      } else if (activeModule === 'aset') {
+        await loadAssetsOpname();
+      } else if (activeModule === 'perencanaan') {
+        await loadWorkPlans();
+      } else if (activeModule === 'kinerja') {
+        await loadKinerjaSummary();
+      }
+    }
+
+    // MODUL 1: KENDARAAN
+    async function loadVehicleBookings() {
+      const tbody = document.getElementById('tbody-vehicles');
+      const { data, error } = await supabaseClient
+        .from('vehicle_bookings')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        cacheBookings = [];
+        tbody.innerHTML = `<tr><td colspan="4">Belum ada data booking / tabel belum aktif (${escapeHtml(error.message)}).</td></tr>`;
+        return;
+      }
+
+      cacheBookings = data || [];
+      if (!cacheBookings.length) {
+        tbody.innerHTML = '<tr><td colspan="4">Belum ada pengajuan booking kendaraan.</td></tr>';
+        return;
+      }
+
+      const adminMode = isAdminGAUser();
+      tbody.innerHTML = cacheBookings.map((r) => {
+        const st = String(r.status || 'pending').toLowerCase();
+        const badge = st === 'approved' ? 'badge-approved' : 'badge-pending';
+        const aksi = adminMode
+          ? `<td>${st !== 'approved' ? `<button type="button" class="btn btn-acc" onclick="approveBooking('${escapeHtml(r.id)}')">ACC</button>` : '-'}</td>`
+          : '';
+        return `
+          <tr>
+            <td><strong>${escapeHtml(r.vehicle_name || r.unit || '-')}</strong><br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.requester_name || '')}</span></td>
+            <td>${escapeHtml(r.booking_date || '-')} • ${escapeHtml(r.destination || r.purpose || '-')}</td>
+            <td><span class="badge ${badge}">${escapeHtml(r.status || 'pending')}</span></td>
+            ${aksi}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function submitVehicleBooking(e) {
+      e.preventDefault();
+      hideAlert('book-msg');
+      const bookingDate = document.getElementById('book-date').value;
+      const unitName = document.getElementById('book-unit').value.trim();
+      const destination = document.getElementById('book-dest').value.trim();
+
+      const { error } = await supabaseClient.from('vehicle_bookings').insert({
+        requester_name: currentProfile?.full_name || currentProfile?.employee_nik,
+        department: currentProfile?.department || '-',
+        vehicle_name: unitName,
+        booking_date: bookingDate,
+        destination,
+        status: 'pending',
+      });
+
+      if (error) {
+        showAlert('book-msg', 'Gagal mengajukan booking: ' + error.message);
+        return;
+      }
+      e.target.reset();
+      showAlert('book-msg', 'Booking kendaraan terkirim.', false);
+      await loadVehicleBookings();
+    }
+
+    async function approveBooking(id) {
+      const { error } = await supabaseClient.from('vehicle_bookings').update({ status: 'approved' }).eq('id', id);
+      if (error) {
+        alert('Gagal ACC booking: ' + error.message);
+        return;
+      }
+      await loadVehicleBookings();
+    }
+
+    // MODUL 2: INVENTARIS
+    async function loadInventoryRequests() {
+      const tbody = document.getElementById('tbody-inventory');
+      const { data, error } = await supabaseClient
+        .from('atk_requests')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        cacheInventory = [];
+        tbody.innerHTML = `<tr><td colspan="4">Belum ada data pengajuan barang (${escapeHtml(error.message)}).</td></tr>`;
+        return;
+      }
+
+      cacheInventory = data || [];
+      if (!cacheInventory.length) {
+        tbody.innerHTML = '<tr><td colspan="4">Belum ada pengajuan barang.</td></tr>';
+        return;
+      }
+
+      const adminMode = isAdminGAUser();
+      tbody.innerHTML = cacheInventory.map((r) => {
+        const st = String(r.status || 'pending').toLowerCase();
+        const badge = st === 'approved' ? 'badge-approved' : 'badge-pending';
+        const aksi = adminMode
+          ? `<td>${st !== 'approved' ? `<button type="button" class="btn btn-acc" onclick="approveInventory('${escapeHtml(r.id)}')">ACC</button>` : '-'}</td>`
+          : '';
+        return `
+          <tr>
+            <td><strong>${escapeHtml(r.item_name || '-')}</strong><br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.category || 'ATK')} • ${escapeHtml(r.requester_name || '')}</span></td>
+            <td>${escapeHtml(r.quantity || 1)}</td>
+            <td><span class="badge ${badge}">${escapeHtml(r.status || 'pending')}</span></td>
+            ${aksi}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function submitInventoryRequest(e) {
+      e.preventDefault();
+      hideAlert('inv-msg');
+      const category = document.getElementById('inv-category').value;
+      const itemName = document.getElementById('inv-item').value.trim();
+      const quantity = Number(document.getElementById('inv-qty').value || 1);
+
+      const { error } = await supabaseClient.from('atk_requests').insert({
+        requester_name: currentProfile?.full_name || currentProfile?.employee_nik,
+        department: currentProfile?.department || '-',
+        category,
+        item_name: itemName,
+        quantity,
+        status: 'pending',
+      });
+
+      if (error) {
+        showAlert('inv-msg', 'Gagal mengajukan barang: ' + error.message);
+        return;
+      }
+      e.target.reset();
+      showAlert('inv-msg', 'Pengajuan barang terkirim.', false);
+      await loadInventoryRequests();
+    }
+
+    async function approveInventory(id) {
+      const { error } = await supabaseClient.from('atk_requests').update({ status: 'approved' }).eq('id', id);
+      if (error) {
+        alert('Gagal ACC barang: ' + error.message);
+        return;
+      }
+      await loadInventoryRequests();
+    }
+
+    // MODUL 3: ASET & STOCK OPNAME
+    async function loadAssetsOpname() {
+      const tbody = document.getElementById('tbody-assets');
+      const { data, error } = await supabaseClient
+        .from('stock_opname_scans')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        cacheAssets = [];
+        tbody.innerHTML = `<tr><td colspan="4">Belum ada data stock opname (${escapeHtml(error.message)}).</td></tr>`;
+        return;
+      }
+
+      cacheAssets = data || [];
+      if (!cacheAssets.length) {
+        tbody.innerHTML = '<tr><td colspan="4">Belum ada catatan stock opname / mutasi.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = cacheAssets.map((r) => `
+        <tr>
+          <td><strong>${escapeHtml(r.asset_label || r.kode_qr || '-')}</strong></td>
+          <td>${escapeHtml(r.location || '-')}</td>
+          <td><span class="badge badge-approved">${escapeHtml(r.condition || 'Baik')}</span></td>
+          <td>${escapeHtml(r.auditor_name || '-')}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function submitStockOpname(e) {
+      e.preventDefault();
+      const assetLabel = document.getElementById('so-code').value.trim();
+      const location = document.getElementById('so-location').value.trim();
+      const condition = document.getElementById('so-condition').value;
+
+      const { error } = await supabaseClient.from('stock_opname_scans').insert({
+        asset_label: assetLabel,
+        location,
+        condition,
+        auditor_name: currentProfile?.full_name || currentProfile?.employee_nik,
+      });
+
+      if (error) {
+        showAlert('so-msg', 'Gagal menyimpan SO: ' + error.message);
+        return;
+      }
+      e.target.reset();
+      showAlert('so-msg', 'Data Stock Opname tersimpan.', false);
+      await loadAssetsOpname();
+    }
+
+    // MODUL 5: PERENCANAAN KERJA
+    async function loadWorkPlans() {
+      const tbody = document.getElementById('tbody-plans');
+      const { data, error } = await supabaseClient
+        .from('work_plans')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        cachePlans = [];
+        tbody.innerHTML = `<tr><td colspan="4">Belum ada data rencana kerja (${escapeHtml(error.message)}).</td></tr>`;
+        return;
+      }
+
+      cachePlans = data || [];
+      if (!cachePlans.length) {
+        tbody.innerHTML = '<tr><td colspan="4">Belum ada rencana kerja tercatat.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = cachePlans.map((r) => `
+        <tr>
+          <td><strong>${escapeHtml(r.program_title || r.title || '-')}</strong></td>
+          <td>${escapeHtml(r.pic_ga || '-')}</td>
+          <td>${escapeHtml(r.target_date || '-')}</td>
+          <td><span class="badge badge-pending">${escapeHtml(r.status || 'Planned')}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    async function submitWorkPlan(e) {
+      e.preventDefault();
+      if (!isAdminGAUser()) return;
+      const title = document.getElementById('plan-title').value.trim();
+      const pic = document.getElementById('plan-pic').value.trim();
+      const targetDate = document.getElementById('plan-date').value;
+
+      const { error } = await supabaseClient.from('work_plans').insert({
+        program_title: title,
+        pic_ga: pic,
+        target_date: targetDate,
+        status: 'Planned',
+      });
+
+      if (error) {
+        alert('Gagal menambah rencana kerja: ' + error.message);
+        return;
+      }
+      e.target.reset();
+      await loadWorkPlans();
+    }
+
+    // MODUL 6: LAPORAN KINERJA
+    async function loadKinerjaSummary() {
+      const { data: reqs } = await supabaseClient.from('ga_account_requests').select('id');
+      const { data: books } = await supabaseClient.from('vehicle_bookings').select('id');
+      const { data: invs } = await supabaseClient.from('atk_requests').select('id');
+      const { data: plans } = await supabaseClient.from('work_plans').select('id');
+
+      document.getElementById('kpi-requests-count').textContent = (reqs || []).length;
+      document.getElementById('kpi-ops-count').textContent = ((books || []).length + (invs || []).length);
+      document.getElementById('kpi-plans-count').textContent = (plans || []).length;
+    }
+
+    // PENGAJUAN AKUN & ACC
     async function muatDaftarPengajuan() {
       const tbody = document.getElementById('tbody-account-requests');
       if (!tbody) return;
-
       tbody.innerHTML = '<tr><td colspan="5">Memuat data pengajuan...</td></tr>';
 
       const { data, error } = await supabaseClient
@@ -655,16 +1193,16 @@
         return;
       }
 
-      if (!data || data.length === 0) {
+      cacheRequests = data || [];
+      if (!cacheRequests.length) {
         tbody.innerHTML = '<tr><td colspan="5">Belum ada pengajuan akun.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = data.map((row) => {
+      tbody.innerHTML = cacheRequests.map((row) => {
         const statusLower = String(row.status || 'pending').toLowerCase();
         const isPending = statusLower === 'pending';
         const badgeClass = isPending ? 'badge-pending' : 'badge-approved';
-
         const tombolAksi = isPending
           ? `<button type="button" class="btn btn-acc" onclick='accPengajuanAkun(${JSON.stringify(row.id)}, ${JSON.stringify(row.employee_nik)}, ${JSON.stringify(row.full_name)})'>ACC</button>`
           : `<span style="color:var(--muted); font-size:13px;">Disetujui</span>`;
@@ -689,7 +1227,6 @@
       );
 
       if (tempPassword === null) return;
-
       const cleanPw = tempPassword.trim();
       if (cleanPw.length < 6) {
         alert('Password sementara minimal 6 karakter.');
@@ -728,7 +1265,6 @@
       hideAlert('login-msg');
     }
 
-    // Cek sesi login saat halaman dimuat
     window.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('force-pw-modal').classList.add('hidden');
       const { data: { session } } = await supabaseClient.auth.getSession();
