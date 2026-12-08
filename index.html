@@ -3335,13 +3335,56 @@
           </div>
         ` : ''}
 
-        <div class="card">
+        <div class="card" id="masterAssetsSearchCard">
           <div class="card-header">
             <div class="card-title">🏷️ Data Master & Mutasi Aset</div>
-            <span class="badge badge-wood">${assets.length} Aset Terdaftar</span>
+            <span class="badge badge-wood" id="masterAssetCountBadge">${assets.length} Aset Terdaftar</span>
           </div>
+
+          <div class="form-grid" style="margin-bottom:12px; background:var(--cream-bg); padding:12px; border-radius:12px; border:1px solid var(--border);">
+            <div class="form-group full">
+              <label>Cari Cepat (Kode QR / No. Aset atau Nama Aset)</label>
+              <input type="text" id="masterSearchInput" placeholder="Ketik kode aset (misal: CKCKB0001, HOCOE0008) atau nama aset (misal: Laptop, Coldstorage, Kursi)..." oninput="filterMasterAssetTable()" />
+            </div>
+            <div class="form-group">
+              <label>Filter Kategori (FA Subclass)</label>
+              <select id="masterFilterKategori" onchange="filterMasterAssetTable()">
+                <option value="ALL">Semua Kategori</option>
+                ${Array.from(new Set(assets.map(a => (a.kategori || '').trim()).filter(Boolean))).sort().map(k => `<option value="${k}">${k}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Filter Outlet Terdaftar</label>
+              <select id="masterFilterOutlet" onchange="filterMasterAssetTable()">
+                <option value="ALL">Semua Outlet / Lokasi</option>
+                ${Array.from(new Set(assets.map(a => (a.outlet_terdaftar || '').trim()).filter(Boolean))).sort().map(o => `<option value="${o}">${o}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Filter Kondisi</label>
+              <select id="masterFilterKondisi" onchange="filterMasterAssetTable()">
+                <option value="ALL">Semua Kondisi</option>
+                ${Array.from(new Set(assets.map(a => (a.kondisi_terkini || '').trim()).filter(Boolean))).sort().map(kn => `<option value="${kn}">${kn}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Filter Status Aset</label>
+              <select id="masterFilterStatus" onchange="filterMasterAssetTable()">
+                <option value="ALL">Semua Status Aset</option>
+                <option value="AKTIF_GROUP">Aktif (Termasuk PIC)</option>
+                <option value="BELUM_ACQUIRED">Belum Acquired</option>
+                <option value="TERMUTASI_GROUP">Termutasi / Dipindahkan</option>
+                ${Array.from(new Set(assets.map(a => (a.status_aset || '').trim()).filter(Boolean))).sort().map(st => `<option value="${st}">${st}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group full" style="flex-direction:row; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:2px;">
+              <span id="masterFilterSummaryText" style="font-size:12px; color:var(--muted); font-weight:600;">Menampilkan seluruh ${assets.length} aset terdaftar.</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetMasterAssetFilters()">↺ Reset Pencarian & Filter</button>
+            </div>
+          </div>
+
           <div class="table-wrap">
-            <table>
+            <table id="masterAssetsTable">
               <thead>
                 <tr>
                   <th>Kode QR</th>
@@ -3353,9 +3396,15 @@
                   <th>Garansi</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody id="masterAssetsTableBody">
                 ${assets.map(a => `
-                  <tr>
+                  <tr class="master-asset-row"
+                    data-kode="${String(a.kode_qr || '').toLowerCase()}"
+                    data-nama="${String(a.nama_aset || '').toLowerCase()}"
+                    data-kategori="${String(a.kategori || 'Equipment').trim()}"
+                    data-outlet="${String(a.outlet_terdaftar || '').trim()}"
+                    data-kondisi="${String(a.kondisi_terkini || '').trim()}"
+                    data-status="${String(a.status_aset || '').trim()}">
                     <td><strong>${a.kode_qr}</strong></td>
                     <td>${a.nama_aset}</td>
                     <td>${a.kategori || 'Equipment'}</td>
@@ -5177,6 +5226,69 @@
     XLSX.utils.book_append_sheet(wb, ws, sheetName);
     XLSX.writeFile(wb, filename);
     showToast(`📥 ${filename} berhasil diunduh.`);
+  }
+
+
+  function filterMasterAssetTable() {
+    const q = (document.getElementById('masterSearchInput')?.value || '').trim().toLowerCase();
+    const kat = (document.getElementById('masterFilterKategori')?.value || 'ALL');
+    const out = (document.getElementById('masterFilterOutlet')?.value || 'ALL');
+    const kon = (document.getElementById('masterFilterKondisi')?.value || 'ALL');
+    const sts = (document.getElementById('masterFilterStatus')?.value || 'ALL');
+
+    const rows = Array.from(document.querySelectorAll('#masterAssetsTableBody .master-asset-row'));
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+      const rKode = row.getAttribute('data-kode') || '';
+      const rNama = row.getAttribute('data-nama') || '';
+      const rKat = row.getAttribute('data-kategori') || '';
+      const rOut = row.getAttribute('data-outlet') || '';
+      const rKon = row.getAttribute('data-kondisi') || '';
+      const rSts = row.getAttribute('data-status') || '';
+
+      const matchQuery = !q || rKode.includes(q) || rNama.includes(q);
+      const matchKat = (kat === 'ALL') || (rKat === kat);
+      const matchOut = (out === 'ALL') || (rOut === out);
+      const matchKon = (kon === 'ALL') || (rKon === kon);
+
+      let matchSts = true;
+      if (sts === 'AKTIF_GROUP') {
+        matchSts = rSts.toLowerCase().startsWith('aktif');
+      } else if (sts === 'BELUM_ACQUIRED') {
+        matchSts = rSts.toLowerCase().includes('belum acquired');
+      } else if (sts === 'TERMUTASI_GROUP') {
+        matchSts = rSts.toLowerCase().includes('termutasi') || rSts.toLowerCase().includes('dipindahkan');
+      } else if (sts !== 'ALL') {
+        matchSts = (rSts === sts);
+      }
+
+      const show = matchQuery && matchKat && matchOut && matchKon && matchSts;
+      row.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
+    });
+
+    const badgeEl = document.getElementById('masterAssetCountBadge');
+    if (badgeEl) badgeEl.textContent = `${visibleCount} dari ${rows.length} Aset`;
+
+    const sumEl = document.getElementById('masterFilterSummaryText');
+    if (sumEl) {
+      sumEl.textContent = `Menampilkan ${visibleCount} dari ${rows.length} aset terdaftar.`;
+    }
+  }
+
+  function resetMasterAssetFilters() {
+    const qEl = document.getElementById('masterSearchInput');
+    const kEl = document.getElementById('masterFilterKategori');
+    const oEl = document.getElementById('masterFilterOutlet');
+    const knEl = document.getElementById('masterFilterKondisi');
+    const sEl = document.getElementById('masterFilterStatus');
+    if (qEl) qEl.value = '';
+    if (kEl) kEl.value = 'ALL';
+    if (oEl) oEl.value = 'ALL';
+    if (knEl) knEl.value = 'ALL';
+    if (sEl) sEl.value = 'ALL';
+    filterMasterAssetTable();
   }
 
   // Boot
