@@ -576,13 +576,15 @@
     }
 
     .label-name-line {
-      font-size: 7.2pt;
+      font-size: 5.6pt;
       font-weight: 700;
       color: #1A1412;
-      line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.12;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .label-outlet-line {
@@ -879,16 +881,7 @@
   let vehicleBookings = [];
   let vehicleLogs = [];
 
-  const DEMO_MULTI_ASSETS = [
-    { kode_qr: "AST-58-001", nama_aset: "POS Kasir Touchscreen", kategori: "Equipment", outlet_terdaftar: "Outlet Barata", kondisi_terkini: "Baik", status_aset: "Aktif", garansi_berakhir: "2027-06-30", foto_url: null },
-    { kode_qr: "AST-58-002", nama_aset: "Meja Kayu Jati 4 Kursi", kategori: "Furniture", outlet_terdaftar: "Outlet Barata", kondisi_terkini: "Baik", status_aset: "Aktif", garansi_berakhir: "2027-01-15", foto_url: null },
-    { kode_qr: "AST-58-003", nama_aset: "Chiller Showcase 2 Pintu", kategori: "Equipment", outlet_terdaftar: "Outlet Barata", kondisi_terkini: "Baik", status_aset: "Aktif", garansi_berakhir: "2026-12-20", foto_url: null },
-    { kode_qr: "AST-58-004", nama_aset: "Kompor Gas Low Pressure 2 Tungku", kategori: "Equipment", outlet_terdaftar: "Outlet Manyar", kondisi_terkini: "Baik", status_aset: "Aktif", garansi_berakhir: "2027-03-10", foto_url: null },
-    { kode_qr: "AST-58-005", nama_aset: "Meja Kasir Custom Kayu", kategori: "Furniture", outlet_terdaftar: "Outlet Manyar", kondisi_terkini: "Baik", status_aset: "Aktif", garansi_berakhir: "2027-05-01", foto_url: null },
-    { kode_qr: "AST-58-006", nama_aset: "Printer Thermal Struk 80mm", kategori: "Equipment", outlet_terdaftar: "Outlet Wiyung", kondisi_terkini: "Baik", status_aset: "Aktif", garansi_berakhir: "2026-12-28", foto_url: null },
-    { kode_qr: "AST-58-007", nama_aset: "Kursi Tunggu Pelanggan", kategori: "Furniture", outlet_terdaftar: "Outlet Wiyung", kondisi_terkini: "Baik", status_aset: "Aktif", garansi_berakhir: "2027-08-19", foto_url: null },
-    { kode_qr: "AST-58-008", nama_aset: "Exhaust Hood Dapur Stainless", kategori: "Equipment", outlet_terdaftar: "Head Office 58", kondisi_terkini: "Baik", status_aset: "Aktif", garansi_berakhir: "2027-04-12", foto_url: null }
-  ];
+  const DEMO_MULTI_ASSETS = [];
 
   let assets = [];
   let stockOpnameScans = [];
@@ -1087,14 +1080,7 @@
       vehicles = vRows || [];
       vehicleBookings = bRows || [];
       vehicleLogs = lRows || [];
-      const dbAssets = aRows || [];
-      if (dbAssets.length >= 5) {
-        assets = dbAssets;
-      } else {
-        const existingCodes = new Set(dbAssets.map(x => x.kode_qr));
-        const filler = DEMO_MULTI_ASSETS.filter(d => !existingCodes.has(d.kode_qr));
-        assets = [...dbAssets, ...filler];
-      }
+      assets = aRows || [];
       stockOpnameScans = sRows || [];
       scannedQRs = new Set(stockOpnameScans.map(x => x.kode_qr));
       atkItems = atkRows || [];
@@ -1579,12 +1565,7 @@
   }
 
 
-  const DEFAULT_SERAGAM_STOCK = [
-    { id: 'SRG-DEFAULT-1', jenis: 'Kaos Outlet Mie Mapan', ukuran: 'M', stok: 12 },
-    { id: 'SRG-DEFAULT-2', jenis: 'Kaos Outlet Mie Mapan', ukuran: 'L', stok: 15 },
-    { id: 'SRG-DEFAULT-3', jenis: 'Kaos Outlet Mie Mapan', ukuran: 'XL', stok: 8 },
-    { id: 'SRG-DEFAULT-4', jenis: 'Apron Dapur & Bar', ukuran: 'All Size', stok: 10 }
-  ];
+  const DEFAULT_SERAGAM_STOCK = [];
 
   function getSeragamStockList() {
     const rows = workPlans.filter(w => w.kategori === 'Seragam Stok');
@@ -1599,12 +1580,7 @@
         };
       });
     }
-    return DEFAULT_SERAGAM_STOCK.map((d, i) => ({
-      kode: `SRG-STK-${i + 1}`,
-      jenis: d.jenis,
-      ukuran: d.ukuran,
-      stok: d.stok
-    }));
+    return [];
   }
 
   function getSeragamRequestsList() {
@@ -2749,19 +2725,25 @@
     inner.style.transform = `translate(-50%, -50%) rotate(${labelRotationDeg}deg)`;
     inner.style.transformOrigin = 'center center';
 
+    const rawName = String(asset.nama_aset || '');
+    const nameLen = rawName.length;
+    const dynCodePt = isSideways ? '6.4pt' : '7.0pt';
+    const dynNamePt = nameLen > 95 ? '4.2pt' : (nameLen > 65 ? '4.7pt' : (nameLen > 42 ? '5.2pt' : '5.8pt'));
+    const dynQrMm = nameLen > 75 ? (isSideways ? '11mm' : '13.5mm') : (isSideways ? '12.5mm' : '15mm');
+
     const qrBox = document.createElement('div');
     qrBox.className = 'label-qr-box';
-    qrBox.style.width = isSideways ? '13mm' : '16mm';
-    qrBox.style.height = isSideways ? '13mm' : '16mm';
+    qrBox.style.width = dynQrMm;
+    qrBox.style.height = dynQrMm;
     const qrTargetId = `qr_gen_${asset.kode_qr.replace(/[^a-zA-Z0-9_-]/g, '_')}_${idx}_${Math.floor(Math.random() * 100000)}`;
     qrBox.id = qrTargetId;
 
     const meta = document.createElement('div');
     meta.className = 'label-meta';
-    meta.style.gap = '0.8mm';
+    meta.style.gap = '0.5mm';
     meta.innerHTML = `
-      <div class="label-code-line" style="font-size:6.8pt;font-weight:800;line-height:1.15;white-space:nowrap;">${asset.kode_qr}</div>
-      <div class="label-name-line" style="font-size:5.6pt;font-weight:700;line-height:1.15;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;">${asset.nama_aset}</div>
+      <div class="label-code-line" style="font-size:${dynCodePt};font-weight:800;line-height:1.1;white-space:nowrap;">${asset.kode_qr}</div>
+      <div class="label-name-line" style="font-size:${dynNamePt};font-weight:700;line-height:1.12;white-space:normal;overflow:visible;display:block;overflow-wrap:anywhere;word-break:break-word;">${rawName}</div>
     `;
 
     inner.appendChild(qrBox);
@@ -2792,8 +2774,20 @@
 
     const codeEl = document.getElementById('previewCodeText');
     const nameEl = document.getElementById('previewNameText');
-    if (codeEl) codeEl.textContent = asset.kode_qr;
-    if (nameEl) nameEl.textContent = asset.nama_aset;
+    const pName = String(asset.nama_aset || '');
+    if (codeEl) {
+      codeEl.textContent = asset.kode_qr;
+      codeEl.style.fontSize = '7.5pt';
+    }
+    if (nameEl) {
+      nameEl.textContent = pName;
+      nameEl.style.fontSize = pName.length > 95 ? '4.5pt' : (pName.length > 65 ? '5.0pt' : (pName.length > 42 ? '5.6pt' : '6.4pt'));
+      nameEl.style.lineHeight = '1.15';
+      nameEl.style.whiteSpace = 'normal';
+      nameEl.style.overflow = 'visible';
+      nameEl.style.textOverflow = 'clip';
+      nameEl.style.overflowWrap = 'anywhere';
+    }
 
     qrBox.innerHTML = '';
     if (typeof QRCode !== 'undefined') {
@@ -2862,15 +2856,17 @@
 
   function buildCleanLabelPrintDocument(selectedAssets, qty) {
     const isSideways = Math.abs(labelRotationDeg) === 90;
-    const innerW = isSideways ? '26mm' : '56mm';
-    const innerH = isSideways ? '56mm' : '26mm';
-    const qrDim = isSideways ? '13mm' : '16mm';
-    const codePt = isSideways ? '6.8pt' : '7.5pt';
-    const namePt = isSideways ? '5.6pt' : '6.2pt';
+    const innerW = isSideways ? '27mm' : '57mm';
+    const innerH = isSideways ? '57mm' : '27mm';
+    const codePt = isSideways ? '6.4pt' : '7.0pt';
 
     const labelCardsHtml = [];
     selectedAssets.forEach(asset => {
       const qrSrc = typeof QRCode !== 'undefined' ? generateQRDataUrl(asset.kode_qr) : '';
+      const rawName = String(asset.nama_aset || '');
+      const nLen = rawName.length;
+      const namePt = nLen > 95 ? '4.2pt' : (nLen > 65 ? '4.7pt' : (nLen > 42 ? '5.2pt' : '5.8pt'));
+      const qrDim = nLen > 75 ? (isSideways ? '11mm' : '13.5mm') : (isSideways ? '12.5mm' : '15mm');
       for (let c = 0; c < qty; c++) {
         labelCardsHtml.push(`
           <div class="label-sheet">
@@ -2880,7 +2876,7 @@
               </div>
               <div class="info-wrap">
                 <div class="code-txt" style="font-size:${codePt};">${asset.kode_qr}</div>
-                <div class="name-txt" style="font-size:${namePt};">${asset.nama_aset}</div>
+                <div class="name-txt" style="font-size:${namePt};">${rawName}</div>
               </div>
             </div>
           </div>
@@ -2990,17 +2986,20 @@
       sheet.innerHTML = '';
       selectedAssets.forEach(asset => {
         const qrSrc = typeof QRCode !== 'undefined' ? generateQRDataUrl(asset.kode_qr) : '';
+        const sName = String(asset.nama_aset || '');
+        const sFont = sName.length > 95 ? '4.2pt' : (sName.length > 65 ? '4.7pt' : (sName.length > 42 ? '5.2pt' : '5.8pt'));
+        const sQr = sName.length > 75 ? '14mm' : '16mm';
         for (let c = 0; c < qty; c++) {
           const itemDiv = document.createElement('div');
           itemDiv.className = 'print-page-item';
           itemDiv.innerHTML = `
-            <div class="asset-label-65x30" style="border:none;box-shadow:none;width:60mm;height:30mm;padding:1.5mm 2mm;gap:2.2mm;">
-              <div class="label-qr-box" style="width:22mm;height:22mm;">
+            <div class="asset-label-65x30" style="border:none;box-shadow:none;width:60mm;height:30mm;padding:1.5mm 2mm;gap:2mm;">
+              <div class="label-qr-box" style="width:${sQr};height:${sQr};">
                 ${qrSrc ? `<img src="${qrSrc}" alt="${asset.kode_qr}" style="width:100%;height:100%;object-fit:contain;display:block;" />` : `<span>${asset.kode_qr}</span>`}
               </div>
-              <div class="label-meta" style="gap:1.2mm;">
-                <div style="font-size:9.5pt;font-weight:700;color:#000;line-height:1.15;">${asset.kode_qr}</div>
-                <div style="font-size:7.5pt;font-weight:600;color:#000;line-height:1.2;">${asset.nama_aset}</div>
+              <div class="label-meta" style="gap:0.8mm;">
+                <div style="font-size:7.2pt;font-weight:700;color:#000;line-height:1.15;">${asset.kode_qr}</div>
+                <div style="font-size:${sFont};font-weight:600;color:#000;line-height:1.15;white-space:normal;overflow-wrap:anywhere;">${sName}</div>
               </div>
             </div>
           `;
@@ -4900,42 +4899,50 @@
     let summaryFormulaRow = null;
 
     if (type === 'aset') {
-      reportTitle = 'LAPORAN REKONSILIASI STOCK OPNAME & MASTER ASET — MAPAN GROUP (GA 58)';
-      sheetName = 'Stock Opname Aset';
-      filename = `StockOpname_Aset_GA58_${todayStr}.xlsx`;
+      reportTitle = 'LAPORAN HASIL STOCK OPNAME ASET (UPDATE BUSINESS CENTRAL) — MAPAN GROUP (GA 58)';
+      sheetName = 'Hasil SO Business Central';
+      filename = `Hasil_SO_BusinessCentral_GA58_${todayStr}.xlsx`;
       columns = [
-        { header: 'No', key: 'no', width: 6, align: 'center' },
-        { header: 'Kode QR Aset', key: 'kode_qr', width: 16, align: 'center' },
-        { header: 'Nama Aset', key: 'nama_aset', width: 32, align: 'left' },
-        { header: 'Tipe / Kategori', key: 'kategori', width: 16, align: 'center' },
-        { header: 'Outlet Terdaftar', key: 'outlet_terdaftar', width: 20, align: 'left' },
-        { header: 'Kondisi Fisik', key: 'kondisi_terkini', width: 16, align: 'center' },
-        { header: 'Status Aset', key: 'status_aset', width: 22, align: 'center' },
+        { header: 'No.', key: 'kode_qr', width: 16, align: 'center' },
+        { header: 'Description', key: 'nama_aset', width: 34, align: 'left' },
+        { header: 'FA Subclass Code', key: 'kategori', width: 16, align: 'center' },
+        { header: 'OUTLET Code / Location', key: 'outlet_terdaftar', width: 20, align: 'left' },
+        { header: 'Status Aset (BC)', key: 'status_aset', width: 22, align: 'center' },
         { header: 'Status Stock Opname', key: 'status_so', width: 20, align: 'center' },
-        { header: 'Batas Garansi', key: 'garansi_berakhir', width: 16, align: 'center' }
+        { header: 'Kondisi Scan SO', key: 'kondisi_scan', width: 16, align: 'center' },
+        { header: 'Outlet Lokasi Scan', key: 'outlet_scan', width: 20, align: 'left' },
+        { header: 'Catatan SO', key: 'catatan_so', width: 26, align: 'left' },
+        { header: 'Petugas & Waktu Scan', key: 'info_scan', width: 24, align: 'left' }
       ];
-      dataRows = assets.map((a, idx) => ({
-        no: idx + 1,
-        kode_qr: a.kode_qr || '-',
-        nama_aset: a.nama_aset || '-',
-        kategori: a.kategori || 'Equipment',
-        outlet_terdaftar: a.outlet_terdaftar || '-',
-        kondisi_terkini: a.kondisi_terkini || 'Baik',
-        status_aset: a.status_aset || 'Aktif',
-        status_so: scannedQRs.has(a.kode_qr) ? 'Sudah Di-scan' : 'Belum Ditemukan',
-        garansi_berakhir: a.garansi_berakhir || '-'
-      }));
+      const scanMap = new Map((stockOpnameScans || []).map(sc => [sc.kode_qr, sc]));
+      dataRows = assets.map((a) => {
+        const sc = scanMap.get(a.kode_qr);
+        const isDone = Boolean(sc) || scannedQRs.has(a.kode_qr);
+        return {
+          kode_qr: a.kode_qr || '-',
+          nama_aset: a.nama_aset || '-',
+          kategori: a.kategori || 'EQUIPMENT',
+          outlet_terdaftar: a.outlet_terdaftar || '-',
+          status_aset: a.status_aset || 'Aktif',
+          status_so: isDone ? 'Sudah Di-scan' : 'Belum Ditemukan',
+          kondisi_scan: sc ? (sc.kondisi_scan || a.kondisi_terkini || 'Baik') : (a.kondisi_terkini || '-'),
+          outlet_scan: sc ? (sc.outlet_scan || '-') : '-',
+          catatan_so: sc ? (sc.catatan_opsional || sc.status_temuan || '-') : '-',
+          info_scan: sc ? `${sc.petugas_nama || '-'} (${sc.waktu_scan ? String(sc.waktu_scan).slice(0, 16) : ''})` : '-'
+        };
+      });
       const lastRow = 5 + dataRows.length;
       summaryFormulaRow = {
-        no: '',
         kode_qr: 'TOTAL',
-        nama_aset: { formula: `COUNTA(C6:C${lastRow})&" Total Aset"` },
+        nama_aset: { formula: `COUNTA(B6:B${lastRow})&" Total Aset BC"` },
         kategori: '',
         outlet_terdaftar: '',
-        kondisi_terkini: '',
         status_aset: '',
-        status_so: { formula: `COUNTIF(H6:H${lastRow},"Sudah Di-scan")&" Ter-scan / "&COUNTIF(H6:H${lastRow},"Belum Ditemukan")&" Belum"` },
-        garansi_berakhir: ''
+        status_so: { formula: `COUNTIF(F6:F${lastRow},"Sudah Di-scan")&" Ter-scan / "&COUNTIF(F6:F${lastRow},"Belum Ditemukan")&" Belum"` },
+        kondisi_scan: '',
+        outlet_scan: '',
+        catatan_so: '',
+        info_scan: ''
       };
     } else if (type === 'atk') {
       reportTitle = 'LAPORAN STOK INVENTARIS & ATK — MAPAN GROUP (GA 58)';
