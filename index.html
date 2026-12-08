@@ -1,501 +1,307 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <base target="_top">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login | GA Management System — Mapan Group</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23bd0014'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23ffd21a' font-family='Arial,sans-serif' font-size='26' font-weight='800'%3EGA%3C/text%3E%3C/svg%3E" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GA Management System • Mapan Group</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root{
-      --red:#bd0014; --red-dark:#9f0010; --yellow:#ffd21a;
-      --cream:#fff8ef; --paper:#fffdf9; --ink:#321812;
-      --muted:#806b60; --line:#ead9ca; --green:#16863b;
-      --shadow:0 2px 7px rgba(76,35,20,.09);
+    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    body { margin: 0; background: #f5efe6; color: #222; }
+    .topbar {
+      background: #9e0b0f; color: #fff; padding: 18px 24px;
+      border-bottom: 4px solid #f4c400; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
     }
-    *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream)}
-    button,input,select,textarea{font:inherit} button{cursor:pointer}
-    .hidden{display:none !important}
-
-    /* TAMPILAN LOGIN BERDASARKAN STRUKTUR APPS SCRIPT ANDA */
-    .login-page{
-      min-height:100vh;
-      display:flex;
-      flex-direction:column;
-      justify-content:space-between;
-      padding:16px 20px 14px;
-      background:linear-gradient(145deg,#fff8ef 0%,#f7eadb 55%,#f1dec7 100%);
+    .topbar small { display: block; letter-spacing: 1px; opacity: 0.9; font-weight: bold; }
+    .topbar h1 { margin: 4px 0; font-size: 22px; }
+    .btn {
+      border: none; border-radius: 6px; padding: 9px 14px; cursor: pointer;
+      font-weight: bold; font-size: 13px;
     }
-    .login-main{
-      width:100%;
-      max-width:1080px;
-      margin:auto;
-      display:grid;
-      grid-template-columns:1.08fr .92fr;
-      background:var(--paper);
-      border:2px solid #e6cdb5;
-      border-radius:20px;
-      overflow:hidden;
-      box-shadow:0 16px 38px rgba(76,35,20,.14);
+    .btn-primary { background: #b80c14; color: #fff; }
+    .btn-acc { background: #15803d; color: #fff; }
+    .btn-light { background: #fff; color: #222; }
+    .container { max-width: 1050px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: #fff; border-radius: 10px; padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 20px;
     }
-    .login-left{
-      position:relative;
-      background:linear-gradient(180deg,#c90012 0%,#b50012 72%,#9c0010 100%);
-      color:#fff;
-      padding:26px 28px 150px;
-      display:flex;
-      flex-direction:column;
-      justify-content:space-between;
-      overflow:hidden;
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      flex: 1; padding: 10px; border: none; border-radius: 6px;
+      font-weight: bold; cursor: pointer; background: #efe4d2; color: #333;
     }
-    .login-brand-top{display:flex;align-items:center;gap:12px}
-    .login-mark{
-      width:48px;height:48px;border-radius:50%;background:#fff;color:var(--red);
-      display:grid;place-items:center;font-size:26px;flex:none;
+    .tab-btn.active { background: #b80c14; color: #fff; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 13px; }
+    .field input {
+      width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px;
     }
-    .login-brand-name{font-family:Georgia,serif;font-size:28px;line-height:.84;font-style:italic;font-weight:bold}
-    .login-brand-sub{font-size:12.5px;line-height:1.4;color:#ffe9d6;margin-top:3px}
-    .login-hero-text h1{font-size:27px;line-height:1.15;margin:16px 0 8px;font-weight:900;color:#fff}
-    .login-hero-text h1 span{color:var(--yellow)}
-    .login-hero-text p{font-size:13px;line-height:1.5;color:#ffe9d6;margin:0;max-width:410px}
-    .login-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-    .login-badge{
-      background:rgba(255,255,255,.12);
-      border:1px solid rgba(255,210,26,.35);
-      color:var(--yellow);
-      border-radius:999px;
-      padding:5px 11px;
-      font-size:11px;
-      font-weight:700;
+    .alert-err {
+      margin-top: 12px; padding: 10px 12px; border-radius: 6px;
+      background: #fde8e8; color: #9b1c1c; font-size: 13px;
     }
-
-    /* ILUSTRASI KEDAI MIE MAPAN & BUKIT KUNING DI BAGIAN BAWAH PANEL KIRI */
-    .login-hill{
-      position:absolute;left:-24px;right:-20px;bottom:-34px;height:86px;
-      background:#f9c91d;border-radius:55% 65% 0 0;transform:rotate(-4deg);
+    .alert-ok {
+      margin-top: 12px; padding: 10px 12px; border-radius: 6px;
+      background: #def7ec; color: #03543f; font-size: 13px;
     }
-    .login-hill:after{
-      content:"";position:absolute;left:0;right:0;top:22px;height:78px;
-      background:#8d000e;border-radius:55% 55% 0 0;
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 10px 12px; text-align: left; font-size: 14px; }
+    th { background: #faf5ee; }
+    .hidden { display: none; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
-    .login-mini-shop{
-      position:absolute;right:26px;bottom:24px;width:142px;height:78px;
-      background:#fff0c7;border:3px solid #7a270f;z-index:2;
-      box-shadow:0 4px 0 rgba(0,0,0,.14);
-    }
-    .login-mini-shop:before{
-      content:"Mie Mapan";position:absolute;left:-7px;right:-7px;top:-21px;height:24px;
-      padding-top:2px;text-align:center;background:#d40012;color:#fff;
-      font:bold italic 17px Georgia;border:2px solid #7a270f;
-    }
-    .login-mini-shop:after{
-      content:"";position:absolute;left:16px;right:16px;top:18px;height:52px;
-      background:repeating-linear-gradient(90deg,#fff 0 26px,#d7edf3 27px 50px);
-      border:2px solid #7a270f;
-    }
-
-    .login-right{
-      padding:26px 28px;
-      background:#fffdf9;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-    }
-    .mode-switch{
-      display:grid;grid-template-columns:1fr 1fr;gap:6px;
-      background:#f4e8d9;padding:4px;border-radius:11px;margin-bottom:16px;
-    }
-    .mode-btn{
-      border:0;background:transparent;padding:8px 10px;border-radius:8px;
-      font-size:12.5px;font-weight:700;color:#6e5249;
-    }
-    .mode-btn.active{background:var(--red);color:var(--yellow);box-shadow:0 2px 5px rgba(0,0,0,.12)}
-    .auth-title{margin:0 0 4px;font-size:20px;font-weight:900;color:var(--ink)}
-    .auth-sub{margin:0 0 14px;font-size:12px;color:var(--muted);line-height:1.4}
-    .field-group{margin-bottom:11px}
-    .field-group label{display:block;font-size:12px;font-weight:700;color:#4a2b22;margin-bottom:4px}
-    .field-group input{
-      width:100%;padding:10px 12px;border:1px solid #d8c8bd;border-radius:9px;
-      background:#fff;color:var(--ink);font-size:13px;outline:none;
-    }
-    .field-group input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(189,0,20,.1)}
-    .field-note{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.35}
-    .btn-primary-ga{
-      width:100%;padding:11px 14px;border:0;border-radius:9px;
-      background:#c90012;color:#fff;font-size:13.5px;font-weight:800;
-      margin-top:4px;box-shadow:0 3px 8px rgba(189,0,20,.22);
-    }
-    .btn-primary-ga:hover{background:#a90010}
-    .alert-box{margin-top:10px;padding:9px 11px;border-radius:9px;font-size:12px;line-height:1.4}
-    .alert-box.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
-    .alert-box.err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
-
-    .login-footer{
-      width:100%;
-      max-width:1080px;
-      margin:10px auto 0;
-      background:#ffffff;
-      border:1px solid #e3c9ad;
-      border-radius:10px;
-      padding:8px 14px;
-      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
-      font-size:11px;font-weight:800;color:#321812;letter-spacing:.4px;
-    }
-
-    /* MODAL WAJIB GANTI PASSWORD */
-    .force-backdrop{
-      position:fixed;inset:0;z-index:2000000;background:rgba(50,24,18,.72);
-      display:grid;place-items:center;padding:16px;
-    }
-    .force-card{
-      width:min(420px,100%);background:#fffdf9;border:2px solid var(--yellow);
-      border-radius:16px;padding:20px;box-shadow:0 18px 44px rgba(0,0,0,.3);
-    }
-
-    /* WORKSPACE SETELAH LOGIN */
-    .ws-wrap{min-height:100vh;padding:16px;background:var(--cream)}
-    .ws-box{max-width:1080px;margin:0 auto}
-    .ws-header{
-      background:linear-gradient(90deg,#c90012 0%,#a60012 100%);
-      color:#fff;border-radius:15px;padding:14px 18px;margin-bottom:14px;
-      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
-      border-bottom:4px solid var(--yellow);box-shadow:var(--shadow);
-    }
-    .ws-card{
-      background:var(--paper);border:1px solid var(--line);border-radius:15px;
-      padding:18px;box-shadow:var(--shadow);
-    }
-    .btn-light-ga{
-      border:1px solid #e3c9ad;background:#fff8ef;color:var(--ink);
-      border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;
-    }
-    table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
-    th,td{border-bottom:1px solid #ead9ca;padding:8px;text-align:left}
-    th{background:#fff3e7;font-weight:800}
-
-    @media(max-width:860px){
-      .login-main{grid-template-columns:1fr}
-      .login-left{padding:22px 22px 130px}
+    .modal-card {
+      background: #fff; border-radius: 10px; padding: 22px; max-width: 420px; width: 100%;
     }
   </style>
 </head>
 <body>
-
-  <!-- HALAMAN LOGIN & PENGAJUAN AKUN -->
-  <div id="loginView" class="login-page">
-    <div class="login-main">
-      <div class="login-left">
-        <div>
-          <div class="login-brand-top">
-            <div class="login-mark">♨</div>
-            <div>
-              <div class="login-brand-name">Mie Mapan</div>
-              <div class="login-brand-sub">GA MANAGEMENT SYSTEM • General Affair 58</div>
-            </div>
-          </div>
-          <div class="login-hero-text">
-            <h1>Manage, Monitor, <span>Control</span></h1>
-            <p>Sistem informasi General Affairs Mapan Group. Masuk menggunakan <strong>ID Karyawan</strong> dan <strong>Password</strong> tanpa perlu mengisi alamat email.</p>
-          </div>
-          <div class="login-badges">
-            <span class="login-badge">1. Ajukan Akun Manual</span>
-            <span class="login-badge">2. Akun &amp; Sandi Awal GA</span>
-            <span class="login-badge">3. Wajib Ganti Password</span>
-          </div>
-        </div>
-        <div class="login-hill"></div>
-        <div class="login-mini-shop"></div>
+  <!-- LAYAR LOGIN / AJUKAN AKUN -->
+  <div id="auth-view" class="container" style="max-width: 480px; margin-top: 48px;">
+    <div class="card">
+      <div class="tabs">
+        <button id="tab-login" class="tab-btn active" type="button" onclick="switchAuthTab('login')">Masuk Akun</button>
+        <button id="tab-request" class="tab-btn" type="button" onclick="switchAuthTab('request')">Ajukan Akun</button>
       </div>
 
-      <div class="login-right">
-        <div class="mode-switch">
-          <button id="btnTabLogin" class="mode-btn active" onclick="switchMode('login')">Masuk Akun</button>
-          <button id="btnTabRequest" class="mode-btn" onclick="switchMode('request')">Ajukan Akun</button>
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <h2 style="margin-top:0;">Masuk ke Sistem</h2>
+        <p style="color:#555; font-size:13px;">Gunakan <strong>ID Karyawan</strong> dan <strong>Password</strong> Anda.</p>
+        <div class="field">
+          <label for="login-nik">ID Karyawan</label>
+          <input id="login-nik" type="text" required placeholder="Contoh: 12252" />
         </div>
-
-        <!-- Form Login ID Karyawan + Password -->
-        <form id="loginForm" onsubmit="doLogin(event)">
-          <h2 class="auth-title">Masuk ke Sistem</h2>
-          <p class="auth-sub">Gunakan <strong>ID Karyawan</strong> dan <strong>Password</strong> Anda.</p>
-          <div class="field-group">
-            <label for="loginNik">ID Karyawan</label>
-            <input id="loginNik" type="text" autocomplete="off" spellcheck="false" placeholder="Ketik ID Karyawan Anda" required />
-          </div>
-          <div class="field-group">
-            <label for="loginPassword">Password</label>
-            <input id="loginPassword" type="password" placeholder="Masukkan password Anda" required />
-          </div>
-          <button id="btnSubmitLogin" type="submit" class="btn-primary-ga">Masuk ke Sistem</button>
-          <div class="field-note">Jika akun baru dibuatkan oleh GA dengan password sementara, Anda akan diminta mengganti password saat pertama kali masuk.</div>
-          <div id="loginAlert"></div>
-        </form>
-
-        <!-- Form Pengajuan Akun Karyawan (ID Karyawan Diketik Manual) -->
-        <form id="requestForm" class="hidden" onsubmit="doRequestAccount(event)">
-          <h2 class="auth-title">Ajukan Akun Karyawan</h2>
-          <p class="auth-sub">Ketik <strong>ID Karyawan</strong> secara manual (tanpa daftar pilihan agar tidak disalahgunakan orang lain).</p>
-          <div class="field-group">
-            <label for="reqNik">ID Karyawan (Tulis Manual)</label>
-            <input id="reqNik" type="text" autocomplete="off" spellcheck="false" placeholder="Ketik ID Karyawan Anda secara manual" oninput="checkEmployeeMatch()" required />
-            <div class="field-note" id="reqNikNote">ID Karyawan wajib diketik manual oleh pemilik akun.</div>
-          </div>
-          <div class="field-group">
-            <label for="reqFullName">Nama Lengkap</label>
-            <input id="reqFullName" type="text" placeholder="Nama lengkap karyawan" required />
-          </div>
-          <div class="field-group">
-            <label for="reqDepartment">Lokasi Kerja / Outlet / Divisi</label>
-            <input id="reqDepartment" type="text" placeholder="Contoh: Mie Mapan Kediri / Head Office Mapan" required />
-          </div>
-          <button id="btnSubmitRequest" type="submit" class="btn-primary-ga">Kirim Pengajuan Akun</button>
-          <div id="requestAlert"></div>
-        </form>
-      </div>
-    </div>
-
-    <div class="login-footer">
-      <span>INTEGRATED GENERAL AFFAIR MANAGEMENT • MAPAN GROUP</span>
-      <span id="connState" style="color:#16863b">● SUPABASE TERHUBUNG</span>
-    </div>
-  </div>
-
-  <!-- MODAL WAJIB GANTI PASSWORD SAAT PERTAMA KALI LOGIN -->
-  <div id="forcePasswordModal" class="force-backdrop hidden">
-    <div class="force-card">
-      <div style="font-size:11px;font-weight:800;color:#bd0014;text-transform:uppercase">Keamanan Akun Pertama Kali</div>
-      <h2 style="font-size:18px;margin:4px 0 6px">Wajib Ganti Password</h2>
-      <p style="font-size:12px;color:#806b60;margin:0 0 12px;line-height:1.4">
-        Akun <strong><span id="forceNikDisplay"></span></strong> masih menggunakan password sementara. Buat password baru sebelum melanjutkan.
-      </p>
-      <form id="forcePasswordForm" onsubmit="doForcePasswordChange(event)">
-        <div class="field-group">
-          <label for="forceNewPass">Password Baru (Minimal 6 Karakter)</label>
-          <input id="forceNewPass" type="password" minlength="6" placeholder="Masukkan password baru" required />
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" required placeholder="Masukkan password" />
         </div>
-        <div class="field-group">
-          <label for="forceConfirmPass">Ulangi Password Baru</label>
-          <input id="forceConfirmPass" type="password" minlength="6" placeholder="Ketik ulang password baru" required />
+        <button type="submit" class="btn btn-primary" style="width:100%;">Masuk ke Sistem</button>
+        <p style="font-size:12px; color:#666; margin-top:10px;">
+          Jika akun baru dibuatkan oleh GA dengan password sementara, Anda akan diminta mengganti password saat pertama kali masuk.
+        </p>
+        <div id="login-msg" class="hidden"></div>
+      </form>
+
+      <form id="request-form" class="hidden" onsubmit="handleRequestAccount(event)">
+        <h2 style="margin-top:0;">Ajukan Akun Karyawan</h2>
+        <div class="field">
+          <label for="req-nik">ID Karyawan</label>
+          <input id="req-nik" type="text" required placeholder="Contoh: 12942" />
         </div>
-        <button type="submit" class="btn-primary-ga">Simpan Password Baru</button>
-        <div id="forcePasswordAlert"></div>
+        <div class="field">
+          <label for="req-name">Nama Lengkap</label>
+          <input id="req-name" type="text" required placeholder="Nama lengkap karyawan" />
+        </div>
+        <div class="field">
+          <label for="req-dept">Lokasi / Divisi</label>
+          <input id="req-dept" type="text" required placeholder="Contoh: head office" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Pengajuan</button>
+        <div id="req-msg" class="hidden"></div>
       </form>
     </div>
   </div>
 
-  <!-- HALAMAN SETELAH LOGIN -->
-  <div id="workspaceView" class="ws-wrap hidden">
-    <div class="ws-box">
-      <div class="ws-header">
-        <div>
-          <div style="font-size:11px;color:#ffd21a;font-weight:800">GENERAL AFFAIR 58 • MAPAN GROUP</div>
-          <h2 id="wsTitle" style="margin:2px 0 2px;font-size:19px">Selamat Datang</h2>
-          <div id="wsSub" style="font-size:12px;color:#ffe9d6">-</div>
-        </div>
-        <div style="display:flex;gap:8px">
-          <button class="btn-light-ga" onclick="loadRequestsList()">↻ Muat Ulang</button>
-          <button class="btn-light-ga" onclick="doLogout()">Keluar</button>
-        </div>
+  <!-- LAYAR DASHBOARD SETELAH LOGIN -->
+  <div id="dashboard-view" class="hidden">
+    <div class="topbar">
+      <div>
+        <small>GENERAL AFFAIR 58 • MAPAN GROUP</small>
+        <h1 id="welcome-title">Selamat Datang</h1>
+        <div id="user-meta" style="font-size:13px;"></div>
       </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-light" onclick="muatDaftarPengajuan()">↻ Muat Ulang</button>
+        <button type="button" class="btn btn-light" onclick="handleLogout()">Keluar</button>
+      </div>
+    </div>
 
-      <div class="ws-card">
-        <div id="adminArea" class="hidden">
-          <h3 style="margin:0 0 4px;font-size:16px">Daftar Pengajuan Akun Karyawan (`ga_account_requests`)</h3>
-          <p style="margin:0 0 10px;font-size:12px;color:#806b60">Pantau pengajuan akun karyawan yang masuk ke Supabase.</p>
-          <div style="overflow:auto">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID Karyawan</th>
-                  <th>Nama</th>
-                  <th>Lokasi / Divisi</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody id="requestsTbody">
-                <tr><td colspan="4">Memuat data...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="memberArea" class="hidden">
-          <div class="alert-box ok" style="margin-top:0">
-            <strong>Akun Aktif:</strong> Password pribadi Anda sudah tersimpan dan siap digunakan.
-          </div>
-        </div>
+    <div class="container">
+      <div class="card">
+        <h3 style="margin-top:0;">Daftar Pengajuan Akun Karyawan (<code>ga_account_requests</code>)</h3>
+        <p style="color:#555; font-size:13px; margin-top:4px;">
+          Klik <strong>ACC</strong> pada pengajuan <em>pending</em> untuk otomatis membuat akun Auth, mengisi profil (<code>must_change_password = true</code>), dan menyetujui pengajuan.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>ID Karyawan</th>
+              <th>Nama</th>
+              <th>Lokasi / Divisi</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-requests">
+            <tr><td colspan="5">Memuat data...</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
 
+  <!-- MODAL WAJIB GANTI PASSWORD -->
+  <div id="force-pw-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">Wajib Ganti Password</h3>
+      <p style="font-size:13px; color:#555;">
+        Ini login pertama Anda menggunakan password sementara. Silakan buat password baru (minimal 6 karakter) sebelum melanjutkan.
+      </p>
+      <form onsubmit="handleForceChangePassword(event)">
+        <div class="field">
+          <label for="new-password">Password Baru</label>
+          <input id="new-password" type="password" minlength="6" required placeholder="Minimal 6 karakter" />
+        </div>
+        <div class="field">
+          <label for="confirm-password">Ulangi Password Baru</label>
+          <input id="confirm-password" type="password" minlength="6" required placeholder="Ketik ulang password baru" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Simpan Password Baru</button>
+        <div id="pw-msg" class="hidden"></div>
+      </form>
+    </div>
+  </div>
+
   <script>
+    // GANTI nilai di bawah ini dengan Project URL & Anon/Publishable Key proyek hdfylnsnqhppppbebfcy milikmu
     const SUPABASE_URL = 'https://hdfylnsnqhppppbebfcy.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_K4pzNbNtVMl3JAjK008w6Q_ARII7_Bm';
+
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let currentUserProfile = null;
 
-    const MASTER_EMPLOYEES = [{"nik": "12647", "nama": "Elsa Tegar Tiara Dewi", "jabatan": "Cashier", "lokasi": "Mie Mapan Kediri"}, {"nik": "12194", "nama": "Moch. Zaini", "jabatan": "Server", "lokasi": "Mie Mapan GWalk"}, {"nik": "13214", "nama": "Isaful Ummah", "jabatan": "Cashier", "lokasi": "Mie Mapan Ponti Sidoarjo"}, {"nik": "10078", "nama": "Sri Dewi Maharani", "jabatan": "Kitchen Captain", "lokasi": "Mie Mapan Gayungsari"}, {"nik": "MG22611447", "nama": "Isti Hidayanti", "jabatan": "Server", "lokasi": "Mie Mapan Delta Plaza"}, {"nik": "13528", "nama": "Imam Ghozali", "jabatan": "Kitchen Crew", "lokasi": "Mie Mapan Gayungsari"}, {"nik": "12722", "nama": "Nina Puspita", "jabatan": "Server Captain", "lokasi": "Mie Mapan GWalk"}, {"nik": "MG22605129", "nama": "Dewa Putra Andrean", "jabatan": "Server", "lokasi": "Mie Mapan Rungkut"}, {"nik": "12429", "nama": "Musthaqim Al Forqon", "jabatan": "Kitchen Crew", "lokasi": "Mie Mapan MERR"}, {"nik": "MG42611483", "nama": "Reihan Malik Syaifudin", "jabatan": "Crew", "lokasi": "Bakso Rombong Sewu"}, {"nik": "MG22611453", "nama": "Mohammad Rafly Novan Handika", "jabatan": "Kitchen Crew", "lokasi": "Mie Mapan Gayungsari"}, {"nik": "KL2608053", "nama": "Erika Wulandari", "jabatan": "Kitchen Crew", "lokasi": "Kedai Kipas 58 Rungkut"}, {"nik": "MG22611466", "nama": "Roihanata Laiyinun Faril Hamra", "jabatan": "Server", "lokasi": "Mie Mapan Imam Bonjol"}, {"nik": "MG32605164", "nama": "Moh. Kukuh Mahardika", "jabatan": "Chef RND", "lokasi": "Pabrik Brigjen Katamso (CK)"}, {"nik": "13354", "nama": "Detty Wedharingratrie", "jabatan": "HR Shared Services Staff", "lokasi": "Head Office Mapan"}, {"nik": "11093", "nama": "Alam Andrian Putranto", "jabatan": "Accounting Staff", "lokasi": "Head Office Mapan"}, {"nik": "13534", "nama": "Firman Arga Arjiansah", "jabatan": "Warehouse Supervisor", "lokasi": "Pabrik Brigjen Katamso (CK)"}, {"nik": "MG22602010", "nama": "Nisa Jalwa Lauzah", "jabatan": "Server", "lokasi": "Mie Mapan PCM"}, {"nik": "10613", "nama": "Bayu Luth El Umaru Ma'Rufi", "jabatan": "Kitchen Crew", "lokasi": "Mie Mapan Baratajaya"}, {"nik": "MG22611463", "nama": "Ila Nurhayati", "jabatan": "Server", "lokasi": "Mie Mapan Rungkut"}, {"nik": "KL2611067", "nama": "Hizkia Anugrah Budi Santoso", "jabatan": "Kitchen Crew", "lokasi": "Kedai Kipas 58 Rungkut"}, {"nik": "13308", "nama": "Bimo Rafi Musyafah", "jabatan": "Cook", "lokasi": "Pabrik Brigjen Katamso (CK)"}, {"nik": "KL2503003", "nama": "Febryan Annas Fernanda", "jabatan": "Crew", "lokasi": "Kedai Kipas 58 Rungkut"}, {"nik": "13530", "nama": "Ariel Adriansyah", "jabatan": "Server", "lokasi": "Mie Mapan Rungkut"}, {"nik": "MG22605134", "nama": "Miftachun Nasywa", "jabatan": "Kitchen Crew", "lokasi": "Mie Mapan Tropodo"}, {"nik": "MG22608329", "nama": "Ahmad Dede Syafarudin", "jabatan": "Kitchen Crew", "lokasi": "Mie Mapan Raya Taman"}, {"nik": "KL2605023", "nama": "Lia Mardiana", "jabatan": "Crew", "lokasi": "Kedai Kipas 58 Rungkut"}, {"nik": "11830", "nama": "Gitaluna Octa Arabella", "jabatan": "Tax Staff", "lokasi": "Head Office Mapan"}, {"nik": "MG32609350", "nama": "Dendy Guswantoro", "jabatan": "Sales & Marketing Manager", "lokasi": "Pabrik Brigjen Katamso (CK)"}];
-    let activeProfile = null;
-
-    function nikToInternalEmail(nik) {
-      const clean = String(nik || '').trim().toLowerCase().replace(/\s+/g, '');
-      return `${clean}@ga-internal.local`;
+    function esc(v) {
+      return String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function showAlert(id, ok, msg) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.innerHTML = `<div class="alert-box ${ok ? 'ok' : 'err'}">${msg}</div>`;
+    function showMsg(elId, text, isError = true) {
+      const el = document.getElementById(elId);
+      el.className = isError ? 'alert-err' : 'alert-ok';
+      el.textContent = text;
+      el.classList.remove('hidden');
     }
 
-    function switchMode(mode) {
-      const isLogin = mode === 'login';
-      document.getElementById('btnTabLogin').classList.toggle('active', isLogin);
-      document.getElementById('btnTabRequest').classList.toggle('active', !isLogin);
-      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
-      document.getElementById('requestForm').classList.toggle('hidden', isLogin);
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('tab-login').classList.toggle('active', isLogin);
+      document.getElementById('tab-request').classList.toggle('active', !isLogin);
+      document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+      document.getElementById('request-form').classList.toggle('hidden', isLogin);
     }
 
-    function checkEmployeeMatch() {
-      const raw = document.getElementById('reqNik').value.trim().toLowerCase();
-      const note = document.getElementById('reqNikNote');
-      const nameEl = document.getElementById('reqFullName');
-      const deptEl = document.getElementById('reqDepartment');
-      if (!raw) {
-        note.textContent = 'ID Karyawan wajib diketik manual oleh pemilik akun.';
-        note.style.color = '#806b60';
+    async function handleLogin(e) {
+      e.preventDefault();
+      const nik = document.getElementById('login-nik').value.trim();
+      const password = document.getElementById('login-password').value;
+      const email = `${nik.toLowerCase()}@ga-internal.local`;
+
+      const { data: authData, error: authErr } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      if (authErr || !authData.user) {
+        showMsg('login-msg', authErr?.message || 'ID Karyawan atau password salah.');
         return;
       }
-      const found = MASTER_EMPLOYEES.find(x => String(x.nik).toLowerCase() === raw);
-      if (found) {
-        nameEl.value = found.nama;
-        deptEl.value = found.lokasi;
-        note.textContent = `Cocok: ${found.nama} (${found.lokasi})`;
-        note.style.color = '#16863b';
-      } else {
-        note.textContent = 'Pastikan ID Karyawan yang diketik manual sudah tepat.';
-        note.style.color = '#92400e';
-      }
-    }
 
-    async function doLogin(e) {
-      e.preventDefault();
-      document.getElementById('loginAlert').innerHTML = '';
-      const nik = document.getElementById('loginNik').value.trim();
-      const password = document.getElementById('loginPassword').value;
-      const btn = document.getElementById('btnSubmitLogin');
-      btn.disabled = true; btn.textContent = 'Memeriksa...';
-
-      try {
-        const email = nikToInternalEmail(nik);
-        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        await afterAuthSuccess(data.user.id);
-      } catch (err) {
-        showAlert('loginAlert', false, `Gagal masuk: ${err.message || 'Periksa ID Karyawan dan Password.'}`);
-      } finally {
-        btn.disabled = false; btn.textContent = 'Masuk ke Sistem';
-      }
-    }
-
-    async function afterAuthSuccess(userId) {
-      const { data: profile, error } = await supabaseClient
+      const { data: profile, error: profErr } = await supabaseClient
         .from('ga_user_profiles')
         .select('*')
-        .eq('id', userId)
+        .eq('id', authData.user.id)
         .single();
 
-      if (error || !profile) {
-        showAlert('loginAlert', false, 'Akun ditemukan di Auth, tetapi profil belum ada di tabel ga_user_profiles.');
+      if (profErr || !profile) {
+        showMsg('login-msg', 'Akun ditemukan di Auth, tetapi profil belum ada di tabel ga_user_profiles.');
         return;
       }
 
-      activeProfile = profile;
-
-      if (profile.must_change_password === true) {
-        document.getElementById('forceNikDisplay').textContent = profile.employee_nik || '-';
-        document.getElementById('forcePasswordModal').classList.remove('hidden');
-        return;
-      }
-
-      document.getElementById('forcePasswordModal').classList.add('hidden');
-      document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('workspaceView').classList.remove('hidden');
-
-      document.getElementById('wsTitle').textContent = `Selamat Datang, ${profile.full_name || profile.employee_nik}`;
-      document.getElementById('wsSub').textContent =
-        `ID Karyawan: ${profile.employee_nik || '-'} • Role: ${profile.role} • Lokasi/Divisi: ${profile.department || '-'}`;
-
-      const isAdmin = profile.role === 'super_admin';
-      document.getElementById('adminArea').classList.toggle('hidden', !isAdmin);
-      document.getElementById('memberArea').classList.toggle('hidden', isAdmin);
-
-      if (isAdmin) {
-        await loadRequestsList();
-      }
+      currentUserProfile = profile;
+      renderSessionView();
     }
 
-    async function doForcePasswordChange(e) {
+    async function handleRequestAccount(e) {
       e.preventDefault();
-      document.getElementById('forcePasswordAlert').innerHTML = '';
-      const p1 = document.getElementById('forceNewPass').value;
-      const p2 = document.getElementById('forceConfirmPass').value;
+      const employee_nik = document.getElementById('req-nik').value.trim();
+      const full_name = document.getElementById('req-name').value.trim();
+      const department = document.getElementById('req-dept').value.trim();
+
+      const { error } = await supabaseClient
+        .from('ga_account_requests')
+        .insert({ employee_nik, full_name, department, status: 'pending' });
+
+      if (error) {
+        showMsg('req-msg', 'Gagal mengirim pengajuan: ' + error.message);
+        return;
+      }
+
+      document.getElementById('request-form').reset();
+      showMsg('req-msg', 'Pengajuan akun berhasil dikirim. Menunggu ACC dari admin.', false);
+    }
+
+    function renderSessionView() {
+      document.getElementById('auth-view').classList.add('hidden');
+      document.getElementById('dashboard-view').classList.remove('hidden');
+
+      document.getElementById('welcome-title').textContent = `Selamat Datang, ${currentUserProfile.full_name || currentUserProfile.employee_nik}`;
+      document.getElementById('user-meta').textContent =
+        `ID Karyawan: ${currentUserProfile.employee_nik} • Role: ${currentUserProfile.role} • Lokasi/Divisi: ${currentUserProfile.department || '-'}`;
+
+      if (currentUserProfile.must_change_password === true) {
+        document.getElementById('force-pw-modal').classList.remove('hidden');
+      } else {
+        document.getElementById('force-pw-modal').classList.add('hidden');
+      }
+
+      muatDaftarPengajuan();
+    }
+
+    async function handleForceChangePassword(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('new-password').value;
+      const p2 = document.getElementById('confirm-password').value;
+
+      if (p1.length < 6) {
+        showMsg('pw-msg', 'Password baru minimal 6 karakter.');
+        return;
+      }
       if (p1 !== p2) {
-        showAlert('forcePasswordAlert', false, 'Konfirmasi password baru tidak sama.');
+        showMsg('pw-msg', 'Konfirmasi password baru tidak sama.');
         return;
       }
 
-      try {
-        const { data: upd, error: authErr } = await supabaseClient.auth.updateUser({ password: p1 });
-        if (authErr) throw authErr;
-
-        const { error: profErr } = await supabaseClient
-          .from('ga_user_profiles')
-          .update({ must_change_password: false })
-          .eq('id', upd.user.id);
-        if (profErr) throw profErr;
-
-        document.getElementById('forcePasswordForm').reset();
-        await afterAuthSuccess(upd.user.id);
-      } catch (err) {
-        showAlert('forcePasswordAlert', false, `Gagal memperbarui password: ${err.message}`);
+      const { error: updAuthErr } = await supabaseClient.auth.updateUser({ password: p1 });
+      if (updAuthErr) {
+        showMsg('pw-msg', 'Gagal memperbarui password: ' + updAuthErr.message);
+        return;
       }
+
+      const { error: updProfErr } = await supabaseClient
+        .from('ga_user_profiles')
+        .update({ must_change_password: false })
+        .eq('id', currentUserProfile.id);
+
+      if (updProfErr) {
+        showMsg('pw-msg', 'Password berubah, tetapi gagal memperbarui status profil: ' + updProfErr.message);
+        return;
+      }
+
+      currentUserProfile.must_change_password = false;
+      document.getElementById('force-pw-modal').classList.add('hidden');
+      alert('Password berhasil diperbarui!');
     }
 
-    async function doRequestAccount(e) {
-      e.preventDefault();
-      document.getElementById('requestAlert').innerHTML = '';
-      const nik = document.getElementById('reqNik').value.trim();
-      const fullName = document.getElementById('reqFullName').value.trim();
-      const dept = document.getElementById('reqDepartment').value.trim();
-      const btn = document.getElementById('btnSubmitRequest');
-      btn.disabled = true; btn.textContent = 'Mengirim...';
-
-      try {
-        const { error } = await supabaseClient
-          .from('ga_account_requests')
-          .insert([{
-            employee_nik: nik,
-            full_name: fullName,
-            department: dept,
-            status: 'pending'
-          }]);
-        if (error) throw error;
-
-        document.getElementById('requestForm').reset();
-        document.getElementById('reqNikNote').textContent = 'ID Karyawan wajib diketik manual oleh pemilik akun.';
-        showAlert('requestAlert', true, `Pengajuan akun untuk ID Karyawan <strong>${nik}</strong> berhasil dikirim.`);
-      } catch (err) {
-        showAlert('requestAlert', false, `Gagal mengirim pengajuan: ${err.message}`);
-      } finally {
-        btn.disabled = false; btn.textContent = 'Kirim Pengajuan Akun';
-      }
-    }
-
-    async function loadRequestsList() {
-      const tbody = document.getElementById('requestsTbody');
-      if (!tbody) return;
-      tbody.innerHTML = '<tr><td colspan="4">Memuat data...</td></tr>';
+    async function muatDaftarPengajuan() {
+      const tbody = document.getElementById('tbody-requests');
+      tbody.innerHTML = '<tr><td colspan="5">Memuat data...</td></tr>';
 
       const { data, error } = await supabaseClient
         .from('ga_account_requests')
@@ -503,36 +309,89 @@
         .order('created_at', { ascending: false });
 
       if (error) {
-        tbody.innerHTML = `<tr><td colspan="4">Gagal memuat: ${error.message}</td></tr>`;
-        return;
-      }
-      if (!data || !data.length) {
-        tbody.innerHTML = '<tr><td colspan="4">Belum ada pengajuan akun karyawan.</td></tr>';
+        tbody.innerHTML = `<tr><td colspan="5">Gagal memuat data: ${esc(error.message)}</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = data.map(r => `
-        <tr>
-          <td><strong>${r.employee_nik}</strong></td>
-          <td>${r.full_name}</td>
-          <td>${r.department || '-'}</td>
-          <td>${r.status}</td>
-        </tr>
-      `).join('');
+      if (!data || data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5">Belum ada pengajuan akun.</td></tr>';
+        return;
+      }
+
+      const canApprove = ['super_admin', 'admin_ga'].includes(currentUserProfile?.role);
+
+      tbody.innerHTML = data.map((row) => {
+        const pending = (row.status || '').toLowerCase() === 'pending';
+        const aksiHtml = (pending && canApprove)
+          ? `<button type="button" class="btn btn-acc" onclick='accPengajuan(${JSON.stringify(row.id)}, ${JSON.stringify(row.employee_nik)}, ${JSON.stringify(row.full_name)})'>ACC</button>`
+          : `<span>-</span>`;
+
+        return `
+          <tr>
+            <td><strong>${esc(row.employee_nik)}</strong></td>
+            <td>${esc(row.full_name)}</td>
+            <td>${esc(row.department)}</td>
+            <td>${esc(row.status)}</td>
+            <td>${aksiHtml}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
-    async function doLogout() {
+    async function accPengajuan(requestId, employeeNik, fullName) {
+      const defaultTemp = `Mapan${String(employeeNik).trim()}`;
+      const tempPassword = prompt(
+        `Masukkan password sementara untuk ${fullName} (ID: ${employeeNik}, minimal 6 karakter):`,
+        defaultTemp
+      );
+      if (tempPassword === null) return;
+
+      const cleanPw = tempPassword.trim();
+      if (cleanPw.length < 6) {
+        alert('Password sementara minimal 6 karakter.');
+        return;
+      }
+
+      const { data, error } = await supabaseClient.functions.invoke('approve-account-request', {
+        body: { request_id: requestId, temp_password: cleanPw },
+      });
+
+      if (error || data?.error) {
+        alert('Gagal ACC akun: ' + (data?.error || error?.message || 'Terjadi kesalahan'));
+        return;
+      }
+
+      alert(
+        `Akun otomatis dibuat!\n` +
+        `Nama: ${fullName}\n` +
+        `ID Karyawan: ${employeeNik}\n` +
+        `Password Sementara: ${cleanPw}\n` +
+        `Karyawan akan diminta ganti password saat pertama kali login.`
+      );
+
+      await muatDaftarPengajuan();
+    }
+
+    async function handleLogout() {
       await supabaseClient.auth.signOut();
-      activeProfile = null;
-      document.getElementById('forcePasswordModal').classList.add('hidden');
-      document.getElementById('workspaceView').classList.add('hidden');
-      document.getElementById('loginView').classList.remove('hidden');
+      currentUserProfile = null;
+      document.getElementById('dashboard-view').classList.add('hidden');
+      document.getElementById('force-pw-modal').classList.add('hidden');
+      document.getElementById('auth-view').classList.remove('hidden');
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-      const { data } = await supabaseClient.auth.getSession();
-      if (data && data.session && data.session.user) {
-        await afterAuthSuccess(data.session.user.id);
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session?.user) {
+        const { data: profile } = await supabaseClient
+          .from('ga_user_profiles')
+          .select('*')
+          .eq('id', session.user.id)
+          .single();
+        if (profile) {
+          currentUserProfile = profile;
+          renderSessionView();
+        }
       }
     });
   </script>
