@@ -121,7 +121,7 @@
           <p class="desc">Gunakan <strong>ID Karyawan</strong> dan <strong>Password</strong> Anda (tidak perlu mengisi alamat email).</p>
           <div class="form-group">
             <label for="loginNik">ID Karyawan</label>
-            <input id="loginNik" type="text" placeholder="Contoh: GA-001 atau 12647" required />
+            <input id="loginNik" type="text" autocomplete="off" placeholder="Ketik ID Karyawan Anda" required />
           </div>
           <div class="form-group">
             <label for="loginPassword">Password</label>
@@ -132,15 +132,14 @@
           <div id="loginAlert"></div>
         </form>
 
-        <!-- Form Pengajuan Akun Baru Karyawan -->
+        <!-- Form Pengajuan Akun Baru Karyawan (ID Karyawan ditulis manual tanpa daftar pilihan) -->
         <form id="requestForm" class="hidden" onsubmit="handleAccountRequest(event)">
           <h2>Ajukan Akun Karyawan</h2>
-          <p class="desc">Isi <strong>ID Karyawan</strong> untuk mencocokkan data karyawan aktif secara otomatis, lalu kirim pengajuan ke GA.</p>
+          <p class="desc">Ketik <strong>ID Karyawan</strong> Anda secara manual (tidak tersedia daftar pilihan agar tidak disalahgunakan orang lain), lalu lengkapi data pengajuan.</p>
           <div class="form-group">
-            <label for="reqNik">ID Karyawan</label>
-            <input id="reqNik" type="text" list="employeeNikList" placeholder="Ketik atau pilih ID Karyawan" oninput="autofillEmployeeByNik()" required />
-            <datalist id="employeeNikList"></datalist>
-            <div class="hint" id="nikMatchStatus">Acuan data karyawan aktif Mapan Group</div>
+            <label for="reqNik">ID Karyawan (Tulis Manual)</label>
+            <input id="reqNik" type="text" autocomplete="off" spellcheck="false" placeholder="Ketik ID Karyawan Anda secara manual" oninput="autofillEmployeeByNik()" required />
+            <div class="hint" id="nikMatchStatus">ID Karyawan harus diketik manual oleh pemilik akun.</div>
           </div>
           <div class="form-group">
             <label for="reqName">Nama Lengkap</label>
@@ -164,7 +163,7 @@
         <h2>Alur Aktivasi Akun GA 58</h2>
         <p class="desc">Proses pembuatan akun dirancang terstruktur agar penggunaan ID Karyawan tetap aman:</p>
         <ul style="padding-left:18px; font-size:13.5px; color:#334155; line-height:1.6; margin-bottom:14px;">
-          <li><strong>1. Pengajuan Akun:</strong> Karyawan mengajukan akun dengan ID Karyawan (tanpa email pribadi/kantor).</li>
+          <li><strong>1. Pengajuan Akun:</strong> Karyawan mengetik manual ID Karyawan (tanpa daftar pilihan dan tanpa email pribadi/kantor).</li>
           <li><strong>2. Pembuatan Akun oleh GA:</strong> Super Admin / GA membuatkan akun dengan ID Karyawan + password sementara (`must_change_password = true`).</li>
           <li><strong>3. Wajib Ganti Password:</strong> Saat pertama kali masuk, pengguna wajib mengganti password sebelum memakai portal.</li>
         </ul>
@@ -240,7 +239,7 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_K4pzNbNtVMl3JAjK008w6Q_ARII7_Bm';
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // Acuan data karyawan aktif Mapan Group (diperluas ke seluruh 613 karyawan aktif saat sinkronisasi/ekspor)
+    // Acuan internal data karyawan aktif Mapan Group untuk verifikasi saat ID Karyawan diketik manual
     const MASTER_EMPLOYEES = [{"nik": "12647", "nama": "Elsa Tegar Tiara Dewi", "jabatan": "Cashier", "lokasi": "Mie Mapan Kediri", "kode_lokasi": "PKB", "level": "Crew/Operator C-KR", "org": "Operations", "status": "Aktif"}, {"nik": "12194", "nama": "Moch. Zaini", "jabatan": "Server", "lokasi": "Mie Mapan GWalk", "kode_lokasi": "RTG", "level": "Crew/Operator D-SBY", "org": "Operations", "status": "Aktif"}, {"nik": "13214", "nama": "Isaful Ummah", "jabatan": "Cashier", "lokasi": "Mie Mapan Ponti Sidoarjo", "kode_lokasi": "RPT", "level": "Crew/Operator D-SBY", "org": "Operations", "status": "Aktif"}, {"nik": "10078", "nama": "Sri Dewi Maharani", "jabatan": "Kitchen Captain", "lokasi": "Mie Mapan Gayungsari", "kode_lokasi": "GYB", "level": "Crew/Operator H-SBY", "org": "Operations", "status": "Aktif"}, {"nik": "MG22611447", "nama": "Isti Hidayanti", "jabatan": "Server", "lokasi": "Mie Mapan Delta Plaza", "kode_lokasi": "DLT", "level": "Crew Ojt (SBY)", "org": "Operations", "status": "Aktif"}, {"nik": "13528", "nama": "Imam Ghozali", "jabatan": "Kitchen Crew", "lokasi": "Mie Mapan Gayungsari", "kode_lokasi": "GYB", "level": "Crew/Operator D-SBY", "org": "Operations", "status": "Aktif"}, {"nik": "12722", "nama": "Nina Puspita", "jabatan": "Server Captain", "lokasi": "Mie Mapan GWalk", "kode_lokasi": "RTG", "level": "Crew Q (Sby)", "org": "Operations", "status": "Aktif"}, {"nik": "MG22605129", "nama": "Dewa Putra Andrean", "jabatan": "Server", "lokasi": "Mie Mapan Rungkut", "kode_lokasi": "RMT", "level": "Crew/Operator A-SBY", "org": "Operations", "status": "Aktif"}, {"nik": "12429", "nama": "Musthaqim Al Forqon", "jabatan": "Kitchen Crew", "lokasi": "Mie Mapan MERR", "kode_lokasi": "SKN", "level": "Crew/Operator D-SBY", "org": "Operations", "status": "Aktif"}, {"nik": "MG42611483", "nama": "Reihan Malik Syaifudin", "jabatan": "Crew", "lokasi": "Bakso Rombong Sewu", "kode_lokasi": "BRS", "level": "Crew Ojt (BRS)", "org": "Operations", "status": "Aktif"}, {"nik": "MG22611453", "nama": "Mohammad Rafly Novan Handika", "jabatan": "Kitchen Crew", "lokasi": "Mie Mapan Gayungsari", "kode_lokasi": "GYB", "level": "Crew Ojt (SBY)", "org": "Operations", "status": "Aktif"}, {"nik": "KL2608053", "nama": "Erika Wulandari", "jabatan": "Kitchen Crew", "lokasi": "Kedai Kipas 58 Rungkut", "kode_lokasi": "KK5R", "level": "Crew C (K58)", "org": "Operations", "status": "Aktif"}, {"nik": "MG22611466", "nama": "Roihanata Laiyinun Faril Hamra", "jabatan": "Server", "lokasi": "Mie Mapan Imam Bonjol", "kode_lokasi": "IMB", "level": "Crew Ojt (SBY)", "org": "Operations", "status": "Aktif"}, {"nik": "MG32605164", "nama": "Moh. Kukuh Mahardika", "jabatan": "Chef RND", "lokasi": "Pabrik Brigjen Katamso (CK)", "kode_lokasi": "BKCK", "level": "Manager", "org": "Central Kitchen", "status": "Aktif"}, {"nik": "13354", "nama": "Detty Wedharingratrie", "jabatan": "HR Shared Services Staff", "lokasi": "Head Office Mapan", "kode_lokasi": "HO", "level": "Staff A", "org": "Human Resources Development", "status": "Aktif"}, {"nik": "11093", "nama": "Alam Andrian Putranto", "jabatan": "Accounting Staff", "lokasi": "Head Office Mapan", "kode_lokasi": "HO", "level": "Staff O", "org": "Finance & Accounting", "status": "Aktif"}, {"nik": "13534", "nama": "Firman Arga Arjiansah", "jabatan": "Warehouse Supervisor", "lokasi": "Pabrik Brigjen Katamso (CK)", "kode_lokasi": "BKCK", "level": "Supervisor", "org": "Central Kitchen", "status": "Aktif"}, {"nik": "MG22602010", "nama": "Nisa Jalwa Lauzah", "jabatan": "Server", "lokasi": "Mie Mapan PCM", "kode_lokasi": "PCM", "level": "Crew/Operator D-SBY", "org": "Operations", "status": "Aktif"}, {"nik": "10613", "nama": "Bayu Luth El Umaru Ma'Rufi", "jabatan": "Kitchen Crew", "lokasi": "Mie Mapan Baratajaya", "kode_lokasi": "BRJ", "level": "Crew/Operator F-SBY", "org": "Operations", "status": "Aktif"}, {"nik": "MG22611463", "nama": "Ila Nurhayati", "jabatan": "Server", "lokasi": "Mie Mapan Rungkut", "kode_lokasi": "RMT", "level": "Crew Ojt (SBY)", "org": "Operations", "status": "Aktif"}, {"nik": "KL2611067", "nama": "Hizkia Anugrah Budi Santoso", "jabatan": "Kitchen Crew", "lokasi": "Kedai Kipas 58 Rungkut", "kode_lokasi": "KK5R", "level": "Crew Ojt (Kipas 58)", "org": "Operations", "status": "Aktif"}, {"nik": "13308", "nama": "Bimo Rafi Musyafah", "jabatan": "Cook", "lokasi": "Pabrik Brigjen Katamso (CK)", "kode_lokasi": "BKCK", "level": "Staff (Ck)", "org": "Central Kitchen", "status": "Aktif"}, {"nik": "KL2503003", "nama": "Febryan Annas Fernanda", "jabatan": "Crew", "lokasi": "Kedai Kipas 58 Rungkut", "kode_lokasi": "KK5R", "level": "Crew C (K58)", "org": "Operations", "status": "Aktif"}, {"nik": "13530", "nama": "Ariel Adriansyah", "jabatan": "Server", "lokasi": "Mie Mapan Rungkut", "kode_lokasi": "RMT", "level": "Crew/Operator D-SBY", "org": "Operations", "status": "Aktif"}, {"nik": "MG22605134", "nama": "Miftachun Nasywa", "jabatan": "Kitchen Crew", "lokasi": "Mie Mapan Tropodo", "kode_lokasi": "TPD", "level": "Crew/Operator A-SBY", "org": "Operations", "status": "Aktif"}, {"nik": "MG22608329", "nama": "Ahmad Dede Syafarudin", "jabatan": "Kitchen Crew", "lokasi": "Mie Mapan Raya Taman", "kode_lokasi": "MMRT", "level": "Crew/Operator A-SBY", "org": "Operations", "status": "Aktif"}, {"nik": "KL2605023", "nama": "Lia Mardiana", "jabatan": "Crew", "lokasi": "Kedai Kipas 58 Rungkut", "kode_lokasi": "KK5R", "level": "Crew C (K58)", "org": "Operations", "status": "Aktif"}, {"nik": "11830", "nama": "Gitaluna Octa Arabella", "jabatan": "Tax Staff", "lokasi": "Head Office Mapan", "kode_lokasi": "HO", "level": "Staff A", "org": "Finance & Accounting", "status": "Aktif"}, {"nik": "MG32609350", "nama": "Dendy Guswantoro", "jabatan": "Sales & Marketing Manager", "lokasi": "Pabrik Brigjen Katamso (CK)", "kode_lokasi": "BKCK", "level": "Manager", "org": "Sales Marketing", "status": "Aktif"}];
 
     let currentSession = null;
@@ -266,14 +265,6 @@
       document.getElementById('requestForm').classList.toggle('hidden', isLogin);
     }
 
-    function initEmployeeDatalist() {
-      const dl = document.getElementById('employeeNikList');
-      if (!dl) return;
-      dl.innerHTML = MASTER_EMPLOYEES.map(emp =>
-        `<option value="${emp.nik}">${emp.nama} — ${emp.lokasi}</option>`
-      ).join('');
-    }
-
     function autofillEmployeeByNik() {
       const rawNik = document.getElementById('reqNik').value.trim().toLowerCase();
       const statusEl = document.getElementById('nikMatchStatus');
@@ -282,7 +273,7 @@
       const jobInput = document.getElementById('reqJobTitle');
 
       if (!rawNik) {
-        statusEl.textContent = 'Acuan data karyawan aktif Mapan Group';
+        statusEl.textContent = 'ID Karyawan harus diketik manual oleh pemilik akun.';
         statusEl.style.color = '#64748b';
         return;
       }
@@ -292,10 +283,10 @@
         nameInput.value = found.nama;
         locInput.value = found.lokasi;
         jobInput.value = found.jabatan;
-        statusEl.textContent = `Cocok dengan karyawan aktif: ${found.nama} (${found.lokasi})`;
+        statusEl.textContent = `ID Karyawan terverifikasi pada data aktif: ${found.nama} (${found.lokasi}).`;
         statusEl.style.color = '#065f46';
       } else {
-        statusEl.textContent = 'ID Karyawan belum terdaftar di cuplikan lokal; pastikan ID Karyawan benar.';
+        statusEl.textContent = 'ID Karyawan sedang diperiksa/belum ada di cuplikan lokal; pastikan ID Karyawan ditulis dengan tepat.';
         statusEl.style.color = '#92400e';
       }
     }
@@ -410,7 +401,7 @@
         if (error) throw error;
 
         document.getElementById('requestForm').reset();
-        document.getElementById('nikMatchStatus').textContent = 'Acuan data karyawan aktif Mapan Group';
+        document.getElementById('nikMatchStatus').textContent = 'ID Karyawan harus diketik manual oleh pemilik akun.';
         showAlert('requestAlert', 'ok', `Pengajuan akun untuk ID Karyawan <strong>${nik}</strong> berhasil dikirim. Silakan tunggu pembuatan akun &amp; password sementara dari GA.`);
       } catch (err) {
         showAlert('requestAlert', 'err', `Gagal mengirim pengajuan: ${err.message}`);
@@ -491,7 +482,6 @@
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-      initEmployeeDatalist();
       const { data } = await supabaseClient.auth.getSession();
       if (data && data.session && data.session.user) {
         currentSession = data.session;
