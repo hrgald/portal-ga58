@@ -368,21 +368,21 @@
         return;
       }
 
-      const { data, error } = await supabaseClient.functions.invoke('approve-account-request', {
-        body: { request_id: requestId, temp_password: cleanPw },
-      });
+      const { error } = await supabaseClient
+        .from('ga_account_requests')
+        .update({ status: 'approved' })
+        .eq('id', requestId);
 
-      if (error || data?.error) {
-        alert('Gagal ACC akun: ' + (data?.error || error?.message || 'Terjadi kesalahan'));
+      if (error) {
+        alert('Gagal mengubah status pengajuan: ' + error.message);
         return;
       }
 
       alert(
-        `Akun otomatis dibuat!\n` +
+        `Pengajuan disetujui (approved)!\n` +
         `Nama: ${fullName}\n` +
         `ID Karyawan: ${employeeNik}\n` +
-        `Password Sementara: ${cleanPw}\n` +
-        `Karyawan akan diminta ganti password saat pertama kali login.`
+        `Password Sementara untuk dicatat: ${cleanPw}`
       );
 
       await muatDaftarPengajuan();
