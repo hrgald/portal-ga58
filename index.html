@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GA Management System • Mapan Group</title>
+  <title>GA Management System • Mapan Group (GA 58)</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
     :root {
       --primary: #7a1c1c;
-      --primary-dark: #571212;
-      --gold: #c8963e;
-      --gold-light: #fef3c7;
-      --bg: #f6f4f0;
+      --primary-dark: #521010;
+      --gold: #d49b35;
+      --gold-soft: #fef3c7;
+      --bg: #f6f3ee;
       --card: #ffffff;
       --text: #1f2937;
       --muted: #6b7280;
@@ -29,90 +30,107 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
+      padding-bottom: 24px;
     }
 
     .hidden {
       display: none !important;
     }
 
+    /* Topbar & Hero Strip */
     .topbar {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 16px 24px;
+      padding: 14px 22px;
       border-bottom: 3px solid var(--gold);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .topbar h1 {
       margin: 0;
-      font-size: 20px;
+      font-size: 19px;
       letter-spacing: 0.3px;
     }
 
     .topbar p {
-      margin: 3px 0 0;
-      font-size: 13px;
-      color: #f3e8d2;
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: #fde68a;
+    }
+
+    .hero-strip {
+      background: linear-gradient(90deg, #6b1616 0%, #8f2222 65%, #a87923 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border: 1px solid rgba(212, 155, 53, 0.45);
+    }
+
+    .hero-strip strong {
+      font-size: 15px;
+      color: #fde68a;
+      display: block;
+    }
+
+    .hero-strip span {
+      font-size: 12.5px;
+      color: #f9fafb;
     }
 
     .container {
-      max-width: 1160px;
-      margin: 24px auto;
-      padding: 0 16px;
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 14px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .auth-box {
-      max-width: 460px;
-      margin: 36px auto;
+      max-width: 450px;
+      margin: 34px auto;
+    }
+
+    .tabs, .module-nav, .sub-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
     }
 
-    .tab-btn {
-      flex: 1;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      background: #f9fafb;
-      color: var(--text);
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
     .module-nav {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .mod-btn {
-      padding: 9px 14px;
+    .sub-tabs {
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .tab-btn, .mod-btn, .sub-btn {
+      padding: 8px 13px;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
@@ -122,31 +140,42 @@
       cursor: pointer;
     }
 
-    .mod-btn.active {
+    .tab-btn {
+      flex: 1;
+      background: #f9fafb;
+    }
+
+    .tab-btn.active, .mod-btn.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
 
+    .sub-btn.active {
+      background: var(--gold-soft);
+      color: var(--primary-dark);
+      border-color: var(--gold);
+    }
+
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
     }
 
     .stat-box {
-      background: #faf8f5;
+      background: #faf8f4;
       border: 1px solid var(--border);
       border-left: 4px solid var(--gold);
       border-radius: 10px;
-      padding: 14px;
+      padding: 13px;
     }
 
     .stat-label {
@@ -156,35 +185,35 @@
     }
 
     .stat-val {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--primary-dark);
       margin-top: 4px;
     }
 
     .form-group {
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .form-group label {
       display: block;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .form-group input,
     .form-group select,
     .form-group textarea {
       width: 100%;
-      padding: 9px 12px;
+      padding: 8px 11px;
       border: 1px solid #d1d5db;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     .btn {
-      padding: 9px 15px;
+      padding: 8px 14px;
       border: none;
       border-radius: 8px;
       font-weight: 600;
@@ -205,6 +234,11 @@
       background: var(--primary-dark);
     }
 
+    .btn-gold {
+      background: var(--gold);
+      color: #1f2937;
+    }
+
     .btn-full {
       width: 100%;
     }
@@ -212,7 +246,7 @@
     .btn-acc {
       background: var(--success);
       color: #fff;
-      padding: 6px 12px;
+      padding: 5px 11px;
       font-size: 12px;
     }
 
@@ -223,15 +257,15 @@
     }
 
     .btn-logout {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.15);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     .alert {
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       margin-top: 10px;
     }
 
@@ -254,11 +288,11 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13.5px;
+      font-size: 13px;
     }
 
     th, td {
-      padding: 10px 12px;
+      padding: 9px 11px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
@@ -271,10 +305,10 @@
 
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
     }
 
     .badge-pending {
@@ -287,11 +321,37 @@
       color: #166534;
     }
 
+    .badge-backdate {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
     .badge-role {
-      background: var(--gold-light);
+      background: var(--gold-soft);
       color: var(--primary-dark);
       border: 1px solid var(--gold);
       padding: 4px 10px;
+    }
+
+    /* Label QR 6,5 cm x 3 cm (Citizen CL-E321) */
+    .label-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .qr-label-box {
+      width: 65mm;
+      height: 30mm;
+      border: 1px dashed #374151;
+      border-radius: 4px;
+      padding: 6px 8px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 10px;
     }
 
     .modal-backdrop {
@@ -310,8 +370,62 @@
       width: 100%;
       max-width: 420px;
       border-radius: 12px;
-      padding: 24px;
+      padding: 22px;
       box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 74px;
+      }
+
+      .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--primary-dark);
+        border-top: 2px solid var(--gold);
+        z-index: 900;
+        justify-content: space-around;
+        padding: 6px 4px;
+      }
+
+      .mobile-bottom-nav button {
+        background: transparent;
+        border: none;
+        color: #f3e8d2;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 6px 4px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .mobile-bottom-nav button.active {
+        background: var(--gold);
+        color: #1f2937;
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-label-area, #print-label-area * {
+        visibility: visible;
+      }
+      #print-label-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
     }
   </style>
 </head>
@@ -320,11 +434,11 @@
   <!-- TOPBAR -->
   <header class="topbar">
     <div>
-      <h1>GA MANAGEMENT SYSTEM • MAPAN GROUP</h1>
-      <p>Portal Layanan & Administrasi General Affair</p>
+      <h1>GA MANAGEMENT SYSTEM • GENERAL AFFAIR 58</h1>
+      <p>Mapan Group • Manage, Monitor, Control</p>
     </div>
     <div id="topbar-actions" class="hidden" style="display:flex; gap:10px; align-items:center;">
-      <span id="topbar-user-info" style="font-size:13px;"></span>
+      <span id="topbar-user-info" style="font-size:12.5px;"></span>
       <button type="button" class="btn btn-logout" onclick="logoutAkun()">Keluar</button>
     </div>
   </header>
@@ -369,65 +483,96 @@
     </div>
   </main>
 
-  <!-- DASHBOARD UTAMA 6 MODUL -->
+  <!-- DASHBOARD 6 MODUL -->
   <section id="dashboard-section" class="container hidden">
-    <!-- KARTU PROFIL & ROLE -->
-    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <div class="hero-strip">
       <div>
-        <h2 id="welcome-title" style="margin:0 0 4px; color:var(--primary);">Selamat Datang</h2>
-        <div id="welcome-meta" style="font-size:13.5px; color:var(--muted);"></div>
+        <strong>Manage, Monitor, Control — Operasional General Affair</strong>
+        <span id="welcome-meta">Memuat identitas pengguna...</span>
       </div>
-      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <div style="display:flex; gap:8px; align-items:center;">
         <span id="role-badge" class="badge badge-role">USER</span>
         <button type="button" class="btn btn-outline" onclick="refreshActiveView()">↻ Muat Ulang</button>
       </div>
     </div>
 
-    <!-- NAVIGASI 6 MODUL OPERASIONAL -->
+    <div class="card" style="padding:13px 18px;">
+      <h2 id="welcome-title" style="margin:0; font-size:17px; color:var(--primary-dark);">Selamat Datang</h2>
+    </div>
+
+    <!-- NAVIGASI 6 MODUL -->
     <nav id="module-nav" class="module-nav">
       <button type="button" class="mod-btn active" data-mod="kendaraan" onclick="switchModule('kendaraan')">1. Kendaraan</button>
       <button type="button" class="mod-btn" data-mod="inventaris" onclick="switchModule('inventaris')">2. Inventaris</button>
       <button type="button" class="mod-btn" data-mod="aset" onclick="switchModule('aset')">3. Aset & Stock Opname</button>
       <button type="button" class="mod-btn" data-mod="garansi" onclick="switchModule('garansi')">4. Garansi</button>
-      <button type="button" class="mod-btn" data-mod="perencanaan" onclick="switchModule('perencanaan')">5. Perencanaan Kerja</button>
+      <button type="button" class="mod-btn" data-mod="perencanaan" onclick="switchModule('perencanaan')">5. Perencanaan & Tagihan</button>
       <button type="button" class="mod-btn" data-mod="kinerja" onclick="switchModule('kinerja')">6. Laporan Kinerja</button>
       <button type="button" class="mod-btn hidden" id="nav-akun-btn" data-mod="akun" onclick="switchModule('akun')">Persetujuan Akun</button>
     </nav>
 
-    <!-- MODUL 1: KENDARAAN (KIR, STNK, SERVICE, BOOKING) -->
+    <!-- MODUL 1: KENDARAAN (BOOKING, SERVIS/KIR/STNK & SPIDOMETER PEMINJAM TERAKHIR) -->
     <div id="mod-kendaraan" class="card module-panel">
-      <h3 style="margin:0 0 6px;">1. Manajemen Kendaraan (KIR, STNK, Servis & Booking)</h3>
+      <h3 style="margin:0 0 6px;">1. Manajemen Kendaraan & Spidometer Peminjam Terakhir</h3>
       <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
-        Pengajuan pemakaian unit dan pemantauan jatuh tempo STNK, KIR, serta servis berkala.
+        Spidometer mutakhir otomatis mengacu pada input pengembalian peminjam paling akhir dalam urutan waktu.
       </p>
 
+      <div class="grid-3">
+        <div class="stat-box">
+          <div class="stat-label">Spidometer Mutakhir (Peminjam Terakhir)</div>
+          <div id="latest-odo-val" class="stat-val">0 km</div>
+          <div id="latest-odo-meta" style="font-size:12px; color:var(--muted); margin-top:3px;">Belum ada update pengembalian</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Pengingat KIR & STNK</div>
+          <div class="stat-val" style="font-size:15px;">Pajak Tahunan, 5 Thn & KIR</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:3px;">Dipantau rutin oleh GA</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Laporan / Booking</div>
+          <div id="total-booking-val" class="stat-val">0</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:3px;">Riwayat tersimpan</div>
+        </div>
+      </div>
+
       <div class="grid-2">
-        <form onsubmit="submitVehicleBooking(event)" style="border:1px solid var(--border); border-radius:10px; padding:14px;">
-          <h4 style="margin:0 0 10px;">Form Booking Kendaraan</h4>
+        <form onsubmit="submitVehicleBookingAndOdo(event)" style="border:1px solid var(--border); border-radius:10px; padding:14px;">
+          <h4 style="margin:0 0 10px;">Form Booking / Pengembalian & Update Spidometer</h4>
           <div class="form-group">
-            <label for="book-date">Tanggal Pakai</label>
-            <input type="date" id="book-date" required />
+            <label for="book-unit">Unit Kendaraan & Plat</label>
+            <input type="text" id="book-unit" placeholder="Contoh: Gran Max Box • L 8821 MP" required />
+          </div>
+          <div class="grid-2" style="gap:8px;">
+            <div class="form-group">
+              <label for="book-date">Tanggal</label>
+              <input type="date" id="book-date" required />
+            </div>
+            <div class="form-group">
+              <label for="book-time">Jam Pengembalian / Catat</label>
+              <input type="time" id="book-time" value="16:00" required />
+            </div>
           </div>
           <div class="form-group">
-            <label for="book-unit">Unit Kendaraan</label>
-            <input type="text" id="book-unit" placeholder="Contoh: Daihatsu Gran Max / Operasional" required />
+            <label for="book-odo">Spidometer / KM Akhir Peminjam</label>
+            <input type="number" id="book-odo" min="0" placeholder="Contoh: 45250" required />
           </div>
           <div class="form-group">
-            <label for="book-dest">Tujuan & Keperluan</label>
-            <input type="text" id="book-dest" placeholder="Contoh: Kunjungan Outlet / Pengiriman" required />
+            <label for="book-dest">Tujuan / Keterangan</label>
+            <input type="text" id="book-dest" placeholder="Contoh: Kembali dari Outlet Kediri" required />
           </div>
-          <button type="submit" class="btn btn-primary">Ajukan Booking</button>
+          <button type="submit" class="btn btn-primary">Simpan & Update Spidometer</button>
           <div id="book-msg" class="alert hidden"></div>
         </form>
 
         <div>
-          <h4 style="margin:0 0 10px;">Daftar Unit & Jadwal Booking</h4>
+          <h4 style="margin:0 0 10px;">Riwayat Peminjaman & Spidometer</h4>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Unit / Pemohon</th>
-                  <th>Tanggal / Keperluan</th>
+                  <th>Unit & Peminjam</th>
+                  <th>Waktu & KM</th>
                   <th>Status</th>
                   <th id="th-book-aksi" class="hidden">Aksi</th>
                 </tr>
@@ -441,44 +586,44 @@
       </div>
     </div>
 
-    <!-- MODUL 2: INVENTARIS (ATK, SERAGAM, NON-ASET) -->
+    <!-- MODUL 2: INVENTARIS (ATK, SERAGAM OUTLET, NON-ASET) -->
     <div id="mod-inventaris" class="card module-panel hidden">
       <h3 style="margin:0 0 6px;">2. Manajemen Inventaris (ATK, Seragam & Barang Non-Aset)</h3>
       <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
-        Ajukan kebutuhan barang operasional dan pantau stok / status pengajuan.
+        Pengajuan kebutuhan ATK, seragam (cantumkan ukuran S/M/L/XL/XXL), dan barang non-aset.
       </p>
 
       <div class="grid-2">
         <form onsubmit="submitInventoryRequest(event)" style="border:1px solid var(--border); border-radius:10px; padding:14px;">
           <h4 style="margin:0 0 10px;">Form Pengajuan Barang</h4>
           <div class="form-group">
-            <label for="inv-category">Kategori</label>
+            <label for="inv-category">Jenis Inventaris</label>
             <select id="inv-category">
               <option value="ATK">ATK</option>
-              <option value="Seragam">Seragam</option>
+              <option value="Seragam Outlet">Seragam Outlet</option>
               <option value="Barang Non-Aset">Barang Non-Aset</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="inv-item">Nama Barang & Ukuran/Keterangan</label>
-            <input type="text" id="inv-item" placeholder="Contoh: Kertas Struk Thermal / Seragam L" required />
+            <label for="inv-item">Nama Barang / Ukuran Seragam</label>
+            <input type="text" id="inv-item" placeholder="Contoh: Kertas Struk / Seragam Crew Size L" required />
           </div>
           <div class="form-group">
             <label for="inv-qty">Jumlah</label>
             <input type="number" id="inv-qty" min="1" value="1" required />
           </div>
-          <button type="submit" class="btn btn-primary">Kirim Pengajuan Barang</button>
+          <button type="submit" class="btn btn-primary">Kirim Pengajuan</button>
           <div id="inv-msg" class="alert hidden"></div>
         </form>
 
         <div>
-          <h4 style="margin:0 0 10px;">Riwayat Pengajuan Barang</h4>
+          <h4 style="margin:0 0 10px;">Daftar Pengajuan Inventaris</h4>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Barang</th>
-                  <th>Jumlah</th>
+                  <th>Barang & Pemohon</th>
+                  <th>Qty</th>
                   <th>Status</th>
                   <th id="th-inv-aksi" class="hidden">Aksi</th>
                 </tr>
@@ -492,51 +637,104 @@
       </div>
     </div>
 
-    <!-- MODUL 3: ASET (STOCK OPNAME & MUTASI) -->
+    <!-- MODUL 3: ASET & STOCK OPNAME (TERPISAH: FOKUS STOCK OPNAME & MANAJEMEN ASET) -->
     <div id="mod-aset" class="card module-panel hidden">
-      <h3 style="margin:0 0 6px;">3. Manajemen Aset (Stock Opname & Mutasi)</h3>
-      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
-        Pencatatan hasil pengecekan fisik aset (Stock Opname) dan mutasi lokasi/PIC.
-      </p>
+      <h3 style="margin:0 0 8px;">3. Aset & Stock Opname (Selaras Business Central)</h3>
 
-      <form onsubmit="submitStockOpname(event)" class="grid-3" style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px;">
-        <div class="form-group" style="margin:0;">
-          <label for="so-code">Kode / Nama Aset</label>
-          <input type="text" id="so-code" placeholder="Contoh: AST-58-001 • POS Kasir" required />
-        </div>
-        <div class="form-group" style="margin:0;">
-          <label for="so-location">Lokasi / Outlet</label>
-          <input type="text" id="so-location" placeholder="Contoh: Mie Mapan Kediri" required />
-        </div>
-        <div class="form-group" style="margin:0;">
-          <label for="so-condition">Kondisi Fisik</label>
-          <select id="so-condition">
-            <option value="Baik">Baik</option>
-            <option value="Rusak Ringan">Rusak Ringan</option>
-            <option value="Rusak Berat">Rusak Berat</option>
-            <option value="Mutasi">Mutasi</option>
-          </select>
-        </div>
-        <div style="grid-column: 1 / -1;">
-          <button type="submit" class="btn btn-primary">Simpan Stock Opname / Mutasi</button>
-          <span id="so-msg" class="alert hidden" style="margin-left:10px;"></span>
-        </div>
-      </form>
+      <div class="sub-tabs">
+        <button type="button" id="subtab-so-btn" class="sub-btn active" onclick="switchAssetSubTab('so')">Fokus Stock Opname</button>
+        <button type="button" id="subtab-master-btn" class="sub-btn" onclick="switchAssetSubTab('master')">Manajemen Aset & Label QR</button>
+      </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Aset</th>
-              <th>Lokasi</th>
-              <th>Kondisi</th>
-              <th>Pemeriksa</th>
-            </tr>
-          </thead>
-          <tbody id="tbody-assets">
-            <tr><td colspan="4">Memuat data aset & stock opname...</td></tr>
-          </tbody>
-        </table>
+      <!-- SUB-TAB A: FOKUS STOCK OPNAME -->
+      <div id="asset-sub-so">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <span style="font-size:13px; color:var(--muted);">
+            Catatan bersifat opsional (kosong jika tidak ada catatan khusus) & petugas dicatat nama orangnya saja.
+          </span>
+          <button type="button" class="btn btn-gold" onclick="exportStockOpnameExcel()">📥 Ekspor Hasil SO (.XLSX)</button>
+        </div>
+
+        <form onsubmit="submitStockOpname(event)" class="grid-3" style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px;">
+          <div class="form-group" style="margin:0;">
+            <label for="so-code">No. / Kode QR Aset (Business Central)</label>
+            <input type="text" id="so-code" placeholder="Contoh: FA-00123" required />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="so-desc">Description / Nama Aset</label>
+            <input type="text" id="so-desc" placeholder="Contoh: POS Kasir Touchscreen" required />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="so-subclass">FA Subclass Code</label>
+            <select id="so-subclass">
+              <option value="EQUIPMENT">EQUIPMENT</option>
+              <option value="FURNITURE">FURNITURE</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="so-location">OUTLET Code / Lokasi Scan</label>
+            <input type="text" id="so-location" placeholder="Contoh: Mie Mapan Kediri" required />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="so-condition">Kondisi Scan SO</label>
+            <select id="so-condition">
+              <option value="Baik">Baik</option>
+              <option value="Rusak Ringan">Rusak Ringan</option>
+              <option value="Rusak Berat">Rusak Berat</option>
+              <option value="Mutasi">Mutasi</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="so-notes">Catatan Khusus (Opsional)</label>
+            <input type="text" id="so-notes" placeholder="Kosongkan jika tidak ada catatan" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">Simpan Hasil Scan SO</button>
+            <span id="so-msg" class="alert hidden" style="margin-left:10px;"></span>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No. Aset</th>
+                <th>Description</th>
+                <th>Subclass</th>
+                <th>Lokasi Scan</th>
+                <th>Kondisi</th>
+                <th>Catatan</th>
+                <th>Petugas</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-assets">
+              <tr><td colspan="7">Memuat hasil stock opname...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUB-TAB B: MANAJEMEN ASET & CETAK LABEL QR (6,5 CM x 3 CM) -->
+      <div id="asset-sub-master" class="hidden">
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div class="form-group" style="margin:0;">
+            <label for="filter-label-loc">Filter Lokasi / Outlet</label>
+            <input type="text" id="filter-label-loc" placeholder="Semua lokasi (ketik untuk filter)" oninput="renderQrLabels()" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="filter-label-type">Filter Tipe Aset</label>
+            <select id="filter-label-type" onchange="renderQrLabels()">
+              <option value="ALL">Semua (EQUIPMENT & FURNITURE)</option>
+              <option value="EQUIPMENT">EQUIPMENT</option>
+              <option value="FURNITURE">FURNITURE</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button type="button" class="btn btn-primary btn-full" onclick="window.print()">🖨️ Cetak Label QR (6,5 × 3 cm)</button>
+          </div>
+        </div>
+
+        <div id="print-label-area" class="label-preview-grid"></div>
       </div>
     </div>
 
@@ -544,7 +742,7 @@
     <div id="mod-garansi" class="card module-panel hidden">
       <h3 style="margin:0 0 6px;">4. Manajemen Garansi</h3>
       <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
-        Daftar masa berlaku garansi peralatan/aset dan status klaim vendor.
+        Pemantauan masa berlaku garansi perangkat/aset dan status klaim vendor.
       </p>
       <div class="table-wrap">
         <table>
@@ -552,11 +750,11 @@
             <tr>
               <th>Item / Aset</th>
               <th>Vendor</th>
-              <th>Masa Garansi Berakhir</th>
+              <th>Berakhir Garansi</th>
               <th>Status</th>
             </tr>
           </thead>
-          <tbody id="tbody-warranties">
+          <tbody>
             <tr>
               <td>POS Kasir Touchscreen</td>
               <td>Vendor POS Resmi</td>
@@ -574,28 +772,41 @@
       </div>
     </div>
 
-    <!-- MODUL 5: PERENCANAAN KERJA -->
+    <!-- MODUL 5: PERENCANAAN KERJA & TAGIHAN RUTIN BULANAN -->
     <div id="mod-perencanaan" class="card module-panel hidden">
-      <h3 style="margin:0 0 6px;">5. Perencanaan Kerja Tim GA</h3>
-      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
-        Rencana program kerja, perawatan rutin, dan jadwal eksekusi General Affair.
-      </p>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0 0 4px;">5. Perencanaan Kerja & Tagihan Rutin Bulanan</h3>
+          <p style="margin:0; font-size:13px; color:var(--muted);">
+            Mendukung jadwal program kerja serta tagihan rutin bulanan termasuk penanda <em>Periode Mundur / Susulan</em>.
+          </p>
+        </div>
+        <button type="button" class="btn btn-gold" onclick="exportPlansExcel()">📥 Ekspor Rencana & Tagihan (.XLSX)</button>
+      </div>
 
       <form id="plan-form" onsubmit="submitWorkPlan(event)" class="grid-3 admin-only-block" style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px;">
         <div class="form-group" style="margin:0;">
-          <label for="plan-title">Nama Program / Rencana</label>
-          <input type="text" id="plan-title" placeholder="Contoh: Stock Opname Bulanan Outlet" required />
+          <label for="plan-title">Program / Keterangan Tagihan</label>
+          <input type="text" id="plan-title" placeholder="Contoh: Iuran Lingkungan / Service AC" required />
         </div>
         <div class="form-group" style="margin:0;">
-          <label for="plan-pic">PIC GA</label>
-          <input type="text" id="plan-pic" placeholder="Nama penanggung jawab" required />
+          <label for="plan-pic">PIC / Lokasi</label>
+          <input type="text" id="plan-pic" placeholder="Contoh: HO / TC Rungkut" required />
         </div>
         <div class="form-group" style="margin:0;">
-          <label for="plan-date">Target Tanggal</label>
+          <label for="plan-date">Tanggal / Jatuh Tempo</label>
           <input type="date" id="plan-date" required />
         </div>
+        <div class="form-group" style="margin:0;">
+          <label for="plan-type">Jenis Item</label>
+          <select id="plan-type">
+            <option value="Rencana Kerja">Rencana Kerja</option>
+            <option value="Tagihan Rutin">Tagihan Rutin Bulanan</option>
+            <option value="Periode Mundur / Susulan">Periode Mundur / Susulan</option>
+          </select>
+        </div>
         <div style="grid-column: 1 / -1;">
-          <button type="submit" class="btn btn-primary">Tambah Rencana Kerja</button>
+          <button type="submit" class="btn btn-primary">Simpan Item</button>
         </div>
       </form>
 
@@ -603,14 +814,14 @@
         <table>
           <thead>
             <tr>
-              <th>Program Kerja</th>
-              <th>PIC</th>
-              <th>Target</th>
-              <th>Status</th>
+              <th>Program / Keterangan</th>
+              <th>PIC / Lokasi</th>
+              <th>Tanggal</th>
+              <th>Jenis / Status</th>
             </tr>
           </thead>
           <tbody id="tbody-plans">
-            <tr><td colspan="4">Memuat perencanaan kerja...</td></tr>
+            <tr><td colspan="4">Memuat data perencanaan & tagihan...</td></tr>
           </tbody>
         </table>
       </div>
@@ -620,29 +831,29 @@
     <div id="mod-kinerja" class="card module-panel hidden">
       <h3 style="margin:0 0 6px;">6. Laporan Kinerja General Affair</h3>
       <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
-        Ringkasan capaian operasional, pemrosesan pengajuan, dan keterlaksanaan program kerja.
+        Ringkasan capaian operasional berdasarkan data terkini di Supabase.
       </p>
       <div class="grid-3">
         <div class="stat-box">
-          <div class="stat-label">Pengajuan Akun Diproses</div>
+          <div class="stat-label">Pengajuan Akun</div>
           <div id="kpi-requests-count" class="stat-val">-</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">Aktivitas Kendaraan & Barang</div>
-          <div id="kpi-ops-count" class="stat-val">-</div>
+          <div class="stat-label">Hasil Scan Stock Opname</div>
+          <div id="kpi-so-count" class="stat-val">-</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">Rencana Kerja Tercatat</div>
+          <div class="stat-label">Rencana & Tagihan Tercatat</div>
           <div id="kpi-plans-count" class="stat-val">-</div>
         </div>
       </div>
     </div>
 
-    <!-- PANEL PERSETUJUAN AKUN (KHUSUS ADMIN_GA & SUPER_ADMIN) -->
+    <!-- PANEL PERSETUJUAN AKUN -->
     <div id="mod-akun" class="card module-panel hidden">
       <h3 style="margin:0 0 4px;">Daftar Pengajuan Akun Karyawan (<code>ga_account_requests</code>)</h3>
       <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
-        Klik <strong>ACC</strong> pada pengajuan <em>pending</em> untuk menyetujui pengajuan dan menyinkronkan profil pengguna.
+        Klik <strong>ACC</strong> pada pengajuan <em>pending</em> untuk mengubah status menjadi <code>approved</code>.
       </p>
       <div class="table-wrap">
         <table>
@@ -662,6 +873,15 @@
       </div>
     </div>
   </section>
+
+  <!-- BOTTOM NAV KHUSUS HP -->
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav hidden">
+    <button type="button" data-mod="kendaraan" onclick="switchModule('kendaraan')">Kendaraan</button>
+    <button type="button" data-mod="inventaris" onclick="switchModule('inventaris')">Inventaris</button>
+    <button type="button" data-mod="aset" onclick="switchModule('aset')">Opname</button>
+    <button type="button" data-mod="perencanaan" onclick="switchModule('perencanaan')">Tagihan</button>
+    <button type="button" data-mod="kinerja" onclick="switchModule('kinerja')">Kinerja</button>
+  </nav>
 
   <!-- MODAL WAJIB GANTI PASSWORD -->
   <div id="force-pw-modal" class="modal-backdrop hidden">
@@ -687,7 +907,7 @@
 
   <script>
     // =========================================================
-    // GANTI NILAI SUPABASE_ANON_KEY DENGAN PUBLISHABLE / ANON KEY ANDA
+    // GANTI SUPABASE_ANON_KEY DENGAN PUBLISHABLE / ANON KEY ANDA
     // =========================================================
     const SUPABASE_URL = 'https://hdfylnsnqhppppbebfcy.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_K4pzNbNtVMl3JAjK008w6Q_ARII7_Bm';
@@ -700,9 +920,8 @@
 
     let cacheBookings = [];
     let cacheInventory = [];
-    let cacheAssets = [];
+    let cacheAssetsSo = [];
     let cachePlans = [];
-    let cacheRequests = [];
 
     function escapeHtml(text) {
       return String(text ?? '')
@@ -710,6 +929,11 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function getOfficerDisplayName() {
+      const raw = String(currentProfile?.full_name || currentProfile?.employee_nik || 'Petugas').trim();
+      return raw || 'Petugas';
     }
 
     function showAlert(elId, message, isError = true) {
@@ -794,11 +1018,12 @@
       document.getElementById('auth-section').classList.add('hidden');
       document.getElementById('dashboard-section').classList.remove('hidden');
       document.getElementById('topbar-actions').classList.remove('hidden');
+      document.getElementById('mobile-bottom-nav').classList.remove('hidden');
 
       const role = String(profile.role || 'user').toLowerCase();
       const adminMode = isAdminGAUser();
 
-      document.getElementById('welcome-title').textContent = `Selamat Datang, ${profile.full_name || profile.employee_nik}`;
+      document.getElementById('welcome-title').textContent = `Selamat Datang, ${getOfficerDisplayName()}`;
       document.getElementById('welcome-meta').textContent =
         `ID Karyawan: ${profile.employee_nik} • Lokasi/Divisi: ${profile.department || '-'}`;
       document.getElementById('role-badge').textContent = role.toUpperCase();
@@ -894,6 +1119,9 @@
       document.querySelectorAll('.mod-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.mod === modKey);
       });
+      document.querySelectorAll('.mobile-bottom-nav button').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mod === modKey);
+      });
       document.querySelectorAll('.module-panel').forEach((panel) => {
         panel.classList.toggle('hidden', panel.id !== `mod-${modKey}`);
       });
@@ -910,6 +1138,7 @@
         await loadInventoryRequests();
       } else if (activeModule === 'aset') {
         await loadAssetsOpname();
+        renderQrLabels();
       } else if (activeModule === 'perencanaan') {
         await loadWorkPlans();
       } else if (activeModule === 'kinerja') {
@@ -917,7 +1146,39 @@
       }
     }
 
-    // MODUL 1: KENDARAAN
+    // MODUL 1: KENDARAAN & SPIDOMETER PEMINJAM TERAKHIR
+    function parseBookingTimestamp(row) {
+      const d = String(row.booking_date || '').trim();
+      const t = String(row.return_time || row.start_time || '00:00').trim();
+      const created = String(row.created_at || '').trim();
+      const combined = d ? new Date(`${d}T${t.length === 5 ? t + ':00' : t}`).getTime() : NaN;
+      if (!Number.isNaN(combined)) return combined;
+      const cTime = created ? new Date(created).getTime() : 0;
+      return Number.isNaN(cTime) ? 0 : cTime;
+    }
+
+    function updateLatestOdometerDisplay(rows) {
+      const odoEl = document.getElementById('latest-odo-val');
+      const metaEl = document.getElementById('latest-odo-meta');
+      const totalEl = document.getElementById('total-booking-val');
+      totalEl.textContent = String((rows || []).length);
+
+      const withOdo = (rows || [])
+        .filter((r) => r.odometer_km !== undefined && r.odometer_km !== null && r.odometer_km !== '')
+        .sort((a, b) => parseBookingTimestamp(b) - parseBookingTimestamp(a));
+
+      if (!withOdo.length) {
+        odoEl.textContent = '0 km';
+        metaEl.textContent = 'Belum ada update spidometer peminjam';
+        return;
+      }
+
+      const latest = withOdo[0];
+      const kmNum = Number(latest.odometer_km || 0);
+      odoEl.textContent = `${kmNum.toLocaleString('id-ID')} km`;
+      metaEl.textContent = `Peminjam terakhir: ${latest.requester_name || '-'} (${latest.booking_date || ''} ${latest.return_time || ''})`;
+    }
+
     async function loadVehicleBookings() {
       const tbody = document.getElementById('tbody-vehicles');
       const { data, error } = await supabaseClient
@@ -927,13 +1188,16 @@
 
       if (error) {
         cacheBookings = [];
-        tbody.innerHTML = `<tr><td colspan="4">Belum ada data booking / tabel belum aktif (${escapeHtml(error.message)}).</td></tr>`;
+        updateLatestOdometerDisplay([]);
+        tbody.innerHTML = `<tr><td colspan="4">Belum ada data kendaraan (${escapeHtml(error.message)}).</td></tr>`;
         return;
       }
 
       cacheBookings = data || [];
+      updateLatestOdometerDisplay(cacheBookings);
+
       if (!cacheBookings.length) {
-        tbody.innerHTML = '<tr><td colspan="4">Belum ada pengajuan booking kendaraan.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4">Belum ada catatan kendaraan / booking.</td></tr>';
         return;
       }
 
@@ -941,13 +1205,14 @@
       tbody.innerHTML = cacheBookings.map((r) => {
         const st = String(r.status || 'pending').toLowerCase();
         const badge = st === 'approved' ? 'badge-approved' : 'badge-pending';
+        const kmText = r.odometer_km ? ` • ${Number(r.odometer_km).toLocaleString('id-ID')} km` : '';
         const aksi = adminMode
           ? `<td>${st !== 'approved' ? `<button type="button" class="btn btn-acc" onclick="approveBooking('${escapeHtml(r.id)}')">ACC</button>` : '-'}</td>`
           : '';
         return `
           <tr>
-            <td><strong>${escapeHtml(r.vehicle_name || r.unit || '-')}</strong><br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.requester_name || '')}</span></td>
-            <td>${escapeHtml(r.booking_date || '-')} • ${escapeHtml(r.destination || r.purpose || '-')}</td>
+            <td><strong>${escapeHtml(r.vehicle_name || '-')}</strong><br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.requester_name || '')}</span></td>
+            <td>${escapeHtml(r.booking_date || '-')} ${escapeHtml(r.return_time || '')}${escapeHtml(kmText)}</td>
             <td><span class="badge ${badge}">${escapeHtml(r.status || 'pending')}</span></td>
             ${aksi}
           </tr>
@@ -955,28 +1220,32 @@
       }).join('');
     }
 
-    async function submitVehicleBooking(e) {
+    async function submitVehicleBookingAndOdo(e) {
       e.preventDefault();
       hideAlert('book-msg');
-      const bookingDate = document.getElementById('book-date').value;
       const unitName = document.getElementById('book-unit').value.trim();
+      const bookingDate = document.getElementById('book-date').value;
+      const returnTime = document.getElementById('book-time').value;
+      const odoKm = Number(document.getElementById('book-odo').value || 0);
       const destination = document.getElementById('book-dest').value.trim();
 
       const { error } = await supabaseClient.from('vehicle_bookings').insert({
-        requester_name: currentProfile?.full_name || currentProfile?.employee_nik,
+        requester_name: getOfficerDisplayName(),
         department: currentProfile?.department || '-',
         vehicle_name: unitName,
         booking_date: bookingDate,
+        return_time: returnTime,
+        odometer_km: odoKm,
         destination,
         status: 'pending',
       });
 
       if (error) {
-        showAlert('book-msg', 'Gagal mengajukan booking: ' + error.message);
+        showAlert('book-msg', 'Gagal menyimpan: ' + error.message);
         return;
       }
       e.target.reset();
-      showAlert('book-msg', 'Booking kendaraan terkirim.', false);
+      showAlert('book-msg', 'Data kendaraan & spidometer peminjam tersimpan.', false);
       await loadVehicleBookings();
     }
 
@@ -999,7 +1268,7 @@
 
       if (error) {
         cacheInventory = [];
-        tbody.innerHTML = `<tr><td colspan="4">Belum ada data pengajuan barang (${escapeHtml(error.message)}).</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4">Belum ada data inventaris (${escapeHtml(error.message)}).</td></tr>`;
         return;
       }
 
@@ -1035,7 +1304,7 @@
       const quantity = Number(document.getElementById('inv-qty').value || 1);
 
       const { error } = await supabaseClient.from('atk_requests').insert({
-        requester_name: currentProfile?.full_name || currentProfile?.employee_nik,
+        requester_name: getOfficerDisplayName(),
         department: currentProfile?.department || '-',
         category,
         item_name: itemName,
@@ -1044,11 +1313,11 @@
       });
 
       if (error) {
-        showAlert('inv-msg', 'Gagal mengajukan barang: ' + error.message);
+        showAlert('inv-msg', 'Gagal mengirim pengajuan: ' + error.message);
         return;
       }
       e.target.reset();
-      showAlert('inv-msg', 'Pengajuan barang terkirim.', false);
+      showAlert('inv-msg', 'Pengajuan inventaris terkirim.', false);
       await loadInventoryRequests();
     }
 
@@ -1061,7 +1330,16 @@
       await loadInventoryRequests();
     }
 
-    // MODUL 3: ASET & STOCK OPNAME
+    // MODUL 3: ASET & STOCK OPNAME (SELARAS BUSINESS CENTRAL)
+    function switchAssetSubTab(tab) {
+      const isSo = tab === 'so';
+      document.getElementById('asset-sub-so').classList.toggle('hidden', !isSo);
+      document.getElementById('asset-sub-master').classList.toggle('hidden', isSo);
+      document.getElementById('subtab-so-btn').classList.toggle('active', isSo);
+      document.getElementById('subtab-master-btn').classList.toggle('active', !isSo);
+      if (!isSo) renderQrLabels();
+    }
+
     async function loadAssetsOpname() {
       const tbody = document.getElementById('tbody-assets');
       const { data, error } = await supabaseClient
@@ -1070,22 +1348,25 @@
         .order('created_at', { ascending: false });
 
       if (error) {
-        cacheAssets = [];
-        tbody.innerHTML = `<tr><td colspan="4">Belum ada data stock opname (${escapeHtml(error.message)}).</td></tr>`;
+        cacheAssetsSo = [];
+        tbody.innerHTML = `<tr><td colspan="7">Belum ada data stock opname (${escapeHtml(error.message)}).</td></tr>`;
         return;
       }
 
-      cacheAssets = data || [];
-      if (!cacheAssets.length) {
-        tbody.innerHTML = '<tr><td colspan="4">Belum ada catatan stock opname / mutasi.</td></tr>';
+      cacheAssetsSo = data || [];
+      if (!cacheAssetsSo.length) {
+        tbody.innerHTML = '<tr><td colspan="7">Belum ada hasil scan stock opname.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = cacheAssets.map((r) => `
+      tbody.innerHTML = cacheAssetsSo.map((r) => `
         <tr>
-          <td><strong>${escapeHtml(r.asset_label || r.kode_qr || '-')}</strong></td>
+          <td><strong>${escapeHtml(r.asset_code || r.kode_qr || '-')}</strong></td>
+          <td>${escapeHtml(r.asset_desc || r.asset_label || '-')}</td>
+          <td>${escapeHtml(r.subclass_code || 'EQUIPMENT')}</td>
           <td>${escapeHtml(r.location || '-')}</td>
           <td><span class="badge badge-approved">${escapeHtml(r.condition || 'Baik')}</span></td>
+          <td>${escapeHtml(r.notes || '')}</td>
           <td>${escapeHtml(r.auditor_name || '-')}</td>
         </tr>
       `).join('');
@@ -1093,27 +1374,124 @@
 
     async function submitStockOpname(e) {
       e.preventDefault();
-      const assetLabel = document.getElementById('so-code').value.trim();
+      const assetCode = document.getElementById('so-code').value.trim();
+      const assetDesc = document.getElementById('so-desc').value.trim();
+      const subclassCode = document.getElementById('so-subclass').value;
       const location = document.getElementById('so-location').value.trim();
       const condition = document.getElementById('so-condition').value;
+      const optionalNotes = document.getElementById('so-notes').value.trim(); // Kosong jika tidak ada catatan khusus
 
       const { error } = await supabaseClient.from('stock_opname_scans').insert({
-        asset_label: assetLabel,
+        asset_code: assetCode,
+        asset_desc: assetDesc,
+        asset_label: `${assetCode} • ${assetDesc}`,
+        subclass_code: subclassCode,
         location,
         condition,
-        auditor_name: currentProfile?.full_name || currentProfile?.employee_nik,
+        notes: optionalNotes,
+        auditor_name: getOfficerDisplayName(),
       });
 
       if (error) {
-        showAlert('so-msg', 'Gagal menyimpan SO: ' + error.message);
+        showAlert('so-msg', 'Gagal menyimpan hasil SO: ' + error.message);
         return;
       }
       e.target.reset();
-      showAlert('so-msg', 'Data Stock Opname tersimpan.', false);
+      showAlert('so-msg', 'Hasil Stock Opname tersimpan.', false);
       await loadAssetsOpname();
+      renderQrLabels();
     }
 
-    // MODUL 5: PERENCANAAN KERJA
+    function renderQrLabels() {
+      const area = document.getElementById('print-label-area');
+      if (!area) return;
+      const locFilter = String(document.getElementById('filter-label-loc')?.value || '').trim().toLowerCase();
+      const typeFilter = document.getElementById('filter-label-type')?.value || 'ALL';
+
+      const items = (cacheAssetsSo || []).filter((r) => {
+        const sub = String(r.subclass_code || 'EQUIPMENT').toUpperCase();
+        if (typeFilter !== 'ALL' && sub !== typeFilter) return false;
+        if (locFilter && !String(r.location || '').toLowerCase().includes(locFilter)) return false;
+        return true;
+      });
+
+      if (!items.length) {
+        area.innerHTML = '<div style="font-size:13px; color:var(--muted);">Belum ada aset yang sesuai filter untuk dicetak label (6,5 × 3 cm).</div>';
+        return;
+      }
+
+      area.innerHTML = items.map((r) => `
+        <div class="qr-label-box">
+          <div style="font-weight:700; color:#521010;">MAPAN GROUP • ${escapeHtml(r.subclass_code || 'EQUIPMENT')}</div>
+          <div style="font-weight:700; font-size:11px;">${escapeHtml(r.asset_code || '-')} — ${escapeHtml(r.asset_desc || '-')}</div>
+          <div style="color:#4b5563;">Lokasi: ${escapeHtml(r.location || '-')}</div>
+        </div>
+      `).join('');
+    }
+
+    async function exportStockOpnameExcel() {
+      const rows = (cacheAssetsSo || []).map((r) => ({
+        'No.': r.asset_code || '-',
+        'Description': r.asset_desc || r.asset_label || '-',
+        'FA Subclass Code': r.subclass_code || 'EQUIPMENT',
+        'OUTLET Code / Location': r.location || '-',
+        'Status Aset (BC)': 'Aktif',
+        'Status Stock Opname': 'Sudah Di-scan',
+        'Kondisi Scan SO': r.condition || 'Baik',
+        'Outlet Lokasi Scan': r.location || '-',
+        'Catatan SO': r.notes || '',
+        'Petugas & Waktu Scan': `${r.auditor_name || '-'} (${String(r.created_at || '').slice(0, 16)})`,
+      }));
+
+      if (!rows.length) {
+        alert('Belum ada data hasil Stock Opname untuk diekspor.');
+        return;
+      }
+
+      if (window.ExcelJS) {
+        const wb = new ExcelJS.Workbook();
+        const ws = wb.addWorksheet('Hasil SO Business Central');
+        ws.addRow(['LAPORAN HASIL STOCK OPNAME ASET — MAPAN GROUP (GA 58)']);
+        const headers = Object.keys(rows[0]);
+        const headerRow = ws.addRow(headers);
+        headerRow.font = { bold: true, color: { argb: 'FFFFD54F' } };
+        headerRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF7A1C1C' } };
+
+        rows.forEach((item) => {
+          const row = ws.addRow(headers.map((h) => item[h]));
+          row.eachCell((cell) => {
+            cell.border = {
+              top: { style: 'thin' },
+              left: { style: 'thin' },
+              bottom: { style: 'thin' },
+              right: { style: 'thin' },
+            };
+          });
+        });
+
+        ws.columns.forEach((col) => { col.width = 22; });
+        const buf = await wb.xlsx.writeBuffer();
+        const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Hasil_SO_BusinessCentral_GA58_${new Date().toISOString().slice(0, 10)}.xlsx`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } else {
+        const headers = Object.keys(rows[0]);
+        const csv = [headers.join(','), ...rows.map((r) => headers.map((h) => `"${String(r[h]).replace(/"/g, '""')}"`).join(','))].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Hasil_SO_BusinessCentral_GA58_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    // MODUL 5: PERENCANAAN KERJA & TAGIHAN RUTIN BULANAN
     async function loadWorkPlans() {
       const tbody = document.getElementById('tbody-plans');
       const { data, error } = await supabaseClient
@@ -1123,24 +1501,29 @@
 
       if (error) {
         cachePlans = [];
-        tbody.innerHTML = `<tr><td colspan="4">Belum ada data rencana kerja (${escapeHtml(error.message)}).</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="4">Belum ada data rencana/tagihan (${escapeHtml(error.message)}).</td></tr>`;
         return;
       }
 
       cachePlans = data || [];
       if (!cachePlans.length) {
-        tbody.innerHTML = '<tr><td colspan="4">Belum ada rencana kerja tercatat.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4">Belum ada rencana kerja atau tagihan rutin tercatat.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = cachePlans.map((r) => `
-        <tr>
-          <td><strong>${escapeHtml(r.program_title || r.title || '-')}</strong></td>
-          <td>${escapeHtml(r.pic_ga || '-')}</td>
-          <td>${escapeHtml(r.target_date || '-')}</td>
-          <td><span class="badge badge-pending">${escapeHtml(r.status || 'Planned')}</span></td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = cachePlans.map((r) => {
+        const itemType = r.item_type || r.status || 'Rencana Kerja';
+        const isBackdate = String(itemType).toLowerCase().includes('mundur') || String(itemType).toLowerCase().includes('susulan');
+        const badgeClass = isBackdate ? 'badge-backdate' : 'badge-pending';
+        return `
+          <tr>
+            <td><strong>${escapeHtml(r.program_title || r.title || '-')}</strong></td>
+            <td>${escapeHtml(r.pic_ga || '-')}</td>
+            <td>${escapeHtml(r.target_date || '-')}</td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(itemType)}</span></td>
+          </tr>
+        `;
+      }).join('');
     }
 
     async function submitWorkPlan(e) {
@@ -1149,31 +1532,57 @@
       const title = document.getElementById('plan-title').value.trim();
       const pic = document.getElementById('plan-pic').value.trim();
       const targetDate = document.getElementById('plan-date').value;
+      const itemType = document.getElementById('plan-type').value;
 
       const { error } = await supabaseClient.from('work_plans').insert({
         program_title: title,
         pic_ga: pic,
         target_date: targetDate,
-        status: 'Planned',
+        item_type: itemType,
+        status: itemType,
       });
 
       if (error) {
-        alert('Gagal menambah rencana kerja: ' + error.message);
+        alert('Gagal menyimpan item: ' + error.message);
         return;
       }
       e.target.reset();
       await loadWorkPlans();
     }
 
+    async function exportPlansExcel() {
+      const rows = (cachePlans || []).map((r, idx) => ({
+        'No.': idx + 1,
+        'Program / Keterangan': r.program_title || r.title || '-',
+        'PIC / Lokasi': r.pic_ga || '-',
+        'Tanggal': r.target_date || '-',
+        'Jenis / Periode': r.item_type || r.status || 'Rencana Kerja',
+      }));
+
+      if (!rows.length) {
+        alert('Belum ada data rencana atau tagihan untuk diekspor.');
+        return;
+      }
+
+      const headers = Object.keys(rows[0]);
+      const csv = [headers.join(','), ...rows.map((r) => headers.map((h) => `"${String(r[h]).replace(/"/g, '""')}"`).join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Perencanaan_Tagihan_GA58_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
     // MODUL 6: LAPORAN KINERJA
     async function loadKinerjaSummary() {
       const { data: reqs } = await supabaseClient.from('ga_account_requests').select('id');
-      const { data: books } = await supabaseClient.from('vehicle_bookings').select('id');
-      const { data: invs } = await supabaseClient.from('atk_requests').select('id');
+      const { data: sos } = await supabaseClient.from('stock_opname_scans').select('id');
       const { data: plans } = await supabaseClient.from('work_plans').select('id');
 
       document.getElementById('kpi-requests-count').textContent = (reqs || []).length;
-      document.getElementById('kpi-ops-count').textContent = ((books || []).length + (invs || []).length);
+      document.getElementById('kpi-so-count').textContent = (sos || []).length;
       document.getElementById('kpi-plans-count').textContent = (plans || []).length;
     }
 
@@ -1193,19 +1602,18 @@
         return;
       }
 
-      cacheRequests = data || [];
-      if (!cacheRequests.length) {
+      if (!data || !data.length) {
         tbody.innerHTML = '<tr><td colspan="5">Belum ada pengajuan akun.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = cacheRequests.map((row) => {
+      tbody.innerHTML = data.map((row) => {
         const statusLower = String(row.status || 'pending').toLowerCase();
         const isPending = statusLower === 'pending';
         const badgeClass = isPending ? 'badge-pending' : 'badge-approved';
         const tombolAksi = isPending
           ? `<button type="button" class="btn btn-acc" onclick='accPengajuanAkun(${JSON.stringify(row.id)}, ${JSON.stringify(row.employee_nik)}, ${JSON.stringify(row.full_name)})'>ACC</button>`
-          : `<span style="color:var(--muted); font-size:13px;">Disetujui</span>`;
+          : `<span style="color:var(--muted); font-size:12.5px;">Disetujui</span>`;
 
         return `
           <tr>
@@ -1260,6 +1668,7 @@
       document.getElementById('force-pw-modal').classList.add('hidden');
       document.getElementById('dashboard-section').classList.add('hidden');
       document.getElementById('topbar-actions').classList.add('hidden');
+      document.getElementById('mobile-bottom-nav').classList.add('hidden');
       document.getElementById('auth-section').classList.remove('hidden');
       document.getElementById('login-form').reset();
       hideAlert('login-msg');
