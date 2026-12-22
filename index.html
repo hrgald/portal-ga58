@@ -1723,6 +1723,9 @@
         await loadMasterAssets();
         await loadAssetsOpname();
         renderLabelSelectionTable();
+        const locEl = document.getElementById('so-location');
+        const profileLoc = getDefaultLocationFromProfile();
+        if (locEl && !locEl.value && profileLoc) locEl.value = profileLoc;
       } else if (activeModule === 'garansi') {
         await loadWarranties();
       } else if (activeModule === 'inventaris') {
@@ -1842,8 +1845,16 @@
       }
     }
 
+    function getDefaultLocationFromProfile() {
+      const dept = String(currentProfile?.department || '').trim();
+      if (!dept || /^general affair$/i.test(dept) || /^ga$/i.test(dept)) return '';
+      const parts = dept.split('/');
+      return String(parts[parts.length - 1] || dept).trim();
+    }
+
     async function autofillAssetFromMaster(codeInput, queryIfMissing = false) {
       const clean = String(codeInput || '').trim().toLowerCase();
+      const locEl = document.getElementById('so-location');
       if (!clean) return;
       let found = cacheMasterAssets.find((a) => String(a.kode_qr || '').trim().toLowerCase() === clean);
       if (!found && queryIfMissing && clean.length >= 3) {
@@ -1854,17 +1865,29 @@
           .maybeSingle();
         found = data || null;
       }
-      if (!found) return;
+      if (!found) {
+        if (locEl && !locEl.value) {
+          const fallbackLoc = getDefaultLocationFromProfile();
+          if (fallbackLoc) locEl.value = fallbackLoc;
+        }
+        return;
+      }
       const descEl = document.getElementById('so-desc');
       const subEl = document.getElementById('so-subclass');
-      const locEl = document.getElementById('so-location');
       if (descEl) descEl.value = found.nama_aset || '';
       const cat = String(found.kategori || '').toUpperCase();
       if (subEl && (cat === 'FURNITURE' || cat === 'EQUIPMENT')) {
         subEl.value = cat;
       }
-      if (locEl && found.outlet_terdaftar) {
-        locEl.value = found.outlet_terdaftar;
+      if (locEl) {
+        const profileLoc = getDefaultLocationFromProfile();
+        if (!isEffectiveAdmin() && profileLoc) {
+          locEl.value = profileLoc;
+        } else if (found.outlet_terdaftar) {
+          locEl.value = found.outlet_terdaftar;
+        } else if (profileLoc && !locEl.value) {
+          locEl.value = profileLoc;
+        }
       }
     }
 
@@ -2076,7 +2099,10 @@
         }
 
         if (soPhotoDataUrl) localSoPhotoMap.set(assetCode, soPhotoDataUrl);
+        const keepLoc = !isEffectiveAdmin() ? (getDefaultLocationFromProfile() || location) : location;
         e.target.reset();
+        const locAfterReset = document.getElementById('so-location');
+        if (locAfterReset && keepLoc) locAfterReset.value = keepLoc;
         clearSoPhoto();
         handleSoConditionChange();
         const doneMsg = didUpdateExisting ? 'Data scan SO berhasil diperbarui!' : 'Hasil scan tersimpan!';
