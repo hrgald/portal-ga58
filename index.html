@@ -22,28 +22,10 @@
       --success: #15803d;
       --danger: #b91c1c;
     }
-
-    * {
-      box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      background: var(--cream);
-      color: var(--text);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Layout Utama: Sidebar Merah Mie Mapan + Konten */
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
-    }
-
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--cream); color: var(--text); }
+    .hidden { display: none !important; }
+    .app-shell { display: flex; min-height: 100vh; }
     .sidebar {
       width: 255px;
       background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
@@ -54,569 +36,101 @@
       justify-content: space-between;
       flex-shrink: 0;
     }
-
-    .brand-box {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-    }
-
-    .brand-tag {
-      display: inline-block;
-      background: var(--gold);
-      color: #1f2937;
-      font-weight: 800;
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
-
-    .brand-box h1 {
-      margin: 0;
-      font-size: 17px;
-      line-height: 1.25;
-    }
-
-    .brand-box p {
-      margin: 3px 0 0;
-      font-size: 12px;
-      color: #fde68a;
-    }
-
-    .side-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .brand-box { border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 14px; margin-bottom: 14px; }
+    .brand-tag { display: inline-block; background: var(--gold); color: #1f2937; font-weight: 800; font-size: 11px; padding: 3px 8px; border-radius: 6px; margin-bottom: 6px; }
+    .brand-box h1 { margin: 0; font-size: 17px; line-height: 1.25; }
+    .brand-box p { margin: 3px 0 0; font-size: 12px; color: #fde68a; }
+    .side-nav { display: flex; flex-direction: column; gap: 6px; }
     .nav-item {
-      width: 100%;
-      text-align: left;
-      padding: 10px 12px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: #fff;
-      font-weight: 600;
-      font-size: 13.5px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      width: 100%; text-align: left; padding: 10px 12px; border: none; border-radius: 10px;
+      background: transparent; color: #fff; font-weight: 600; font-size: 13.5px; cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
     }
-
-    .nav-item:hover {
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .nav-item.active {
-      background: var(--gold);
-      color: #1f2937;
-      font-weight: 700;
-    }
-
-    .main-area {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
+    .nav-item:hover { background: rgba(255, 255, 255, 0.14); }
+    .nav-item.active { background: var(--gold); color: #1f2937; font-weight: 700; }
+    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .top-header {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 12px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      background: #fff; border-bottom: 1px solid var(--border); padding: 12px 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-
     .hero-banner {
       background: linear-gradient(100deg, #fff6db 0%, #ffe49e 55%, #f8c85c 100%);
-      border: 1px solid #f3c862;
-      border-radius: 14px;
-      padding: 15px 20px;
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      border: 1px solid #f3c862; border-radius: 14px; padding: 15px 20px; margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
     }
-
-    .hero-banner h2 {
-      margin: 0 0 4px;
-      font-size: 17.5px;
-      color: var(--primary-dark);
-    }
-
-    .hero-banner p {
-      margin: 0;
-      font-size: 13px;
-      color: #4b5563;
-    }
-
-    .hero-pill {
-      background: var(--primary);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    .content-wrap {
-      padding: 20px;
-      max-width: 1260px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-      margin-bottom: 16px;
-    }
-
-    .auth-container {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-    }
-
-    .auth-box {
-      width: 100%;
-      max-width: 440px;
-      background: #fff;
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-    }
-
-    .tabs, .sub-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-
-    .tab-btn, .sub-btn {
-      padding: 8px 13px;
-      border: 1px solid var(--border);
-      background: #f9fafb;
-      color: var(--text);
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .tab-btn {
-      flex: 1;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .sub-btn.active {
-      background: var(--gold-soft);
-      color: var(--primary-dark);
-      border-color: var(--gold);
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 16px;
-    }
-
-    .stat-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .stat-val {
-      font-size: 21px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-top: 4px;
-    }
-
-    .form-group {
-      margin-bottom: 11px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 8px 11px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 13.5px;
-    }
-
-    .btn {
-      padding: 8px 13px;
-      border: none;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #1f2937;
-    }
-
-    .btn-full {
-      width: 100%;
-    }
-
-    .btn-acc {
-      background: var(--success);
-      color: #fff;
-      padding: 5px 10px;
-      font-size: 12px;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-      padding: 5px 10px;
-      font-size: 12px;
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .alert {
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      margin-top: 10px;
-    }
-
-    .alert-error {
-      background: #fef2f2;
-      color: var(--danger);
-      border: 1px solid #fecaca;
-    }
-
-    .alert-success {
-      background: #f0fdf4;
-      color: var(--success);
-      border: 1px solid #bbf7d0;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      padding: 9px 11px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    th {
-      background: #f9fafb;
-      font-weight: 700;
-      color: #374151;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .badge-pending {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .badge-approved {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .badge-backdate {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    .badge-role {
-      background: var(--gold-soft);
-      color: var(--primary-dark);
-      border: 1px solid var(--gold);
-      padding: 4px 10px;
-    }
-
-    /* Scanner QR Box */
-    .scanner-box {
-      background: #111827;
-      color: #fff;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    #qr-reader {
-      width: 100%;
-      max-width: 420px;
-      margin: 0 auto;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #000;
-    }
-
-    /* Cetak Label QR 65mm x 30mm (Citizen CL-E321) dengan Rotasi & Geser mm */
-    .label-preview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .label-outer-stage {
-      width: 65mm;
-      height: 30mm;
-      border: 1px dashed #374151;
-      border-radius: 4px;
-      background: #fff;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .label-inner-content {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      display: flex;
-      align-items: center;
-      gap: 2.2mm;
-      transform-origin: center center;
-    }
-
-    .label-qr-holder {
-      width: 21mm;
-      height: 21mm;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .label-qr-holder img,
-    .label-qr-holder canvas {
-      width: 100% !important;
-      height: 100% !important;
-      object-fit: contain;
-      display: block;
-    }
-
-    .label-text-holder {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 1mm;
-    }
-
-    .label-code-txt {
-      font-size: 9.5pt;
-      font-weight: 800;
-      color: #000;
-      white-space: nowrap;
-      line-height: 1.1;
-    }
-
-    .label-name-txt {
-      font-size: 7.5pt;
-      font-weight: 600;
-      color: #000;
-      line-height: 1.18;
-      word-break: break-word;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 9999;
-    }
-
-    .modal-card {
-      background: #fff;
-      width: 100%;
-      max-width: 420px;
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
-    }
-
-    .mobile-bottom-nav {
-      display: none;
-    }
-
+    .hero-banner h2 { margin: 0 0 4px; font-size: 17.5px; color: var(--primary-dark); }
+    .hero-banner p { margin: 0; font-size: 13px; color: #4b5563; }
+    .hero-pill { background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+    .content-wrap { padding: 20px; max-width: 1260px; width: 100%; margin: 0 auto; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04); margin-bottom: 16px; }
+    .auth-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; background: linear-gradient(135deg, var(--primary-dark), var(--primary)); }
+    .auth-box { width: 100%; max-width: 440px; background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); }
+    .tabs, .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab-btn, .sub-btn { padding: 8px 13px; border: 1px solid var(--border); background: #f9fafb; color: var(--text); border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .tab-btn { flex: 1; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .sub-btn.active { background: var(--gold-soft); color: var(--primary-dark); border-color: var(--gold); }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .stat-box { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 12px; padding: 14px; }
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 21px; font-weight: 800; color: var(--primary-dark); margin-top: 4px; }
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px 11px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13.5px; }
+    .btn { padding: 8px 13px; border: none; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-gold { background: var(--gold); color: #1f2937; }
+    .btn-full { width: 100%; }
+    .btn-acc { background: var(--success); color: #fff; padding: 5px 10px; font-size: 12px; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 5px 10px; font-size: 12px; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .alert { padding: 9px 12px; border-radius: 8px; font-size: 12.5px; margin-top: 10px; }
+    .alert-error { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .alert-success { background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f9fafb; font-weight: 700; color: #374151; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-approved { background: #dcfce7; color: #166534; }
+    .badge-backdate { background: #fee2e2; color: #991b1b; }
+    .badge-role { background: var(--gold-soft); color: var(--primary-dark); border: 1px solid var(--gold); padding: 4px 10px; }
+    .scanner-box { background: #111827; color: #fff; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    #qr-reader { width: 100%; max-width: 420px; margin: 0 auto; border-radius: 8px; overflow: hidden; background: #000; }
+    .label-preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; margin-top: 12px; }
+    .label-outer-stage { width: 65mm; height: 30mm; border: 1px dashed #374151; border-radius: 4px; background: #fff; position: relative; overflow: hidden; }
+    .label-inner-content { position: absolute; top: 50%; left: 50%; display: flex; align-items: center; gap: 2.2mm; transform-origin: center center; }
+    .label-qr-holder { width: 21mm; height: 21mm; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .label-qr-holder img, .label-qr-holder canvas { width: 100% !important; height: 100% !important; object-fit: contain; display: block; }
+    .label-text-holder { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1mm; }
+    .label-code-txt { font-size: 9.5pt; font-weight: 800; color: #000; white-space: nowrap; line-height: 1.1; }
+    .label-name-txt { font-size: 7.5pt; font-weight: 600; color: #000; line-height: 1.18; word-break: break-word; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.65); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
+    .modal-card { background: #fff; width: 100%; max-width: 420px; border-radius: 14px; padding: 22px; box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25); }
+    .mobile-bottom-nav { display: none; }
     @media (max-width: 820px) {
-      .sidebar {
-        display: none;
-      }
-
-      .main-area {
-        padding-bottom: 72px;
-      }
-
-      .mobile-bottom-nav {
-        display: flex;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background: var(--primary-dark);
-        border-top: 2px solid var(--gold);
-        z-index: 950;
-        justify-content: space-around;
-        padding: 6px 4px;
-      }
-
-      .mobile-bottom-nav button {
-        background: transparent;
-        border: none;
-        color: #fff;
-        font-size: 11px;
-        font-weight: 600;
-        padding: 6px 5px;
-        border-radius: 6px;
-        cursor: pointer;
-      }
-
-      .mobile-bottom-nav button.active {
-        background: var(--gold);
-        color: #1f2937;
-      }
+      .sidebar { display: none; }
+      .main-area { padding-bottom: 72px; }
+      .mobile-bottom-nav { display: flex; position: fixed; bottom: 0; left: 0; right: 0; background: var(--primary-dark); border-top: 2px solid var(--gold); z-index: 950; justify-content: space-around; padding: 6px 4px; }
+      .mobile-bottom-nav button { background: transparent; border: none; color: #fff; font-size: 11px; font-weight: 600; padding: 6px 5px; border-radius: 6px; cursor: pointer; }
+      .mobile-bottom-nav button.active { background: var(--gold); color: #1f2937; }
     }
-  
-    /* Toast Notifikasi Scan & Aksi */
-    .toast-banner {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      z-index: 10000;
-      max-width: 380px;
-      background: #111827;
-      color: #fff;
-      border-left: 5px solid var(--gold);
-      border-radius: 12px;
-      padding: 13px 16px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
-      font-size: 13px;
-      line-height: 1.4;
-    }
+    .toast-banner { position: fixed; top: 18px; right: 18px; z-index: 10000; max-width: 380px; background: #111827; color: #fff; border-left: 5px solid var(--gold); border-radius: 12px; padding: 13px 16px; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28); font-size: 13px; line-height: 1.4; }
     .toast-banner.toast-success { border-left-color: #22c55e; }
     .toast-banner.toast-warn { border-left-color: #f59e0b; }
     .toast-banner.toast-error { border-left-color: #ef4444; }
-    .photo-box-req {
-      border: 1.5px solid var(--danger) !important;
-      background: #fef2f2;
-    }
-    .so-thumb {
-      width: 54px;
-      height: 40px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      display: block;
-    }
-
+    .photo-box-req { border: 1.5px solid var(--danger) !important; background: #fef2f2; }
+    .so-thumb { width: 54px; height: 40px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); display: block; }
   </style>
 </head>
 <body>
   <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
 
-  <!-- HALAMAN LOGIN & PENGAJUAN AKUN -->
   <section id="auth-section" class="auth-container">
     <div class="auth-box">
       <div style="text-align:center; margin-bottom:16px;">
@@ -624,54 +138,30 @@
         <h1 style="margin:8px 0 2px; font-size:20px; color:var(--primary-dark);">GA Management System</h1>
         <p style="margin:0; font-size:12.5px; color:var(--muted);">Mapan Group • Masuk dengan ID Karyawan</p>
       </div>
-
       <div class="tabs">
         <button type="button" id="tab-login-btn" class="tab-btn active" onclick="switchAuthTab('login')">Masuk Akun</button>
         <button type="button" id="tab-request-btn" class="tab-btn" onclick="switchAuthTab('request')">Ajukan Akun Baru</button>
       </div>
-
       <form id="login-form" onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label for="login-nik">ID Karyawan</label>
-          <input type="text" id="login-nik" placeholder="Contoh: 12252 atau MG12608335" autocomplete="off" required />
-        </div>
-        <div class="form-group">
-          <label for="login-password">Password</label>
-          <input type="password" id="login-password" placeholder="Masukkan password Anda" required />
-        </div>
+        <div class="form-group"><label for="login-nik">ID Karyawan</label><input type="text" id="login-nik" placeholder="Contoh: 12252 atau MG12608335" autocomplete="off" required /></div>
+        <div class="form-group"><label for="login-password">Password</label><input type="password" id="login-password" placeholder="Masukkan password Anda" required /></div>
         <button type="submit" id="btn-login-submit" class="btn btn-primary btn-full">Masuk ke Sistem</button>
         <div id="login-msg" class="alert hidden"></div>
       </form>
-
       <form id="request-form" class="hidden" onsubmit="handleAccountRequest(event)">
-        <div class="form-group">
-          <label for="req-nik">ID Karyawan</label>
-          <input type="text" id="req-nik" placeholder="Ketik ID Karyawan Anda" autocomplete="off" required />
-        </div>
-        <div class="form-group">
-          <label for="req-name">Nama Lengkap</label>
-          <input type="text" id="req-name" placeholder="Sesuai data karyawan aktif" required />
-        </div>
-        <div class="form-group">
-          <label for="req-dept">Lokasi Kerja / Divisi</label>
-          <input type="text" id="req-dept" placeholder="Contoh: General Affair / Mie Mapan Kediri" required />
-        </div>
+        <div class="form-group"><label for="req-nik">ID Karyawan</label><input type="text" id="req-nik" placeholder="Ketik ID Karyawan Anda" autocomplete="off" required /></div>
+        <div class="form-group"><label for="req-name">Nama Lengkap</label><input type="text" id="req-name" placeholder="Sesuai data karyawan aktif" required /></div>
+        <div class="form-group"><label for="req-dept">Lokasi Kerja / Divisi</label><input type="text" id="req-dept" placeholder="Contoh: General Affair / Mie Mapan Kediri" required /></div>
         <button type="submit" id="btn-req-submit" class="btn btn-primary btn-full">Kirim Pengajuan Akun</button>
         <div id="req-msg" class="alert hidden"></div>
       </form>
     </div>
   </section>
 
-  <!-- DASHBOARD UTAMA -->
   <div id="dashboard-section" class="app-shell hidden">
     <aside class="sidebar">
       <div>
-        <div class="brand-box">
-          <span class="brand-tag">MIE MAPAN • GA 58</span>
-          <h1>GA Management System</h1>
-          <p>Mapan Group Operations</p>
-        </div>
-
+        <div class="brand-box"><span class="brand-tag">MIE MAPAN • GA 58</span><h1>GA Management System</h1><p>Mapan Group Operations</p></div>
         <nav class="side-nav">
           <button type="button" class="nav-item active" data-mod="dashboard" onclick="switchModule('dashboard')">🏠 Dashboard</button>
           <button type="button" class="nav-item" data-mod="aset" onclick="switchModule('aset')">📷 Aset & Stock Opname</button>
@@ -683,18 +173,12 @@
           <button type="button" class="nav-item hidden" id="nav-akun-btn" data-mod="akun" onclick="switchModule('akun')">✅ Persetujuan Akun</button>
         </nav>
       </div>
-
-      <div style="border-top:1px solid rgba(255,255,255,0.2); padding-top:12px;">
-        <button type="button" class="btn btn-gold btn-full" onclick="logoutAkun()">Keluar Akun</button>
-      </div>
+      <div style="border-top:1px solid rgba(255,255,255,0.2); padding-top:12px;"><button type="button" class="btn btn-gold btn-full" onclick="logoutAkun()">Keluar Akun</button></div>
     </aside>
 
     <div class="main-area">
       <header class="top-header">
-        <div>
-          <strong id="welcome-title" style="font-size:16px; color:var(--primary-dark);">Selamat Datang</strong>
-          <div id="welcome-meta" style="font-size:12.5px; color:var(--muted);"></div>
-        </div>
+        <div><strong id="welcome-title" style="font-size:16px; color:var(--primary-dark);">Selamat Datang</strong><div id="welcome-meta" style="font-size:12.5px; color:var(--muted);"></div></div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <span id="role-badge" class="badge badge-role">USER</span>
           <select id="preview-role-select" class="hidden" onchange="switchPreviewRole(this.value)" style="padding:6px 10px; border-radius:8px; border:1px solid #d1d5db; font-size:12.5px; font-weight:600; background:#fff;">
@@ -709,103 +193,44 @@
 
       <div class="content-wrap">
         <div class="hero-banner">
-          <div>
-            <h2>Halo, GA Team & Operasional! — Manage, Monitor, Control</h2>
-            <p>Pusat kendali operasional General Affair 58 • Scan QR Stock Opname, Armada, Inventaris & Perencanaan.</p>
-          </div>
+          <div><h2>Halo, GA Team & Operasional! — Manage, Monitor, Control</h2><p>Pusat kendali operasional General Affair 58 • Scan QR Stock Opname, Armada, Inventaris & Perencanaan.</p></div>
           <span class="hero-pill">General Affair 58</span>
         </div>
 
-        <!-- PANEL 0: RINGKASAN DASHBOARD -->
         <div id="mod-dashboard" class="module-panel">
           <div class="grid-4">
-            <div class="stat-box">
-              <div class="stat-label">Master Aset Terdaftar</div>
-              <div id="dash-total-assets" class="stat-val">0</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Aset Sudah Di-Scan SO</div>
-              <div id="dash-total-so" class="stat-val">0</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Spidometer Peminjam Terakhir</div>
-              <div id="dash-latest-odo" class="stat-val">0 km</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Pengajuan Barang & Kendaraan</div>
-              <div id="dash-total-ops" class="stat-val">0</div>
-            </div>
+            <div class="stat-box"><div class="stat-label">Master Aset Terdaftar</div><div id="dash-total-assets" class="stat-val">0</div></div>
+            <div class="stat-box"><div class="stat-label">Aset Sudah Di-Scan SO</div><div id="dash-total-so" class="stat-val">0</div></div>
+            <div class="stat-box"><div class="stat-label">Spidometer Peminjam Terakhir</div><div id="dash-latest-odo" class="stat-val">0 km</div></div>
+            <div class="stat-box"><div class="stat-label">Pengajuan Barang & Kendaraan</div><div id="dash-total-ops" class="stat-val">0</div></div>
           </div>
-
-          <div class="card">
-            <h3 style="margin:0 0 10px;">Akses Cepat Operasional</h3>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" onclick="switchModule('aset', true)">📷 Mulai Scan QR Stock Opname</button>
-              <button type="button" class="btn btn-outline" onclick="switchModule('kendaraan')">🚗 Update Spidometer / Booking Mobil</button>
-              <button type="button" class="btn btn-outline" onclick="switchModule('inventaris')">📦 Ajukan ATK / Seragam / Non-Aset</button>
-              <button type="button" class="btn btn-outline" onclick="switchModule('perencanaan')">📅 Rekap Tagihan & Rencana Kerja</button>
-            </div>
-          </div>
+          <div class="card"><h3 style="margin:0 0 10px;">Akses Cepat Operasional</h3><div style="display:flex; gap:10px; flex-wrap:wrap;"><button type="button" class="btn btn-primary" onclick="switchModule('aset', true)">📷 Mulai Scan QR Stock Opname</button><button type="button" class="btn btn-outline" onclick="switchModule('kendaraan')">🚗 Update Spidometer / Booking Mobil</button><button type="button" class="btn btn-outline" onclick="switchModule('inventaris')">📦 Ajukan ATK / Seragam / Non-Aset</button><button type="button" class="btn btn-outline" onclick="switchModule('perencanaan')">📅 Rekap Tagihan & Rencana Kerja</button></div></div>
         </div>
 
-        <!-- PANEL 1: ASET & STOCK OPNAME -->
         <div id="mod-aset" class="card module-panel hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <h3 style="margin:0;">Aset & Stock Opname (Selaras Business Central)</h3>
             <button type="button" id="btn-export-so" class="btn btn-gold" onclick="exportStockOpnameExcel()">📥 Ekspor Hasil SO (.XLSX)</button>
           </div>
-
           <div class="sub-tabs">
             <button type="button" id="subtab-so-btn" class="sub-btn active" onclick="switchAssetSubTab('so')">📷 Fokus Stock Opname</button>
             <button type="button" id="subtab-master-btn" class="sub-btn" onclick="switchAssetSubTab('master')">🏷️ Manajemen Aset & Cetak Label QR</button>
           </div>
-
-          <!-- SUB-TAB FOKUS STOCK OPNAME (TERBUKA UNTUK PENGGUNA & GA) -->
           <div id="asset-sub-so">
             <div class="scanner-box">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-                <div>
-                  <strong>Pemindai Kamera QR Code Aset</strong>
-                  <div id="scan-status-text" style="font-size:12px; color:#d1d5db;">Klik tombol di kanan untuk mengaktifkan kamera HP/laptop (membutuhkan HTTPS).</div>
-                </div>
+                <div><strong>Pemindai Kamera QR Code Aset</strong><div id="scan-status-text" style="font-size:12px; color:#d1d5db;">Klik tombol di kanan untuk mengaktifkan kamera HP/laptop (membutuhkan HTTPS).</div></div>
                 <button type="button" id="btn-toggle-camera" class="btn btn-gold" onclick="toggleQrScanner()">📷 Buka Kamera QR</button>
               </div>
               <div id="qr-reader" class="hidden"></div>
             </div>
-
             <form onsubmit="submitStockOpname(event)" class="grid-3" style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px;">
-              <div class="form-group" style="margin:0;">
-                <label for="so-code">No. / Kode QR Aset (Otomatis dari Scan / Ketik)</label>
-                <input type="text" id="so-code" placeholder="Scan QR atau ketik No. Aset (misal FA-00123)" oninput="autofillAssetFromMaster(this.value)" required />
-              </div>
-              <div class="form-group" style="margin:0;">
-                <label for="so-desc">Description / Nama Aset</label>
-                <input type="text" id="so-desc" placeholder="Otomatis terisi jika ada di master aset" required />
-              </div>
-              <div class="form-group" style="margin:0;">
-                <label for="so-subclass">FA Subclass Code</label>
-                <select id="so-subclass">
-                  <option value="EQUIPMENT">EQUIPMENT</option>
-                  <option value="FURNITURE">FURNITURE</option>
-                </select>
-              </div>
-              <div class="form-group" style="margin:0;">
-                <label for="so-location">OUTLET Code / Lokasi Scan</label>
-                <input type="text" id="so-location" placeholder="Contoh: Mie Mapan Kediri" required />
-              </div>
-              <div class="form-group" style="margin:0;">
-                <label for="so-condition">Kondisi Fisik</label>
-                <select id="so-condition" onchange="handleSoConditionChange()">
-                  <option value="Baik">Baik</option>
-                  <option value="Rusak Ringan">Rusak Ringan</option>
-                  <option value="Rusak Berat">Rusak Berat</option>
-                  <option value="Mutasi">Mutasi</option>
-                </select>
-              </div>
-              <div class="form-group" style="margin:0;">
-                <label for="so-notes">Catatan Khusus (Opsional)</label>
-                <input type="text" id="so-notes" placeholder="Kosongkan jika tidak ada kerusakan/catatan" />
-              </div>
+              <div class="form-group" style="margin:0;"><label for="so-code">No. / Kode QR Aset</label><input type="text" id="so-code" placeholder="Scan QR atau ketik No. Aset" oninput="autofillAssetFromMaster(this.value)" required /></div>
+              <div class="form-group" style="margin:0;"><label for="so-desc">Description / Nama Aset</label><input type="text" id="so-desc" placeholder="Otomatis terisi jika ada di master aset" required /></div>
+              <div class="form-group" style="margin:0;"><label for="so-subclass">FA Subclass Code</label><select id="so-subclass"><option value="EQUIPMENT">EQUIPMENT</option><option value="FURNITURE">FURNITURE</option></select></div>
+              <div class="form-group" style="margin:0;"><label for="so-location">OUTLET Code / Lokasi Scan</label><input type="text" id="so-location" placeholder="Contoh: Mie Mapan Kediri" required /></div>
+              <div class="form-group" style="margin:0;"><label for="so-condition">Kondisi Fisik</label><select id="so-condition" onchange="handleSoConditionChange()"><option value="Baik">Baik</option><option value="Rusak Ringan">Rusak Ringan</option><option value="Rusak Berat">Rusak Berat</option><option value="Mutasi">Mutasi</option></select></div>
+              <div class="form-group" style="margin:0;"><label for="so-notes">Catatan Khusus (Opsional)</label><input type="text" id="so-notes" placeholder="Kosongkan jika tidak ada kerusakan/catatan" /></div>
               <div id="so-photo-group" class="form-group" style="grid-column: 1 / -1; margin:0; border:1px dashed #d1d5db; border-radius:10px; padding:10px 12px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                   <label id="so-photo-label" for="so-photo" style="margin:0;">Foto Bukti Aset (Opsional jika Baik/Mutasi • Wajib jika Rusak Ringan/Berat)</label>
@@ -818,403 +243,64 @@
                   <button type="button" id="btn-clear-so-photo" class="btn btn-outline hidden" onclick="clearSoPhoto()">Hapus Foto</button>
                 </div>
               </div>
-              <div style="grid-column: 1 / -1; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                <button type="submit" id="btn-submit-so" class="btn btn-primary">Simpan Hasil Scan SO</button>
-                <span id="so-msg" class="alert hidden" style="margin:0;"></span>
-              </div>
+              <div style="grid-column: 1 / -1; display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><button type="submit" id="btn-submit-so" class="btn btn-primary">Simpan Hasil Scan SO</button><span id="so-msg" class="alert hidden" style="margin:0;"></span></div>
             </form>
-
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>No. Aset</th>
-                    <th>Description</th>
-                    <th>Subclass</th>
-                    <th>Lokasi Scan</th>
-                    <th>Kondisi</th>
-                    <th>Foto</th>
-                    <th>Catatan</th>
-                    <th>Petugas</th>
-                  </tr>
-                </thead>
-                <tbody id="tbody-assets">
-                  <tr><td colspan="7">Memuat data hasil stock opname...</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <div class="table-wrap"><table><thead><tr><th>No. Aset</th><th>Description</th><th>Subclass</th><th>Lokasi Scan</th><th>Kondisi</th><th>Foto</th><th>Catatan</th><th>Petugas</th></tr></thead><tbody id="tbody-assets"><tr><td colspan="8">Memuat data hasil stock opname...</td></tr></tbody></table></div>
           </div>
 
-          <!-- SUB-TAB MANAJEMEN ASET & CETAK LABEL QR (KHUSUS PENGELOLA GA) -->
           <div id="asset-sub-master" class="hidden">
-            <!-- Mutasi & Terapkan Hasil SO -->
             <div style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px; background:#faf8f5;">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-                <h4 style="margin:0;">Mutasi Aset & Sinkronisasi Master Data</h4>
-                <button type="button" class="btn btn-acc" onclick="applySoResultsToMaster()">✓ Terapkan Hasil Scan SO ke Master Aset</button>
-              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;"><h4 style="margin:0;">Mutasi Aset & Sinkronisasi Master Data</h4><button type="button" class="btn btn-acc" onclick="applySoResultsToMaster()">✓ Terapkan Hasil Scan SO ke Master Aset</button></div>
               <form onsubmit="submitAssetMutation(event)" class="grid-4" style="margin:0;">
-                <div class="form-group" style="margin:0;">
-                  <label for="mut-code">Kode QR Aset</label>
-                  <input type="text" id="mut-code" placeholder="Contoh: FA-00123" required />
-                </div>
-                <div class="form-group" style="margin:0;">
-                  <label for="mut-outlet">Pindah ke Outlet Tujuan</label>
-                  <input type="text" id="mut-outlet" placeholder="Contoh: Mie Mapan Rungkut" required />
-                </div>
-                <div class="form-group" style="margin:0;">
-                  <label for="mut-cond">Kondisi Terkini</label>
-                  <select id="mut-cond">
-                    <option value="Baik">Baik</option>
-                    <option value="Rusak Ringan">Rusak Ringan</option>
-                    <option value="Rusak Berat">Rusak Berat</option>
-                  </select>
-                </div>
-                <div style="display:flex; align-items:flex-end;">
-                  <button type="submit" class="btn btn-primary btn-full">Simpan Mutasi Aset</button>
-                </div>
+                <div class="form-group" style="margin:0;"><label for="mut-code">Kode QR Aset</label><input type="text" id="mut-code" required /></div>
+                <div class="form-group" style="margin:0;"><label for="mut-outlet">Pindah ke Outlet Tujuan</label><input type="text" id="mut-outlet" required /></div>
+                <div class="form-group" style="margin:0;"><label for="mut-cond">Kondisi Terkini</label><select id="mut-cond"><option value="Baik">Baik</option><option value="Rusak Ringan">Rusak Ringan</option><option value="Rusak Berat">Rusak Berat</option></select></div>
+                <div style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-primary btn-full">Simpan Mutasi Aset</button></div>
               </form>
             </div>
-
-            <!-- Panel Cetak Label QR 6,5 cm x 3 cm (Citizen CL-E321) -->
             <div style="border:1px solid var(--border); border-radius:10px; padding:14px;">
               <h4 style="margin:0 0 10px;">Cetak Label QR Aset (6,5 cm × 3 cm • Citizen CL-E321)</h4>
-
               <div class="grid-4">
-                <div class="form-group" style="margin:0;">
-                  <label for="filter-label-loc">Filter Outlet / Lokasi</label>
-                  <input type="text" id="filter-label-loc" placeholder="Semua outlet..." oninput="renderLabelSelectionTable()" />
-                </div>
-                <div class="form-group" style="margin:0;">
-                  <label for="filter-label-type">Filter Tipe Aset</label>
-                  <select id="filter-label-type" onchange="renderLabelSelectionTable()">
-                    <option value="ALL">Semua (EQUIPMENT & FURNITURE)</option>
-                    <option value="EQUIPMENT">EQUIPMENT</option>
-                    <option value="FURNITURE">FURNITURE</option>
-                  </select>
-                </div>
-                <div class="form-group" style="margin:0;">
-                  <label for="filter-label-so">Filter Status SO</label>
-                  <select id="filter-label-so" onchange="renderLabelSelectionTable()">
-                    <option value="ALL">Semua Status</option>
-                    <option value="SCANNED">Sudah Di-scan SO</option>
-                    <option value="UNSCANNED">Belum Di-scan SO</option>
-                  </select>
-                </div>
-                <div class="form-group" style="margin:0;">
-                  <label for="print-label-qty">Salinan per Aset (Qty)</label>
-                  <input type="number" id="print-label-qty" min="1" max="50" value="1" oninput="updateLabelPreview()" />
-                </div>
+                <div class="form-group" style="margin:0;"><label for="filter-label-loc">Filter Outlet / Lokasi</label><input type="text" id="filter-label-loc" oninput="renderLabelSelectionTable()" /></div>
+                <div class="form-group" style="margin:0;"><label for="filter-label-type">Filter Tipe Aset</label><select id="filter-label-type" onchange="renderLabelSelectionTable()"><option value="ALL">Semua</option><option value="EQUIPMENT">EQUIPMENT</option><option value="FURNITURE">FURNITURE</option></select></div>
+                <div class="form-group" style="margin:0;"><label for="filter-label-so">Filter Status SO</label><select id="filter-label-so" onchange="renderLabelSelectionTable()"><option value="ALL">Semua Status</option><option value="SCANNED">Sudah Di-scan SO</option><option value="UNSCANNED">Belum Di-scan SO</option></select></div>
+                <div class="form-group" style="margin:0;"><label for="print-label-qty">Salinan per Aset (Qty)</label><input type="number" id="print-label-qty" min="1" max="50" value="1" oninput="updateLabelPreview()" /></div>
               </div>
-
-              <!-- Kontrol Rotasi & Geser Posisi mm -->
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:#f9fafb; padding:10px; border-radius:8px; border:1px solid var(--border); margin-bottom:12px;">
                 <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                   <span style="font-size:12px; font-weight:700;">Rotasi:</span>
-                  <button type="button" class="btn btn-outline" onclick="setLabelRotation(0)">0° Normal</button>
-                  <button type="button" class="btn btn-outline" onclick="setLabelRotation(90)">90° Kanan</button>
-                  <button type="button" class="btn btn-outline" onclick="setLabelRotation(-90)">-90° Kiri</button>
-                  <button type="button" class="btn btn-outline" onclick="setLabelRotation(180)">180°</button>
+                  <button type="button" class="btn btn-outline" onclick="setLabelRotation(0)">0°</button><button type="button" class="btn btn-outline" onclick="setLabelRotation(90)">90°</button><button type="button" class="btn btn-outline" onclick="setLabelRotation(-90)">-90°</button><button type="button" class="btn btn-outline" onclick="setLabelRotation(180)">180°</button>
                   <span id="label-rot-info" style="font-size:12px; color:var(--primary-dark); font-weight:700;">(0°)</span>
                 </div>
-
                 <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                  <span style="font-size:12px; font-weight:700;">Geser Posisi:</span>
-                  <button type="button" class="btn btn-outline" onclick="nudgeLabelOffset(-2, 0)">← Kiri</button>
-                  <button type="button" class="btn btn-outline" onclick="nudgeLabelOffset(2, 0)">Kanan →</button>
-                  <button type="button" class="btn btn-outline" onclick="nudgeLabelOffset(0, -2)">↑ Atas</button>
-                  <button type="button" class="btn btn-outline" onclick="nudgeLabelOffset(0, 2)">↓ Bawah</button>
-                  <button type="button" class="btn btn-outline" onclick="resetLabelCalibration()">Reset</button>
+                  <span style="font-size:12px; font-weight:700;">Geser:</span>
+                  <button type="button" class="btn btn-outline" onclick="nudgeLabelOffset(-2,0)">←</button><button type="button" class="btn btn-outline" onclick="nudgeLabelOffset(2,0)">→</button><button type="button" class="btn btn-outline" onclick="nudgeLabelOffset(0,-2)">↑</button><button type="button" class="btn btn-outline" onclick="nudgeLabelOffset(0,2)">↓</button><button type="button" class="btn btn-outline" onclick="resetLabelCalibration()">Reset</button>
                   <span id="label-offset-info" style="font-size:12px; color:var(--muted);">(X: 0mm, Y: 0mm)</span>
                 </div>
                 <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; width:100%; border-top:1px solid var(--border); padding-top:8px;">
-                  <label for="label-scale-pct" style="font-size:12px; font-weight:700; margin:0;">Skala Cetak:</label>
-                  <input type="range" id="label-scale-pct" min="75" max="115" value="100" oninput="setLabelScale(this.value)" style="width:130px;" />
-                  <span id="label-scale-info" style="font-size:12px; font-weight:700;">100%</span>
-                  <span style="font-size:11.5px; color:var(--muted);">Tips Citizen CL-E321: Paper size 65×30mm, Margins None, Headers & footers Off.</span>
+                  <label for="label-scale-pct" style="font-size:12px; font-weight:700; margin:0;">Skala Cetak:</label><input type="range" id="label-scale-pct" min="75" max="115" value="100" oninput="setLabelScale(this.value)" style="width:130px;" /><span id="label-scale-info" style="font-size:12px; font-weight:700;">100%</span>
                 </div>
               </div>
-
-              <!-- Tombol Pilih Aset & Cetak -->
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-outline" onclick="toggleAllLabelCheckboxes(true)">☑ Centang Semua Hasil Filter</button>
-                  <button type="button" class="btn btn-outline" onclick="toggleAllLabelCheckboxes(false)">☐ Bersihkan Pilihan</button>
-                </div>
-                <button type="button" class="btn btn-primary" onclick="printLabelsCitizenCLE321()">🖨️ Cetak Semua Terpilih (Citizen CL-E321)</button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;"><button type="button" class="btn btn-outline" onclick="toggleAllLabelCheckboxes(true)">☑ Centang Semua</button><button type="button" class="btn btn-outline" onclick="toggleAllLabelCheckboxes(false)">☐ Bersihkan</button></div>
+                <button type="button" class="btn btn-primary" onclick="printLabelsCitizenCLE321()">🖨️ Cetak Terpilih</button>
               </div>
-
-              <!-- Tabel Checklist Pemilihan Aset -->
-              <div class="table-wrap" style="max-height:240px; overflow-y:auto; border:1px solid var(--border); border-radius:8px; margin-bottom:14px;">
-                <table>
-                  <thead>
-                    <tr>
-                      <th style="width:36px;">Pilih</th>
-                      <th>Kode QR</th>
-                      <th>Nama Aset</th>
-                      <th>Kategori</th>
-                      <th>Outlet Terdaftar</th>
-                      <th>Status SO</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-label-select">
-                    <tr><td colspan="6">Memuat daftar aset...</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div>
-                <strong style="font-size:13px;">Pratinjau Susunan Label Cetak (65mm × 30mm — Hanya QR, Nomor Aset & Nama Aset):</strong>
-                <div id="print-label-area" class="label-preview-grid"></div>
-              </div>
+              <div class="table-wrap" style="max-height:240px; overflow-y:auto; border:1px solid var(--border); border-radius:8px; margin-bottom:14px;"><table><thead><tr><th style="width:36px;">Pilih</th><th>Kode QR</th><th>Nama Aset</th><th>Kategori</th><th>Outlet Terdaftar</th><th>Status SO</th></tr></thead><tbody id="tbody-label-select"><tr><td colspan="6">Memuat daftar aset...</td></tr></tbody></table></div>
+              <div><strong style="font-size:13px;">Pratinjau Label (65mm × 30mm):</strong><div id="print-label-area" class="label-preview-grid"></div></div>
             </div>
           </div>
         </div>
 
-        <!-- PANEL 2: GARANSI -->
-        <div id="mod-garansi" class="card module-panel hidden">
-          <h3 style="margin:0 0 6px;">Manajemen Garansi Aset</h3>
-          <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
-            Pemantauan masa berlaku garansi aset terdaftar dari tabel <code>assets</code>.
-          </p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Kode Aset</th>
-                  <th>Nama Aset</th>
-                  <th>Lokasi</th>
-                  <th>Garansi Berakhir</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-warranties">
-                <tr><td colspan="5">Memuat data garansi...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- PANEL 3: INVENTARIS (ATK, SERAGAM OUTLET, NON-ASET) -->
-        <div id="mod-inventaris" class="card module-panel hidden">
-          <h3 style="margin:0 0 6px;">Manajemen Inventaris (ATK, Seragam Outlet & Barang Non-Aset)</h3>
-          <div class="sub-tabs">
-            <button type="button" class="sub-btn active" onclick="selectInvCategory('ATK', this)">📝 ATK</button>
-            <button type="button" class="sub-btn" onclick="selectInvCategory('Seragam Outlet', this)">👔 Seragam Outlet</button>
-            <button type="button" class="sub-btn" onclick="selectInvCategory('Barang Non-Aset', this)">🛠️ Barang Non-Aset</button>
-          </div>
-
-          <div class="grid-2">
-            <form onsubmit="submitInventoryRequest(event)" style="border:1px solid var(--border); border-radius:10px; padding:14px;">
-              <h4 id="inv-form-title" style="margin:0 0 10px;">Pengajuan ATK</h4>
-              <input type="hidden" id="inv-category" value="ATK" />
-              <div class="form-group">
-                <label for="inv-item">Nama Barang & Keterangan / Ukuran (S/M/L/XL/XXL)</label>
-                <input type="text" id="inv-item" placeholder="Contoh: Kertas Struk Thermal / Seragam Crew Size L" required />
-              </div>
-              <div class="form-group">
-                <label for="inv-qty">Jumlah</label>
-                <input type="number" id="inv-qty" min="1" value="1" required />
-              </div>
-              <button type="submit" class="btn btn-primary">Kirim Pengajuan</button>
-              <div id="inv-msg" class="alert hidden"></div>
-            </form>
-
-            <div>
-              <h4 style="margin:0 0 10px;">Antrean & Riwayat Pengajuan</h4>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Barang & Pemohon</th>
-                      <th>Qty</th>
-                      <th>Status</th>
-                      <th id="th-inv-aksi" class="hidden">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-inventory">
-                    <tr><td colspan="4">Memuat data inventaris...</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- PANEL 4: KENDARAAN (BOOKING & SPIDOMETER PEMINJAM TERAKHIR) -->
-        <div id="mod-kendaraan" class="card module-panel hidden">
-          <h3 style="margin:0 0 6px;">Manajemen Kendaraan & Spidometer Peminjam Terakhir</h3>
-          <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
-            Spidometer mutakhir otomatis mengikuti input pengembalian peminjam paling akhir dalam urutan waktu harian.
-          </p>
-
-          <div class="grid-3">
-            <div class="stat-box">
-              <div class="stat-label">Spidometer Mutakhir</div>
-              <div id="latest-odo-val" class="stat-val">0 km</div>
-              <div id="latest-odo-meta" style="font-size:12px; color:var(--muted); margin-top:3px;">Belum ada update</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Legalitas & Perawatan</div>
-              <div class="stat-val" style="font-size:15px;">KIR, STNK & Servis Berkala</div>
-              <div style="font-size:12px; color:var(--muted); margin-top:3px;">Dikelola Admin GA</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Total Riwayat Pemakaian</div>
-              <div id="total-booking-val" class="stat-val">0</div>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <form onsubmit="submitVehicleBookingAndOdo(event)" style="border:1px solid var(--border); border-radius:10px; padding:14px;">
-              <h4 style="margin:0 0 10px;">Form Peminjaman / Pengembalian & Spidometer</h4>
-              <div class="form-group">
-                <label for="book-unit">Unit Kendaraan</label>
-                <input type="text" id="book-unit" placeholder="Contoh: Gran Max Box • L 8821 MP" required />
-              </div>
-              <div class="grid-2" style="gap:8px;">
-                <div class="form-group">
-                  <label for="book-date">Tanggal</label>
-                  <input type="date" id="book-date" required />
-                </div>
-                <div class="form-group">
-                  <label for="book-time">Jam Pengembalian</label>
-                  <input type="time" id="book-time" value="16:00" required />
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="book-odo">Spidometer / KM Akhir Peminjam</label>
-                <input type="number" id="book-odo" min="0" placeholder="Contoh: 45250" required />
-              </div>
-              <div class="form-group">
-                <label for="book-dest">Tujuan & Keterangan</label>
-                <input type="text" id="book-dest" placeholder="Contoh: Kembali dari Outlet Kediri" required />
-              </div>
-              <button type="submit" class="btn btn-primary">Simpan & Update Spidometer</button>
-              <div id="book-msg" class="alert hidden"></div>
-            </form>
-
-            <div>
-              <h4 style="margin:0 0 10px;">Riwayat Peminjaman & Spidometer</h4>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Unit & Peminjam</th>
-                      <th>Waktu & KM</th>
-                      <th>Status</th>
-                      <th id="th-book-aksi" class="hidden">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-vehicles">
-                    <tr><td colspan="4">Memuat data kendaraan...</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- PANEL 5: PERENCANAAN KERJA & TAGIHAN RUTIN -->
-        <div id="mod-perencanaan" class="card module-panel hidden">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <div>
-              <h3 style="margin:0 0 4px;">Perencanaan Kerja & Tagihan Rutin Bulanan</h3>
-              <p style="margin:0; font-size:13px; color:var(--muted);">Mendukung program kerja, tagihan rutin bulanan, dan penanda <em>Periode Mundur / Susulan</em>.</p>
-            </div>
-            <button type="button" class="btn btn-gold" onclick="exportPlansExcel()">📥 Ekspor Rencana & Tagihan (.XLSX)</button>
-          </div>
-
-          <form id="plan-form" onsubmit="submitWorkPlan(event)" class="grid-3 admin-only-block" style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px;">
-            <div class="form-group" style="margin:0;">
-              <label for="plan-title">Program / Keterangan Tagihan</label>
-              <input type="text" id="plan-title" placeholder="Contoh: Iuran Lingkungan / Service AC" required />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="plan-pic">PIC / Lokasi</label>
-              <input type="text" id="plan-pic" placeholder="Contoh: HO / TC Rungkut" required />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="plan-date">Tanggal / Jatuh Tempo</label>
-              <input type="date" id="plan-date" required />
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="plan-type">Jenis Item</label>
-              <select id="plan-type">
-                <option value="Rencana Kerja">Rencana Kerja</option>
-                <option value="Tagihan Rutin">Tagihan Rutin Bulanan</option>
-                <option value="Periode Mundur / Susulan">Periode Mundur / Susulan</option>
-              </select>
-            </div>
-            <div style="grid-column: 1 / -1;">
-              <button type="submit" class="btn btn-primary">Simpan Item</button>
-            </div>
-          </form>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Program / Keterangan</th>
-                  <th>PIC / Lokasi</th>
-                  <th>Tanggal</th>
-                  <th>Jenis / Status</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-plans">
-                <tr><td colspan="4">Memuat perencanaan & tagihan...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- PANEL 6: LAPORAN KINERJA -->
-        <div id="mod-kinerja" class="card module-panel hidden">
-          <h3 style="margin:0 0 6px;">Laporan Kinerja General Affair</h3>
-          <div class="grid-3">
-            <div class="stat-box">
-              <div class="stat-label">Pengajuan Akun</div>
-              <div id="kpi-requests-count" class="stat-val">-</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Hasil Scan Stock Opname</div>
-              <div id="kpi-so-count" class="stat-val">-</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Rencana & Tagihan Tercatat</div>
-              <div id="kpi-plans-count" class="stat-val">-</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- PANEL PERSETUJUAN AKUN -->
-        <div id="mod-akun" class="card module-panel hidden">
-          <h3 style="margin:0 0 4px;">Daftar Pengajuan Akun Karyawan (<code>ga_account_requests</code>)</h3>
-          <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
-            Klik <strong>ACC</strong> pada pengajuan <em>pending</em> untuk menyetujui pengajuan akun karyawan.
-          </p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID Karyawan</th>
-                  <th>Nama</th>
-                  <th>Lokasi / Divisi</th>
-                  <th>Status</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-account-requests">
-                <tr><td colspan="5">Memuat data pengajuan...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <div id="mod-garansi" class="card module-panel hidden"><h3 style="margin:0 0 10px;">Manajemen Garansi Aset</h3><div class="table-wrap"><table><thead><tr><th>Kode Aset</th><th>Nama Aset</th><th>Lokasi</th><th>Garansi Berakhir</th><th>Status</th></tr></thead><tbody id="tbody-warranties"><tr><td colspan="5">Memuat data garansi...</td></tr></tbody></table></div></div>
+        <div id="mod-inventaris" class="card module-panel hidden"><h3 style="margin:0 0 6px;">Manajemen Inventaris</h3><div class="sub-tabs"><button type="button" class="sub-btn active" onclick="selectInvCategory('ATK', this)">📝 ATK</button><button type="button" class="sub-btn" onclick="selectInvCategory('Seragam Outlet', this)">👔 Seragam Outlet</button><button type="button" class="sub-btn" onclick="selectInvCategory('Barang Non-Aset', this)">🛠️ Barang Non-Aset</button></div><div class="grid-2"><form onsubmit="submitInventoryRequest(event)" style="border:1px solid var(--border); border-radius:10px; padding:14px;"><h4 id="inv-form-title" style="margin:0 0 10px;">Pengajuan ATK</h4><input type="hidden" id="inv-category" value="ATK" /><div class="form-group"><label for="inv-item">Nama Barang / Ukuran</label><input type="text" id="inv-item" required /></div><div class="form-group"><label for="inv-qty">Jumlah</label><input type="number" id="inv-qty" min="1" value="1" required /></div><button type="submit" class="btn btn-primary">Kirim Pengajuan</button><div id="inv-msg" class="alert hidden"></div></form><div class="table-wrap"><table><thead><tr><th>Barang & Pemohon</th><th>Qty</th><th>Status</th><th id="th-inv-aksi" class="hidden">Aksi</th></tr></thead><tbody id="tbody-inventory"><tr><td colspan="4">Memuat...</td></tr></tbody></table></div></div></div>
+        <div id="mod-kendaraan" class="card module-panel hidden"><h3 style="margin:0 0 10px;">Manajemen Kendaraan</h3><div class="grid-3"><div class="stat-box"><div class="stat-label">Spidometer Mutakhir</div><div id="latest-odo-val" class="stat-val">0 km</div><div id="latest-odo-meta" style="font-size:12px; color:var(--muted);">Belum ada update</div></div><div class="stat-box"><div class="stat-label">Legalitas</div><div class="stat-val" style="font-size:15px;">KIR, STNK & Servis</div></div><div class="stat-box"><div class="stat-label">Total Riwayat</div><div id="total-booking-val" class="stat-val">0</div></div></div><div class="grid-2"><form onsubmit="submitVehicleBookingAndOdo(event)" style="border:1px solid var(--border); border-radius:10px; padding:14px;"><div class="form-group"><label for="book-unit">Unit Kendaraan</label><input type="text" id="book-unit" required /></div><div class="grid-2" style="gap:8px;"><div class="form-group"><label for="book-date">Tanggal</label><input type="date" id="book-date" required /></div><div class="form-group"><label for="book-time">Jam Kembali</label><input type="time" id="book-time" value="16:00" required /></div></div><div class="form-group"><label for="book-odo">Spidometer (KM)</label><input type="number" id="book-odo" min="0" required /></div><div class="form-group"><label for="book-dest">Tujuan</label><input type="text" id="book-dest" required /></div><button type="submit" class="btn btn-primary">Simpan</button><div id="book-msg" class="alert hidden"></div></form><div class="table-wrap"><table><thead><tr><th>Unit</th><th>Waktu & KM</th><th>Status</th><th id="th-book-aksi" class="hidden">Aksi</th></tr></thead><tbody id="tbody-vehicles"><tr><td colspan="4">Memuat...</td></tr></tbody></table></div></div></div>
+        <div id="mod-perencanaan" class="card module-panel hidden"><div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:10px;"><h3 style="margin:0;">Perencanaan & Tagihan Rutin</h3><button type="button" class="btn btn-gold" onclick="exportPlansExcel()">📥 Ekspor (.XLSX)</button></div><form id="plan-form" onsubmit="submitWorkPlan(event)" class="grid-3 admin-only-block" style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px;"><div class="form-group" style="margin:0;"><label for="plan-title">Program / Tagihan</label><input type="text" id="plan-title" required /></div><div class="form-group" style="margin:0;"><label for="plan-pic">PIC / Lokasi</label><input type="text" id="plan-pic" required /></div><div class="form-group" style="margin:0;"><label for="plan-date">Tanggal</label><input type="date" id="plan-date" required /></div><div class="form-group" style="margin:0;"><label for="plan-type">Jenis</label><select id="plan-type"><option value="Rencana Kerja">Rencana Kerja</option><option value="Tagihan Rutin">Tagihan Rutin</option><option value="Periode Mundur / Susulan">Periode Mundur / Susulan</option></select></div><div style="grid-column:1/-1;"><button type="submit" class="btn btn-primary">Simpan Item</button></div></form><div class="table-wrap"><table><thead><tr><th>Program</th><th>PIC</th><th>Tanggal</th><th>Jenis</th></tr></thead><tbody id="tbody-plans"><tr><td colspan="4">Memuat...</td></tr></tbody></table></div></div>
+        <div id="mod-kinerja" class="card module-panel hidden"><h3 style="margin:0 0 10px;">Laporan Kinerja</h3><div class="grid-3"><div class="stat-box"><div class="stat-label">Pengajuan Akun</div><div id="kpi-requests-count" class="stat-val">-</div></div><div class="stat-box"><div class="stat-label">Hasil Scan SO</div><div id="kpi-so-count" class="stat-val">-</div></div><div class="stat-box"><div class="stat-label">Rencana & Tagihan</div><div id="kpi-plans-count" class="stat-val">-</div></div></div></div>
+        <div id="mod-akun" class="card module-panel hidden"><h3 style="margin:0 0 10px;">Persetujuan Akun</h3><div class="table-wrap"><table><thead><tr><th>ID Karyawan</th><th>Nama</th><th>Divisi</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tbody-account-requests"><tr><td colspan="5">Memuat...</td></tr></tbody></table></div></div>
       </div>
     </div>
   </div>
 
-  <!-- BOTTOM NAV KHUSUS HP -->
   <nav id="mobile-bottom-nav" class="mobile-bottom-nav hidden">
     <button type="button" data-mod="dashboard" onclick="switchModule('dashboard')">Home</button>
     <button type="button" data-mod="aset" onclick="switchModule('aset', true)">Scan SO</button>
@@ -1223,1565 +309,288 @@
     <button type="button" data-mod="perencanaan" onclick="switchModule('perencanaan')">Tagihan</button>
   </nav>
 
-  <!-- MODAL WAJIB GANTI PASSWORD -->
-  <div id="force-pw-modal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <h3 style="margin:0 0 8px; color:var(--primary-dark);">Wajib Ganti Password</h3>
-      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
-        Silakan buat password baru (minimal 6 karakter) sebelum melanjutkan ke portal.
-      </p>
-      <form onsubmit="handleForceChangePassword(event)">
-        <div class="form-group">
-          <label for="new-password">Password Baru</label>
-          <input type="password" id="new-password" minlength="6" placeholder="Minimal 6 karakter" required />
-        </div>
-        <div class="form-group">
-          <label for="confirm-password">Ulangi Password Baru</label>
-          <input type="password" id="confirm-password" minlength="6" placeholder="Ketik ulang password baru" required />
-        </div>
-        <button type="submit" id="btn-save-new-pw" class="btn btn-primary btn-full">Simpan Password Baru</button>
-        <div id="force-pw-msg" class="alert hidden"></div>
-      </form>
-    </div>
-  </div>
+  <div id="force-pw-modal" class="modal-backdrop hidden"><div class="modal-card"><h3 style="margin:0 0 8px;">Wajib Ganti Password</h3><form onsubmit="handleForceChangePassword(event)"><div class="form-group"><label for="new-password">Password Baru</label><input type="password" id="new-password" minlength="6" required /></div><div class="form-group"><label for="confirm-password">Ulangi Password</label><input type="password" id="confirm-password" minlength="6" required /></div><button type="submit" id="btn-save-new-pw" class="btn btn-primary btn-full">Simpan</button><div id="force-pw-msg" class="alert hidden"></div></form></div></div>
 
-
-  <!-- MODAL JEPRET FOTO LANGSUNG DARI KAMERA -->
   <div id="cam-capture-modal" class="modal-backdrop hidden">
     <div class="modal-card" style="max-width:520px;">
       <h3 style="margin:0 0 8px; color:var(--primary-dark);">Jepret Foto Bukti Aset</h3>
-      <p id="cam-capture-status" style="margin:0 0 10px; font-size:12.5px; color:var(--muted);">
-        Mengaktifkan kamera langsung...
-      </p>
-      <div style="background:#000; border-radius:10px; overflow:hidden; margin-bottom:12px;">
-        <video id="cam-capture-video" autoplay playsinline muted style="width:100%; max-height:320px; object-fit:cover; display:block;"></video>
-      </div>
+      <p id="cam-capture-status" style="margin:0 0 10px; font-size:12.5px; color:var(--muted);">Mengaktifkan kamera langsung...</p>
+      <div style="background:#000; border-radius:10px; overflow:hidden; margin-bottom:12px;"><video id="cam-capture-video" autoplay playsinline muted style="width:100%; max-height:320px; object-fit:cover; display:block;"></video></div>
       <canvas id="cam-capture-canvas" class="hidden"></canvas>
-      <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
-        <button type="button" class="btn btn-outline" onclick="closePhotoCameraModal()">Batal</button>
-        <button type="button" id="btn-snap-photo" class="btn btn-primary" onclick="snapPhotoFromCamera()">📸 Ambil Foto</button>
-      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;"><button type="button" class="btn btn-outline" onclick="closePhotoCameraModal()">Batal</button><button type="button" id="btn-snap-photo" class="btn btn-primary" onclick="snapPhotoFromCamera()">📸 Ambil Foto</button></div>
     </div>
   </div>
 
   <script>
-    // =========================================================
-    // GANTI SUPABASE_ANON_KEY DENGAN PUBLISHABLE / ANON KEY ANDA
-    // =========================================================
     const SUPABASE_URL = 'https://hdfylnsnqhppppbebfcy.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_K4pzNbNtVMl3JAjK008w6Q_ARII7_Bm';
-
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    let currentUser = null;
-    let currentProfile = null;
-    let previewRoleOverride = null; // null = peran asli, 'user' = pratinjau tampilan pengguna/outlet
-    let activeModule = 'dashboard';
-
-    let cacheMasterAssets = [];
-    let cacheAssetsSo = [];
-    let cacheBookings = [];
-    let cacheInventory = [];
-    let cachePlans = [];
-
-    let selectedLabelCodes = new Set();
-    let labelRotationDeg = 0;
-    let labelOffsetXmm = 0;
-    let labelOffsetYmm = 0;
-
-    let html5QrScanner = null;
-    let isScannerRunning = false;
-
-
-    let soPhotoDataUrl = '';
-    let labelScalePct = 100;
+    let currentUser = null, currentProfile = null, previewRoleOverride = null, activeModule = 'dashboard';
+    let cacheMasterAssets = [], cacheAssetsSo = [], cacheBookings = [], cacheInventory = [], cachePlans = [];
+    let selectedLabelCodes = new Set(), labelRotationDeg = 0, labelOffsetXmm = 0, labelOffsetYmm = 0;
+    let html5QrScanner = null, isScannerRunning = false, soPhotoDataUrl = '', labelScalePct = 100, photoStream = null;
     const localSoPhotoMap = new Map();
 
-    function showToast(message, type = 'success') {
+    const showToast = (m, t = 'success') => {
       const el = document.getElementById('toast-banner');
       if (!el) return;
-      el.textContent = message;
-      el.className = `toast-banner toast-${type}`;
+      el.textContent = m; el.className = `toast-banner toast-${t}`;
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        el.classList.add('hidden');
-      }, 3600);
-    }
-
-    function playScanFeedback(isDuplicate = false) {
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
+    };
+    const playScanFeedback = (dup = false) => {
       try {
-        if (navigator.vibrate) navigator.vibrate(isDuplicate ? [90, 60, 90] : 120);
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) {
-          const ctx = new AudioCtx();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = isDuplicate ? 440 : 880;
-          gain.gain.value = 0.06;
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          setTimeout(() => { osc.stop(); ctx.close(); }, isDuplicate ? 220 : 120);
-        }
+        if (navigator.vibrate) navigator.vibrate(dup ? [90, 60, 90] : 120);
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) { const ctx = new Ctx(), osc = ctx.createOscillator(), g = ctx.createGain(); osc.frequency.value = dup ? 440 : 880; g.gain.value = 0.06; osc.connect(g); g.connect(ctx.destination); osc.start(); setTimeout(() => { osc.stop(); ctx.close(); }, dup ? 220 : 120); }
       } catch (_) {}
-    }
-
-
-    let photoStream = null;
-
+    };
     async function openPhotoCameraModal() {
-      const modal = document.getElementById('cam-capture-modal');
-      const video = document.getElementById('cam-capture-video');
-      const status = document.getElementById('cam-capture-status');
-      if (!modal || !video) return;
-
-      modal.classList.remove('hidden');
-      status.textContent = 'Membuka kamera belakang...';
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        status.textContent = 'Browser tidak mendukung akses kamera langsung (pastikan HTTPS).';
-        return;
-      }
-
+      const modal = document.getElementById('cam-capture-modal'), video = document.getElementById('cam-capture-video'), status = document.getElementById('cam-capture-status');
+      modal.classList.remove('hidden'); status.textContent = 'Membuka kamera belakang...';
+      if (!navigator.mediaDevices?.getUserMedia) { status.textContent = 'Browser tidak mendukung kamera langsung (pastikan HTTPS).'; return; }
       stopPhotoCameraStream();
-      try {
-        photoStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' } },
-          audio: false,
-        });
-      } catch (_) {
-        try {
-          photoStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-        } catch (err) {
-          status.textContent = 'Gagal membuka kamera: ' + (err?.message || err);
-          return;
-        }
-      }
-
-      video.srcObject = photoStream;
-      status.textContent = 'Kamera aktif. Arahkan ke aset lalu klik Ambil Foto.';
+      try { photoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }); }
+      catch (_) { try { photoStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false }); } catch (e) { status.textContent = 'Gagal membuka kamera: ' + (e?.message || e); return; } }
+      video.srcObject = photoStream; status.textContent = 'Kamera aktif. Klik Ambil Foto.';
     }
-
-    function snapPhotoFromCamera() {
-      const video = document.getElementById('cam-capture-video');
-      const canvas = document.getElementById('cam-capture-canvas');
-      if (!video || !canvas || !video.videoWidth) {
-        showToast('Kamera belum siap memotret.', 'warn');
-        return;
-      }
-
-      const maxW = 960;
-      const scale = Math.min(1, maxW / video.videoWidth);
-      canvas.width = Math.round(video.videoWidth * scale);
-      canvas.height = Math.round(video.videoHeight * scale);
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-
+    async function snapPhotoFromCamera() {
+      const video = document.getElementById('cam-capture-video'), canvas = document.getElementById('cam-capture-canvas');
+      if (!video?.videoWidth) { showToast('Kamera belum siap.', 'warn'); return; }
+      const scale = Math.min(1, 960 / video.videoWidth);
+      canvas.width = Math.round(video.videoWidth * scale); canvas.height = Math.round(video.videoHeight * scale);
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
       soPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-      const img = document.getElementById('so-photo-preview');
-      const btnClear = document.getElementById('btn-clear-so-photo');
       const fileInput = document.getElementById('so-photo');
-      if (fileInput) fileInput.value = '';
-      if (img) {
-        img.src = soPhotoDataUrl;
-        img.classList.remove('hidden');
-      }
-      if (btnClear) btnClear.classList.remove('hidden');
-
-      closePhotoCameraModal();
-      showToast('Foto bukti berhasil dijepret dari kamera.', 'success');
+      try { if (fileInput && typeof DataTransfer !== 'undefined') { const b = await (await fetch(soPhotoDataUrl)).blob(); const dt = new DataTransfer(); dt.items.add(new File([b], `bukti-so-${Date.now()}.jpg`, { type: 'image/jpeg' })); fileInput.files = dt.files; } } catch (_) { if (fileInput) fileInput.value = ''; }
+      const img = document.getElementById('so-photo-preview'); img.src = soPhotoDataUrl; img.classList.remove('hidden');
+      document.getElementById('btn-clear-so-photo').classList.remove('hidden');
+      closePhotoCameraModal(); showToast('Foto bukti berhasil dijepret.', 'success');
     }
-
-    function stopPhotoCameraStream() {
-      if (photoStream) {
-        photoStream.getTracks().forEach((t) => t.stop());
-        photoStream = null;
-      }
-      const video = document.getElementById('cam-capture-video');
-      if (video) video.srcObject = null;
-    }
-
-    function closePhotoCameraModal() {
-      stopPhotoCameraStream();
-      document.getElementById('cam-capture-modal')?.classList.add('hidden');
-    }
-
+    const stopPhotoCameraStream = () => { photoStream?.getTracks().forEach((t) => t.stop()); photoStream = null; const v = document.getElementById('cam-capture-video'); if (v) v.srcObject = null; };
+    const closePhotoCameraModal = () => { stopPhotoCameraStream(); document.getElementById('cam-capture-modal')?.classList.add('hidden'); };
     function handleSoConditionChange() {
       const cond = document.getElementById('so-condition')?.value || 'Baik';
       const isBad = cond === 'Rusak Ringan' || cond === 'Rusak Berat';
-      const box = document.getElementById('so-photo-group');
-      const label = document.getElementById('so-photo-label');
+      document.getElementById('so-photo-group')?.classList.toggle('photo-box-req', isBad);
       const badge = document.getElementById('so-photo-badge');
-      const input = document.getElementById('so-photo');
-      if (box) box.classList.toggle('photo-box-req', isBad);
-      if (label) {
-        label.textContent = isBad
-          ? 'Foto Bukti Kerusakan Aset (WAJIB untuk Rusak Ringan / Rusak Berat)'
-          : 'Foto Bukti Aset (Opsional jika Baik/Mutasi • Wajib jika Rusak Ringan/Berat)';
-      }
-      if (badge) {
-        badge.textContent = isBad ? 'WAJIB FOTO' : 'Opsional';
-        badge.className = `badge ${isBad ? 'badge-backdate' : 'badge-pending'}`;
-      }
-      if (input) input.required = isBad;
+      if (badge) { badge.textContent = isBad ? 'WAJIB FOTO' : 'Opsional'; badge.className = `badge ${isBad ? 'badge-backdate' : 'badge-pending'}`; }
+      const input = document.getElementById('so-photo'); if (input) input.required = false;
     }
-
-    function handleSoPhotoChange(event) {
-      const file = event?.target?.files?.[0];
-      if (!file) { clearSoPhoto(); return; }
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        soPhotoDataUrl = String(e.target?.result || '');
-        const img = document.getElementById('so-photo-preview');
-        const btn = document.getElementById('btn-clear-so-photo');
-        if (img) { img.src = soPhotoDataUrl; img.classList.remove('hidden'); }
-        if (btn) btn.classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearSoPhoto() {
-      soPhotoDataUrl = '';
-      const input = document.getElementById('so-photo');
-      const img = document.getElementById('so-photo-preview');
-      const btn = document.getElementById('btn-clear-so-photo');
-      if (input) input.value = '';
-      if (img) { img.src = ''; img.classList.add('hidden'); }
-      if (btn) btn.classList.add('hidden');
-    }
-
-    function setLabelScale(val) {
-      labelScalePct = Math.max(75, Math.min(115, Number(val) || 100));
-      const info = document.getElementById('label-scale-info');
-      if (info) info.textContent = `${labelScalePct}%`;
-      updateLabelPreview();
-    }
-
-    function escapeHtml(text) {
-      return String(text ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function getOfficerDisplayName() {
-      return String(currentProfile?.full_name || currentProfile?.employee_nik || 'Petugas').trim();
-    }
-
-    function showAlert(elId, message, isError = true) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      el.textContent = message;
-      el.className = `alert ${isError ? 'alert-error' : 'alert-success'}`;
-    }
-
-    function hideAlert(elId) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      el.className = 'alert hidden';
-      el.textContent = '';
-    }
-
-    function isSuperAdminUser() {
-      const role = String(currentProfile?.role || '').toLowerCase();
-      return role === 'super_admin' || String(currentProfile?.employee_nik || '').trim() === '12252';
-    }
-
-    function getEffectiveRole() {
-      if (isSuperAdminUser() && previewRoleOverride === 'user') return 'user';
-      return String(currentProfile?.role || 'user').toLowerCase();
-    }
-
-    function isEffectiveAdmin() {
-      const r = getEffectiveRole();
-      return r === 'super_admin' || r === 'admin_ga';
-    }
-
-    function switchPreviewRole(mode) {
-      previewRoleOverride = mode === 'user' ? 'user' : null;
-      applyRoleVisibility();
-      if (activeModule === 'akun' && !isEffectiveAdmin()) {
-        switchModule('dashboard');
-      } else {
-        refreshActiveView();
-      }
-    }
-
+    function handleSoPhotoChange(e) { const f = e?.target?.files?.[0]; if (!f) return clearSoPhoto(); const r = new FileReader(); r.onload = (ev) => { soPhotoDataUrl = String(ev.target?.result || ''); const i = document.getElementById('so-photo-preview'); i.src = soPhotoDataUrl; i.classList.remove('hidden'); document.getElementById('btn-clear-so-photo').classList.remove('hidden'); }; r.readAsDataURL(f); }
+    function clearSoPhoto() { soPhotoDataUrl = ''; const i = document.getElementById('so-photo'); if (i) i.value = ''; const p = document.getElementById('so-photo-preview'); if (p) { p.src = ''; p.classList.add('hidden'); } document.getElementById('btn-clear-so-photo')?.classList.add('hidden'); }
+    function setLabelScale(v) { labelScalePct = Math.max(75, Math.min(115, Number(v) || 100)); document.getElementById('label-scale-info').textContent = `${labelScalePct}%`; updateLabelPreview(); }
+    const escapeHtml = (t) => String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const getOfficerDisplayName = () => String(currentProfile?.full_name || currentProfile?.employee_nik || 'Petugas').trim();
+    const showAlert = (id, m, err = true) => { const el = document.getElementById(id); if (el) { el.textContent = m; el.className = `alert ${err ? 'alert-error' : 'alert-success'}`; } };
+    const hideAlert = (id) => { const el = document.getElementById(id); if (el) { el.className = 'alert hidden'; el.textContent = ''; } };
+    const isSuperAdminUser = () => String(currentProfile?.role || '').toLowerCase() === 'super_admin' || String(currentProfile?.employee_nik || '').trim() === '12252';
+    const getEffectiveRole = () => (isSuperAdminUser() && previewRoleOverride === 'user') ? 'user' : String(currentProfile?.role || 'user').toLowerCase();
+    const isEffectiveAdmin = () => ['super_admin', 'admin_ga'].includes(getEffectiveRole());
+    function switchPreviewRole(m) { previewRoleOverride = m === 'user' ? 'user' : null; applyRoleVisibility(); if (activeModule === 'akun' && !isEffectiveAdmin()) switchModule('dashboard'); else refreshActiveView(); }
     function applyRoleVisibility() {
-      const adminMode = isEffectiveAdmin();
-      const effRole = getEffectiveRole();
-      const previewSel = document.getElementById('preview-role-select');
-      if (previewSel) {
-        previewSel.classList.toggle('hidden', !isSuperAdminUser());
-      }
-
-      document.getElementById('role-badge').textContent =
-        previewRoleOverride === 'user' ? 'USER (PRATINJAU)' : effRole.toUpperCase();
-
-      document.getElementById('nav-akun-btn').classList.toggle('hidden', !adminMode);
-      document.getElementById('th-book-aksi').classList.toggle('hidden', !adminMode);
-      document.getElementById('th-inv-aksi').classList.toggle('hidden', !adminMode);
-      document.getElementById('subtab-master-btn')?.classList.toggle('hidden', !adminMode);
-      document.getElementById('btn-export-so')?.classList.toggle('hidden', !adminMode);
-      document.querySelectorAll('.admin-only-block').forEach((el) => el.classList.toggle('hidden', !adminMode));
-
-      if (!adminMode) {
-        switchAssetSubTab('so');
-      }
+      const admin = isEffectiveAdmin();
+      document.getElementById('preview-role-select')?.classList.toggle('hidden', !isSuperAdminUser());
+      document.getElementById('role-badge').textContent = previewRoleOverride === 'user' ? 'USER (PRATINJAU)' : getEffectiveRole().toUpperCase();
+      ['nav-akun-btn','th-book-aksi','th-inv-aksi','subtab-master-btn','btn-export-so'].forEach((id) => document.getElementById(id)?.classList.toggle('hidden', !admin));
+      document.querySelectorAll('.admin-only-block').forEach((el) => el.classList.toggle('hidden', !admin));
+      if (!admin) switchAssetSubTab('so');
     }
-
-    function switchAuthTab(tab) {
-      hideAlert('login-msg');
-      hideAlert('req-msg');
-      const isLogin = tab === 'login';
-      document.getElementById('login-form').classList.toggle('hidden', !isLogin);
-      document.getElementById('request-form').classList.toggle('hidden', isLogin);
-      document.getElementById('tab-login-btn').classList.toggle('active', isLogin);
-      document.getElementById('tab-request-btn').classList.toggle('active', !isLogin);
-    }
-
-    function nikToInternalEmail(nik) {
-      return `${String(nik).trim().toLowerCase()}@ga-internal.local`;
-    }
-
+    function switchAuthTab(tab) { hideAlert('login-msg'); hideAlert('req-msg'); const l = tab === 'login'; document.getElementById('login-form').classList.toggle('hidden', !l); document.getElementById('request-form').classList.toggle('hidden', l); document.getElementById('tab-login-btn').classList.toggle('active', l); document.getElementById('tab-request-btn').classList.toggle('active', !l); }
+    const nikToInternalEmail = (nik) => `${String(nik).trim().toLowerCase()}@ga-internal.local`;
     async function handleLogin(e) {
-      e.preventDefault();
-      hideAlert('login-msg');
-      const nik = document.getElementById('login-nik').value.trim();
-      const password = document.getElementById('login-password').value;
-      const btn = document.getElementById('btn-login-submit');
-
-      btn.disabled = true;
-      btn.textContent = 'Memeriksa akun...';
-      try {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-          email: nikToInternalEmail(nik),
-          password,
-        });
-        if (error || !data?.user) {
-          showAlert('login-msg', 'ID Karyawan atau password salah: ' + (error?.message || 'Gagal masuk'));
-          return;
-        }
-        await loadUserSessionAndProfile(data.user);
-      } catch (err) {
-        showAlert('login-msg', 'Terjadi kesalahan saat masuk: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Masuk ke Sistem';
-      }
+      e.preventDefault(); hideAlert('login-msg');
+      const nik = document.getElementById('login-nik').value.trim(), pw = document.getElementById('login-password').value, btn = document.getElementById('btn-login-submit');
+      btn.disabled = true; btn.textContent = 'Memeriksa...';
+      try { const { data, error } = await supabaseClient.auth.signInWithPassword({ email: nikToInternalEmail(nik), password: pw }); if (error || !data?.user) return showAlert('login-msg', 'Login gagal: ' + (error?.message || '')); await loadUserSessionAndProfile(data.user); }
+      finally { btn.disabled = false; btn.textContent = 'Masuk ke Sistem'; }
     }
-
     async function loadUserSessionAndProfile(user) {
       currentUser = user;
-      const { data: profile, error } = await supabaseClient
-        .from('ga_user_profiles')
-        .select('*')
-        .eq('id', user.id)
-        .maybeSingle();
-
-      if (error || !profile) {
-        showAlert('login-msg', 'Akun ditemukan di Auth, tetapi profil belum tersedia di ga_user_profiles.');
-        return;
-      }
-
-      currentProfile = profile;
-      previewRoleOverride = null;
-      const previewSel = document.getElementById('preview-role-select');
-      if (previewSel) previewSel.value = 'actual';
-
+      const { data: profile } = await supabaseClient.from('ga_user_profiles').select('*').eq('id', user.id).maybeSingle();
+      if (!profile) return showAlert('login-msg', 'Profil belum tersedia di ga_user_profiles.');
+      currentProfile = profile; previewRoleOverride = null;
       document.getElementById('auth-section').classList.add('hidden');
       document.getElementById('dashboard-section').classList.remove('hidden');
       document.getElementById('mobile-bottom-nav').classList.remove('hidden');
-
       document.getElementById('welcome-title').textContent = `Selamat Datang, ${getOfficerDisplayName()}`;
-      document.getElementById('welcome-meta').textContent =
-        `ID Karyawan: ${profile.employee_nik} • Lokasi/Divisi: ${profile.department || '-'}`;
-
+      document.getElementById('welcome-meta').textContent = `ID: ${profile.employee_nik} • ${profile.department || '-'}`;
       applyRoleVisibility();
-
-      const forceModal = document.getElementById('force-pw-modal');
-      if (!isSuperAdminUser() && profile.must_change_password === true) {
-        forceModal.classList.remove('hidden');
-      } else {
-        forceModal.classList.add('hidden');
-      }
-
+      document.getElementById('force-pw-modal').classList.toggle('hidden', !(!isSuperAdminUser() && profile.must_change_password === true));
       await refreshActiveView();
     }
-
     async function handleForceChangePassword(e) {
-      e.preventDefault();
-      hideAlert('force-pw-msg');
-      const newPw = document.getElementById('new-password').value.trim();
-      const confirmPw = document.getElementById('confirm-password').value.trim();
-      const btn = document.getElementById('btn-save-new-pw');
-
-      if (newPw.length < 6) {
-        showAlert('force-pw-msg', 'Password baru minimal 6 karakter.');
-        return;
-      }
-      if (newPw !== confirmPw) {
-        showAlert('force-pw-msg', 'Konfirmasi password tidak cocok.');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
-      try {
-        const { error: authErr } = await supabaseClient.auth.updateUser({ password: newPw });
-        if (authErr) {
-          showAlert('force-pw-msg', 'Gagal memperbarui password: ' + authErr.message);
-          return;
-        }
-        if (currentUser?.id) {
-          await supabaseClient.from('ga_user_profiles').update({ must_change_password: false }).eq('id', currentUser.id);
-        }
-        document.getElementById('force-pw-modal').classList.add('hidden');
-        alert('Password baru berhasil disimpan!');
-      } catch (err) {
-        showAlert('force-pw-msg', 'Terjadi kesalahan: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Simpan Password Baru';
-      }
+      e.preventDefault(); hideAlert('force-pw-msg');
+      const p1 = document.getElementById('new-password').value.trim(), p2 = document.getElementById('confirm-password').value.trim();
+      if (p1.length < 6 || p1 !== p2) return showAlert('force-pw-msg', 'Password minimal 6 karakter dan harus sama.');
+      const { error } = await supabaseClient.auth.updateUser({ password: p1 });
+      if (error) return showAlert('force-pw-msg', error.message);
+      if (currentUser?.id) await supabaseClient.from('ga_user_profiles').update({ must_change_password: false }).eq('id', currentUser.id);
+      document.getElementById('force-pw-modal').classList.add('hidden');
     }
-
     async function handleAccountRequest(e) {
-      e.preventDefault();
-      hideAlert('req-msg');
-      const nik = document.getElementById('req-nik').value.trim();
-      const fullName = document.getElementById('req-name').value.trim();
-      const dept = document.getElementById('req-dept').value.trim();
-      const btn = document.getElementById('btn-req-submit');
-
-      btn.disabled = true;
-      btn.textContent = 'Mengirim...';
-      try {
-        const { error } = await supabaseClient.from('ga_account_requests').insert({
-          employee_nik: nik,
-          full_name: fullName,
-          department: dept,
-          status: 'pending',
-        });
-        if (error) {
-          showAlert('req-msg', 'Gagal mengirim pengajuan: ' + error.message);
-          return;
-        }
-        document.getElementById('request-form').reset();
-        showAlert('req-msg', 'Pengajuan akun berhasil dikirim! Menunggu ACC Admin GA.', false);
-      } catch (err) {
-        showAlert('req-msg', 'Terjadi kesalahan: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Kirim Pengajuan Akun';
-      }
+      e.preventDefault(); hideAlert('req-msg');
+      const { error } = await supabaseClient.from('ga_account_requests').insert({ employee_nik: document.getElementById('req-nik').value.trim(), full_name: document.getElementById('req-name').value.trim(), department: document.getElementById('req-dept').value.trim(), status: 'pending' });
+      if (error) return showAlert('req-msg', error.message);
+      e.target.reset(); showAlert('req-msg', 'Pengajuan terkirim.', false);
     }
-
     async function switchModule(modKey, autoOpenCamera = false) {
       if (modKey === 'akun' && !isEffectiveAdmin()) return;
-      if (modKey !== 'aset' && isScannerRunning) {
-        await stopQrScanner();
-      }
+      if (modKey !== 'aset' && isScannerRunning) await stopQrScanner();
       activeModule = modKey;
-
-      document.querySelectorAll('.nav-item').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.mod === modKey);
-      });
-      document.querySelectorAll('.mobile-bottom-nav button').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.mod === modKey);
-      });
-      document.querySelectorAll('.module-panel').forEach((panel) => {
-        panel.classList.toggle('hidden', panel.id !== `mod-${modKey}`);
-      });
-
+      document.querySelectorAll('.nav-item, .mobile-bottom-nav button').forEach((b) => b.classList.toggle('active', b.dataset.mod === modKey));
+      document.querySelectorAll('.module-panel').forEach((p) => p.classList.toggle('hidden', p.id !== `mod-${modKey}`));
       await refreshActiveView();
-      if (modKey === 'aset' && autoOpenCamera && !isScannerRunning) {
-        switchAssetSubTab('so');
-        await toggleQrScanner();
-      }
+      if (modKey === 'aset' && autoOpenCamera && !isScannerRunning) { switchAssetSubTab('so'); await toggleQrScanner(); }
     }
-
     async function refreshActiveView() {
-      if (activeModule === 'dashboard') {
-        await loadDashboardSummary();
-      } else if (activeModule === 'aset') {
-        await loadMasterAssets();
-        await loadAssetsOpname();
-        renderLabelSelectionTable();
-      } else if (activeModule === 'garansi') {
-        await loadWarranties();
-      } else if (activeModule === 'inventaris') {
-        await loadInventoryRequests();
-      } else if (activeModule === 'kendaraan') {
-        await loadVehicleBookings();
-      } else if (activeModule === 'perencanaan') {
-        await loadWorkPlans();
-      } else if (activeModule === 'kinerja') {
-        await loadKinerjaSummary();
-      } else if (activeModule === 'akun' && isEffectiveAdmin()) {
-        await muatDaftarPengajuan();
-      }
+      if (activeModule === 'dashboard') await loadDashboardSummary();
+      else if (activeModule === 'aset') { await loadMasterAssets(); await loadAssetsOpname(); renderLabelSelectionTable(); }
+      else if (activeModule === 'garansi') await loadWarranties();
+      else if (activeModule === 'inventaris') await loadInventoryRequests();
+      else if (activeModule === 'kendaraan') await loadVehicleBookings();
+      else if (activeModule === 'perencanaan') await loadWorkPlans();
+      else if (activeModule === 'kinerja') await loadKinerjaSummary();
+      else if (activeModule === 'akun' && isEffectiveAdmin()) await muatDaftarPengajuan();
     }
-
     async function loadDashboardSummary() {
-      const [{ data: master }, { data: sos }, { data: books }, { data: invs }] = await Promise.all([
-        supabaseClient.from('assets').select('kode_qr'),
-        supabaseClient.from('stock_opname_scans').select('id'),
-        supabaseClient.from('vehicle_bookings').select('*'),
-        supabaseClient.from('atk_requests').select('id'),
-      ]);
-
-      document.getElementById('dash-total-assets').textContent = (master || []).length;
-      document.getElementById('dash-total-so').textContent = (sos || []).length;
-      document.getElementById('dash-total-ops').textContent = ((books || []).length + (invs || []).length);
-
-      const withOdo = (books || [])
-        .filter((r) => r.odometer_km !== undefined && r.odometer_km !== null && r.odometer_km !== '')
-        .sort((a, b) => parseBookingTimestamp(b) - parseBookingTimestamp(a));
-      document.getElementById('dash-latest-odo').textContent = withOdo.length
-        ? `${Number(withOdo[0].odometer_km).toLocaleString('id-ID')} km`
-        : '0 km';
+      const [{ data: m }, { data: s }, { data: b }, { data: i }] = await Promise.all([supabaseClient.from('assets').select('kode_qr'), supabaseClient.from('stock_opname_scans').select('id'), supabaseClient.from('vehicle_bookings').select('*'), supabaseClient.from('atk_requests').select('id')]);
+      document.getElementById('dash-total-assets').textContent = (m || []).length;
+      document.getElementById('dash-total-so').textContent = (s || []).length;
+      document.getElementById('dash-total-ops').textContent = (b || []).length + (i || []).length;
+      const o = (b || []).filter((r) => r.odometer_km != null && r.odometer_km !== '').sort((a, x) => parseBookingTimestamp(x) - parseBookingTimestamp(a));
+      document.getElementById('dash-latest-odo').textContent = o.length ? `${Number(o[0].odometer_km).toLocaleString('id-ID')} km` : '0 km';
     }
-
-    // =========================================================
-    // SCANNER QR KAMERA (HTML5-QRCODE) & STOCK OPNAME
-    // =========================================================
     async function toggleQrScanner() {
-      if (isScannerRunning) {
-        await stopQrScanner();
-        return;
-      }
-
-      const readerEl = document.getElementById('qr-reader');
-      const statusEl = document.getElementById('scan-status-text');
-      const btnEl = document.getElementById('btn-toggle-camera');
-
-      if (typeof Html5Qrcode === 'undefined') {
-        statusEl.textContent = 'Pustaka scanner QR belum termuat. Gunakan input manual di bawah.';
-        return;
-      }
-
-      readerEl.classList.remove('hidden');
-      btnEl.textContent = '⏹ Tutup Kamera QR';
-      statusEl.textContent = 'Membuka kamera belakang... Izinkan akses kamera jika diminta browser.';
-
+      if (isScannerRunning) return stopQrScanner();
+      const el = document.getElementById('qr-reader'), st = document.getElementById('scan-status-text'), btn = document.getElementById('btn-toggle-camera');
+      el.classList.remove('hidden'); btn.textContent = '⏹ Tutup Kamera QR';
       try {
         html5QrScanner = new Html5Qrcode('qr-reader');
-        await html5QrScanner.start(
-          { facingMode: 'environment' },
-          { fps: 10, qrbox: { width: 220, height: 220 } },
-          (decodedText) => {
-            const cleanCode = String(decodedText || '').trim();
-            if (!cleanCode) return;
-            const alreadyScanned = (cacheAssetsSo || []).some(
-              (r) => String(r.kode_qr || r.asset_code || '').trim().toLowerCase() === cleanCode.toLowerCase()
-            );
-            document.getElementById('so-code').value = cleanCode;
-            autofillAssetFromMaster(cleanCode);
-            if (alreadyScanned) {
-              statusEl.textContent = `QR Terbaca: ${cleanCode} (SUDAH PERNAH DI-SCAN — cek agar tidak ganda).`;
-              showToast(`QR ${cleanCode} sudah tercatat di hasil SO!`, 'warn');
-              playScanFeedback(true);
-            } else {
-              statusEl.textContent = `QR Terbaca: ${cleanCode} — Selesai di-scan, silakan cek kondisi lalu klik Simpan.`;
-              showToast(`Selesai scan QR: ${cleanCode}`, 'success');
-              playScanFeedback(false);
-            }
-          },
-          () => {}
-        );
+        await html5QrScanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 220, height: 220 } }, (txt) => {
+          const code = String(txt || '').trim(); if (!code) return;
+          const dup = (cacheAssetsSo || []).some((r) => String(r.kode_qr || '').trim().toLowerCase() === code.toLowerCase());
+          document.getElementById('so-code').value = code; autofillAssetFromMaster(code);
+          st.textContent = dup ? `QR Terbaca: ${code} (SUDAH PERNAH DI-SCAN)` : `QR Terbaca: ${code} — Selesai di-scan.`;
+          showToast(dup ? `QR ${code} sudah tercatat!` : `Selesai scan QR: ${code}`, dup ? 'warn' : 'success');
+          playScanFeedback(dup);
+        }, () => {});
         isScannerRunning = true;
-      } catch (err) {
-        isScannerRunning = false;
-        readerEl.classList.add('hidden');
-        btnEl.textContent = '📷 Buka Kamera QR';
-        statusEl.textContent = 'Kamera tidak dapat diakses (' + (err?.message || err) + '). Silakan ketik kode aset manual.';
-      }
+      } catch (e) { el.classList.add('hidden'); btn.textContent = '📷 Buka Kamera QR'; st.textContent = 'Kamera gagal: ' + (e?.message || e); }
     }
-
     async function stopQrScanner() {
-      const readerEl = document.getElementById('qr-reader');
-      const btnEl = document.getElementById('btn-toggle-camera');
-      const statusEl = document.getElementById('scan-status-text');
-
-      if (html5QrScanner && isScannerRunning) {
-        try {
-          await html5QrScanner.stop();
-          await html5QrScanner.clear();
-        } catch (_) {}
-      }
-      isScannerRunning = false;
-      readerEl.classList.add('hidden');
-      btnEl.textContent = '📷 Buka Kamera QR';
-      statusEl.textContent = 'Kamera dimatikan. Klik tombol di kanan untuk memindai lagi.';
+      try { await html5QrScanner?.stop(); await html5QrScanner?.clear(); } catch (_) {}
+      isScannerRunning = false; document.getElementById('qr-reader').classList.add('hidden'); document.getElementById('btn-toggle-camera').textContent = '📷 Buka Kamera QR';
     }
-
-    async function loadMasterAssets() {
-      const { data } = await supabaseClient.from('assets').select('*').limit(1000);
-      cacheMasterAssets = data || [];
-    }
-
-    function autofillAssetFromMaster(codeInput) {
-      const clean = String(codeInput || '').trim().toLowerCase();
-      if (!clean) return;
-      const found = cacheMasterAssets.find((a) => String(a.kode_qr || '').trim().toLowerCase() === clean);
-      if (found) {
-        document.getElementById('so-desc').value = found.nama_aset || '';
-        const cat = String(found.kategori || '').toUpperCase();
-        if (cat === 'FURNITURE' || cat === 'EQUIPMENT') {
-          document.getElementById('so-subclass').value = cat;
-        }
-        if (found.outlet_terdaftar && !document.getElementById('so-location').value) {
-          document.getElementById('so-location').value = found.outlet_terdaftar;
-        }
-      }
-    }
-
-    function switchAssetSubTab(tab) {
-      const isSo = tab === 'so' || !isEffectiveAdmin();
-      document.getElementById('asset-sub-so').classList.toggle('hidden', !isSo);
-      document.getElementById('asset-sub-master').classList.toggle('hidden', isSo);
-      document.getElementById('subtab-so-btn').classList.toggle('active', isSo);
-      document.getElementById('subtab-master-btn').classList.toggle('active', !isSo);
-      if (!isSo) renderLabelSelectionTable();
-    }
-
+    async function loadMasterAssets() { const { data } = await supabaseClient.from('assets').select('*').limit(1000); cacheMasterAssets = data || []; }
+    function autofillAssetFromMaster(v) { const c = String(v || '').trim().toLowerCase(); const f = cacheMasterAssets.find((a) => String(a.kode_qr || '').trim().toLowerCase() === c); if (f) { document.getElementById('so-desc').value = f.nama_aset || ''; if (f.outlet_terdaftar && !document.getElementById('so-location').value) document.getElementById('so-location').value = f.outlet_terdaftar; } }
+    function switchAssetSubTab(t) { const s = t === 'so' || !isEffectiveAdmin(); document.getElementById('asset-sub-so').classList.toggle('hidden', !s); document.getElementById('asset-sub-master').classList.toggle('hidden', s); document.getElementById('subtab-so-btn').classList.toggle('active', s); document.getElementById('subtab-master-btn').classList.toggle('active', !s); if (!s) renderLabelSelectionTable(); }
     async function loadAssetsOpname() {
       const tbody = document.getElementById('tbody-assets');
-      const { data, error } = await supabaseClient
-        .from('stock_opname_scans')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        cacheAssetsSo = [];
-        tbody.innerHTML = `<tr><td colspan="7">Belum ada data stock opname (${escapeHtml(error.message)}).</td></tr>`;
-        return;
-      }
-
+      const { data, error } = await supabaseClient.from('stock_opname_scans').select('*').order('created_at', { ascending: false });
+      if (error) { cacheAssetsSo = []; tbody.innerHTML = `<tr><td colspan="8">${escapeHtml(error.message)}</td></tr>`; return; }
       cacheAssetsSo = data || [];
-      if (!cacheAssetsSo.length) {
-        tbody.innerHTML = '<tr><td colspan="7">Belum ada hasil scan stock opname.</td></tr>';
-        return;
-      }
-
+      if (!cacheAssetsSo.length) { tbody.innerHTML = '<tr><td colspan="8">Belum ada hasil scan SO.</td></tr>'; return; }
       tbody.innerHTML = cacheAssetsSo.map((r) => {
-        const code = String(r.kode_qr || r.asset_code || '-');
-        const photoUrl = r.foto_url || localSoPhotoMap.get(code) || '';
-        const photoCell = photoUrl
-          ? `<a href="${escapeHtml(photoUrl)}" target="_blank"><img src="${escapeHtml(photoUrl)}" class="so-thumb" alt="Foto ${escapeHtml(code)}" /></a>`
-          : '<span style="color:var(--muted);font-size:12px;">-</span>';
-        const cond = String(r.kondisi_scan || r.condition || 'Baik');
-        const isBad = cond === 'Rusak Ringan' || cond === 'Rusak Berat';
-        return `
-        <tr>
-          <td><strong>${escapeHtml(code)}</strong></td>
-          <td>${escapeHtml(r.nama_aset || r.asset_desc || '-')}</td>
-          <td>${escapeHtml(r.kategori || r.subclass_code || 'EQUIPMENT')}</td>
-          <td>${escapeHtml(r.outlet_scan || r.location || '-')}</td>
-          <td><span class="badge ${isBad ? 'badge-backdate' : 'badge-approved'}">${escapeHtml(cond)}</span></td>
-          <td>${photoCell}</td>
-          <td>${escapeHtml(r.catatan_opsional || r.notes || '')}</td>
-          <td>${escapeHtml(r.petugas_nama || r.auditor_name || '-')}</td>
-        </tr>
-      `;
+        const code = String(r.kode_qr || '-'), p = r.foto_url || localSoPhotoMap.get(code) || '', cond = String(r.kondisi_scan || 'Baik');
+        const bad = cond === 'Rusak Ringan' || cond === 'Rusak Berat';
+        return `<tr><td><strong>${escapeHtml(code)}</strong></td><td>${escapeHtml(r.nama_aset || '-')}</td><td>${escapeHtml(r.kategori || 'EQUIPMENT')}</td><td>${escapeHtml(r.outlet_scan || '-')}</td><td><span class="badge ${bad ? 'badge-backdate' : 'badge-approved'}">${escapeHtml(cond)}</span></td><td>${p ? `<a href="${escapeHtml(p)}" target="_blank"><img src="${escapeHtml(p)}" class="so-thumb" /></a>` : '-'}</td><td>${escapeHtml(r.catatan_opsional || '')}</td><td>${escapeHtml(r.petugas_nama || '-')}</td></tr>`;
       }).join('');
     }
-
     async function submitStockOpname(e) {
-      e.preventDefault();
-      hideAlert('so-msg');
-      const btn = document.getElementById('btn-submit-so');
-      const assetCode = document.getElementById('so-code').value.trim();
-      const assetDesc = document.getElementById('so-desc').value.trim();
-      const subclassCode = document.getElementById('so-subclass').value;
-      const location = document.getElementById('so-location').value.trim();
-      const condition = document.getElementById('so-condition').value;
-      const optionalNotes = document.getElementById('so-notes').value.trim();
-      const isBadCondition = condition === 'Rusak Ringan' || condition === 'Rusak Berat';
-
-      if (isBadCondition && !soPhotoDataUrl) {
-        showAlert('so-msg', `Kondisi ${condition} wajib menyertakan foto bukti aset.`);
-        showToast(`Wajib lampirkan foto untuk kondisi ${condition}!`, 'error');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = '⏳ Menyimpan...';
+      e.preventDefault(); hideAlert('so-msg');
+      const code = document.getElementById('so-code').value.trim(), desc = document.getElementById('so-desc').value.trim(), sub = document.getElementById('so-subclass').value, loc = document.getElementById('so-location').value.trim(), cond = document.getElementById('so-condition').value, notes = document.getElementById('so-notes').value.trim();
+      if ((cond === 'Rusak Ringan' || cond === 'Rusak Berat') && !soPhotoDataUrl) { showAlert('so-msg', `Kondisi ${cond} wajib foto bukti.`); showToast(`Wajib lampirkan foto (${cond})!`, 'error'); return; }
+      const btn = document.getElementById('btn-submit-so'); btn.disabled = true; btn.textContent = '⏳ Menyimpan...';
       try {
-        await supabaseClient.from('assets').upsert({
-          kode_qr: assetCode,
-          nama_aset: assetDesc,
-          kategori: subclassCode,
-          outlet_terdaftar: location,
-          kondisi_terkini: condition,
-          status_aset: 'Aktif',
-        }, { onConflict: 'kode_qr' });
-
-        const basePayload = {
-          kode_qr: assetCode,
-          nama_aset: assetDesc,
-          kategori: subclassCode,
-          outlet_scan: location,
-          kondisi_scan: condition,
-          catatan_opsional: optionalNotes,
-          petugas_nama: getOfficerDisplayName(),
-        };
-
-        let { error } = await supabaseClient.from('stock_opname_scans').insert(basePayload);
-
+        await supabaseClient.from('assets').upsert({ kode_qr: code, nama_aset: desc, kategori: sub, outlet_terdaftar: loc, kondisi_terkini: cond, status_aset: 'Aktif' }, { onConflict: 'kode_qr' });
+        let { error } = await supabaseClient.from('stock_opname_scans').insert({ kode_qr: code, nama_aset: desc, kategori: sub, outlet_scan: loc, kondisi_scan: cond, catatan_opsional: notes, petugas_nama: getOfficerDisplayName() });
         if (error && /column|schema cache/i.test(error.message || '')) {
-          const fallbackPayloads = [
-            {
-              kode_qr: assetCode,
-              nama_aset: assetDesc,
-              outlet_scan: location,
-              kondisi_scan: condition,
-              catatan_opsional: optionalNotes,
-              petugas_nama: getOfficerDisplayName(),
-            },
-            {
-              kode_qr: assetCode,
-              nama_aset: assetDesc,
-              outlet_scan: location,
-              kondisi_scan: condition,
-            },
-          ];
-          for (const fb of fallbackPayloads) {
-            const res = await supabaseClient.from('stock_opname_scans').insert(fb);
-            if (!res.error) {
-              error = null;
-              break;
-            }
-            error = res.error;
+          for (const fb of [{ kode_qr: code, nama_aset: desc, outlet_scan: loc, kondisi_scan: cond, catatan_opsional: notes, petugas_nama: getOfficerDisplayName() }, { kode_qr: code, nama_aset: desc, outlet_scan: loc, kondisi_scan: cond }]) {
+            const res = await supabaseClient.from('stock_opname_scans').insert(fb); if (!res.error) { error = null; break; } error = res.error;
           }
         }
-
-        if (error) {
-          showAlert('so-msg', 'Gagal menyimpan hasil SO: ' + error.message);
-          return;
-        }
-
-        if (soPhotoDataUrl) localSoPhotoMap.set(assetCode, soPhotoDataUrl);
-        e.target.reset();
-        clearSoPhoto();
-        handleSoConditionChange();
-        showAlert('so-msg', 'Hasil scan tersimpan!', false);
-        showToast(`Tersimpan: ${assetCode} (${condition})`, 'success');
-        await loadMasterAssets();
-        await loadAssetsOpname();
-        renderLabelSelectionTable();
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Simpan Hasil Scan SO';
-      }
+        if (error) return showAlert('so-msg', 'Gagal menyimpan hasil SO: ' + error.message);
+        if (soPhotoDataUrl) localSoPhotoMap.set(code, soPhotoDataUrl);
+        e.target.reset(); clearSoPhoto(); handleSoConditionChange(); showAlert('so-msg', 'Hasil scan tersimpan!', false); showToast(`Tersimpan: ${code} (${cond})`, 'success');
+        await loadMasterAssets(); await loadAssetsOpname(); renderLabelSelectionTable();
+      } finally { btn.disabled = false; btn.textContent = 'Simpan Hasil Scan SO'; }
     }
-
-    async function submitAssetMutation(e) {
-      e.preventDefault();
-      if (!isEffectiveAdmin()) return;
-      const code = document.getElementById('mut-code').value.trim();
-      const targetOutlet = document.getElementById('mut-outlet').value.trim();
-      const cond = document.getElementById('mut-cond').value;
-
-      const { error } = await supabaseClient
-        .from('assets')
-        .update({ outlet_terdaftar: targetOutlet, kondisi_terkini: cond, status_aset: 'Dimutasi' })
-        .eq('kode_qr', code);
-
-      if (error) {
-        alert('Gagal mutasi aset: ' + error.message);
-        return;
-      }
-      e.target.reset();
-      alert(`Aset ${code} diperbarui ke ${targetOutlet} (${cond}).`);
-      await loadMasterAssets();
-      renderLabelSelectionTable();
-    }
-
-    async function applySoResultsToMaster() {
-      if (!isEffectiveAdmin() || !cacheAssetsSo.length) {
-        alert('Belum ada data scan Stock Opname untuk diterapkan.');
-        return;
-      }
-      let updated = 0;
-      for (const sc of cacheAssetsSo) {
-        const code = sc.kode_qr || sc.asset_code;
-        if (!code) continue;
-        const { error } = await supabaseClient
-          .from('assets')
-          .update({
-            outlet_terdaftar: sc.outlet_scan || sc.location,
-            kondisi_terkini: sc.kondisi_scan || sc.condition || 'Baik',
-          })
-          .eq('kode_qr', code);
-        if (!error) updated++;
-      }
-      alert(`${updated} data master aset berhasil diperbarui dari hasil Stock Opname.`);
-      await loadMasterAssets();
-      renderLabelSelectionTable();
-    }
-
-    // =========================================================
-    // CETAK LABEL QR CITIZEN CL-E321 (6,5 CM x 3 CM + PILIH + ROTASI + GESER MM)
-    // =========================================================
+    async function submitAssetMutation(e) { e.preventDefault(); if (!isEffectiveAdmin()) return; const { error } = await supabaseClient.from('assets').update({ outlet_terdaftar: document.getElementById('mut-outlet').value.trim(), kondisi_terkini: document.getElementById('mut-cond').value, status_aset: 'Dimutasi' }).eq('kode_qr', document.getElementById('mut-code').value.trim()); if (error) return alert(error.message); e.target.reset(); await loadMasterAssets(); renderLabelSelectionTable(); }
+    async function applySoResultsToMaster() { if (!isEffectiveAdmin() || !cacheAssetsSo.length) return; for (const sc of cacheAssetsSo) if (sc.kode_qr) await supabaseClient.from('assets').update({ outlet_terdaftar: sc.outlet_scan, kondisi_terkini: sc.kondisi_scan || 'Baik' }).eq('kode_qr', sc.kode_qr); await loadMasterAssets(); renderLabelSelectionTable(); }
     function getFilteredAssetsForLabels() {
-      const locFilter = String(document.getElementById('filter-label-loc')?.value || '').trim().toLowerCase();
-      const typeFilter = document.getElementById('filter-label-type')?.value || 'ALL';
-      const soFilter = document.getElementById('filter-label-so')?.value || 'ALL';
-      const scannedSet = new Set((cacheAssetsSo || []).map((s) => String(s.kode_qr || s.asset_code || '').trim()));
-
-      const sourceList = cacheMasterAssets.length ? cacheMasterAssets : cacheAssetsSo;
-      return sourceList.filter((r) => {
-        const code = String(r.kode_qr || r.asset_code || '').trim();
-        const sub = String(r.kategori || r.subclass_code || 'EQUIPMENT').toUpperCase();
-        if (typeFilter !== 'ALL' && sub !== typeFilter) return false;
-
-        const loc = String(r.outlet_terdaftar || r.outlet_scan || r.location || '').toLowerCase();
-        if (locFilter && !loc.includes(locFilter)) return false;
-
-        const isScanned = scannedSet.has(code);
-        if (soFilter === 'SCANNED' && !isScanned) return false;
-        if (soFilter === 'UNSCANNED' && isScanned) return false;
-        return Boolean(code);
+      const loc = String(document.getElementById('filter-label-loc')?.value || '').trim().toLowerCase(), type = document.getElementById('filter-label-type')?.value || 'ALL', so = document.getElementById('filter-label-so')?.value || 'ALL';
+      const set = new Set((cacheAssetsSo || []).map((s) => String(s.kode_qr || '').trim()));
+      return (cacheMasterAssets.length ? cacheMasterAssets : cacheAssetsSo).filter((r) => {
+        const c = String(r.kode_qr || '').trim(); if (!c) return false;
+        if (type !== 'ALL' && String(r.kategori || 'EQUIPMENT').toUpperCase() !== type) return false;
+        if (loc && !String(r.outlet_terdaftar || r.outlet_scan || '').toLowerCase().includes(loc)) return false;
+        if (so === 'SCANNED' && !set.has(c)) return false; if (so === 'UNSCANNED' && set.has(c)) return false; return true;
       });
     }
-
     function renderLabelSelectionTable() {
-      const tbody = document.getElementById('tbody-label-select');
-      if (!tbody) return;
-      const items = getFilteredAssetsForLabels().slice(0, 150);
-      const scannedSet = new Set((cacheAssetsSo || []).map((s) => String(s.kode_qr || s.asset_code || '').trim()));
-
-      if (!items.length) {
-        tbody.innerHTML = '<tr><td colspan="6">Tidak ada aset yang cocok dengan filter.</td></tr>';
-        updateLabelPreview();
-        return;
-      }
-
-      tbody.innerHTML = items.map((r) => {
-        const code = String(r.kode_qr || r.asset_code || '').trim();
-        const name = r.nama_aset || r.asset_desc || '-';
-        const cat = r.kategori || r.subclass_code || 'EQUIPMENT';
-        const loc = r.outlet_terdaftar || r.outlet_scan || r.location || '-';
-        const isScanned = scannedSet.has(code);
-        const checked = selectedLabelCodes.has(code) ? 'checked' : '';
-        return `
-          <tr>
-            <td><input type="checkbox" value="${escapeHtml(code)}" ${checked} onchange="toggleSingleLabelCode(this.value, this.checked)" /></td>
-            <td><strong>${escapeHtml(code)}</strong></td>
-            <td>${escapeHtml(name)}</td>
-            <td>${escapeHtml(cat)}</td>
-            <td>${escapeHtml(loc)}</td>
-            <td><span class="badge ${isScanned ? 'badge-approved' : 'badge-pending'}">${isScanned ? 'Sudah Scan' : 'Belum Scan'}</span></td>
-          </tr>
-        `;
-      }).join('');
-
+      const tbody = document.getElementById('tbody-label-select'); if (!tbody) return;
+      const items = getFilteredAssetsForLabels().slice(0, 150), set = new Set((cacheAssetsSo || []).map((s) => String(s.kode_qr || '').trim()));
+      tbody.innerHTML = items.length ? items.map((r) => { const c = String(r.kode_qr).trim(), sc = set.has(c); return `<tr><td><input type="checkbox" ${selectedLabelCodes.has(c)?'checked':''} onchange="toggleSingleLabelCode('${escapeHtml(c)}',this.checked)"/></td><td><strong>${escapeHtml(c)}</strong></td><td>${escapeHtml(r.nama_aset||'-')}</td><td>${escapeHtml(r.kategori||'EQUIPMENT')}</td><td>${escapeHtml(r.outlet_terdaftar||'-')}</td><td><span class="badge ${sc?'badge-approved':'badge-pending'}">${sc?'Sudah Scan':'Belum Scan'}</span></td></tr>`; }).join('') : '<tr><td colspan="6">Tidak ada aset.</td></tr>';
       updateLabelPreview();
     }
-
-    function toggleSingleLabelCode(code, isChecked) {
-      if (isChecked) selectedLabelCodes.add(code);
-      else selectedLabelCodes.delete(code);
-      updateLabelPreview();
-    }
-
-    function toggleAllLabelCheckboxes(selectAll) {
-      const items = getFilteredAssetsForLabels().slice(0, 150);
-      if (selectAll) {
-        items.forEach((r) => selectedLabelCodes.add(String(r.kode_qr || r.asset_code || '').trim()));
-      } else {
-        selectedLabelCodes.clear();
-      }
-      renderLabelSelectionTable();
-    }
-
-    function setLabelRotation(deg) {
-      labelRotationDeg = deg;
-      document.getElementById('label-rot-info').textContent = `(${deg}°)`;
-      updateLabelPreview();
-    }
-
-    function nudgeLabelOffset(dx, dy) {
-      labelOffsetXmm += dx;
-      labelOffsetYmm += dy;
-      document.getElementById('label-offset-info').textContent = `(X: ${labelOffsetXmm}mm, Y: ${labelOffsetYmm}mm)`;
-      updateLabelPreview();
-    }
-
-    function resetLabelCalibration() {
-      labelRotationDeg = 0;
-      labelOffsetXmm = 0;
-      labelOffsetYmm = 0;
-      document.getElementById('label-rot-info').textContent = '(0°)';
-      document.getElementById('label-offset-info').textContent = '(X: 0mm, Y: 0mm)';
-      updateLabelPreview();
-    }
-
-    function getSelectedAssetsList() {
-      const sourceList = cacheMasterAssets.length ? cacheMasterAssets : cacheAssetsSo;
-      const mapByCode = new Map();
-      sourceList.forEach((r) => {
-        const c = String(r.kode_qr || r.asset_code || '').trim();
-        if (c) mapByCode.set(c, { code: c, name: r.nama_aset || r.asset_desc || '-' });
-      });
-      return Array.from(selectedLabelCodes).map((c) => mapByCode.get(c)).filter(Boolean);
-    }
-
-    function getInnerDimensionsForRotation(deg) {
-      const isVertical = Math.abs(deg) === 90;
-      return isVertical ? { w: '26mm', h: '58mm', qr: '14mm' } : { w: '60mm', h: '26mm', qr: '20mm' };
-    }
-
+    const toggleSingleLabelCode = (c, k) => { k ? selectedLabelCodes.add(c) : selectedLabelCodes.delete(c); updateLabelPreview(); };
+    const toggleAllLabelCheckboxes = (all) => { selectedLabelCodes.clear(); if (all) getFilteredAssetsForLabels().slice(0,150).forEach((r) => selectedLabelCodes.add(String(r.kode_qr).trim())); renderLabelSelectionTable(); };
+    const setLabelRotation = (d) => { labelRotationDeg = d; document.getElementById('label-rot-info').textContent = `(${d}°)`; updateLabelPreview(); };
+    const nudgeLabelOffset = (dx, dy) => { labelOffsetXmm += dx; labelOffsetYmm += dy; document.getElementById('label-offset-info').textContent = `(X: ${labelOffsetXmm}mm, Y: ${labelOffsetYmm}mm)`; updateLabelPreview(); };
+    const resetLabelCalibration = () => { labelRotationDeg = labelOffsetXmm = labelOffsetYmm = 0; document.getElementById('label-rot-info').textContent='(0°)'; document.getElementById('label-offset-info').textContent='(X: 0mm, Y: 0mm)'; updateLabelPreview(); };
+    const getSelectedAssetsList = () => { const m = new Map((cacheMasterAssets.length ? cacheMasterAssets : cacheAssetsSo).map((r) => [String(r.kode_qr||'').trim(), { code: String(r.kode_qr||'').trim(), name: r.nama_aset||'-' }])); return Array.from(selectedLabelCodes).map((c)=>m.get(c)).filter(Boolean); };
+    const getInnerDimensionsForRotation = (d) => Math.abs(d)===90 ? { w:'26mm', h:'58mm', qr:'14mm' } : { w:'60mm', h:'26mm', qr:'20mm' };
     function updateLabelPreview() {
-      const area = document.getElementById('print-label-area');
-      if (!area) return;
-      const selected = getSelectedAssetsList();
-      const qty = Math.max(1, Math.min(50, parseInt(document.getElementById('print-label-qty')?.value || '1', 10) || 1));
-
-      if (!selected.length) {
-        area.innerHTML = '<div style="font-size:13px; color:var(--muted);">Centang minimal satu aset pada tabel di atas untuk melihat pratinjau label 6,5 × 3 cm.</div>';
-        return;
-      }
-
-      const dim = getInnerDimensionsForRotation(labelRotationDeg);
-      const transformCss = `translate(calc(-50% + ${labelOffsetXmm}mm), calc(-50% + ${labelOffsetYmm}mm)) rotate(${labelRotationDeg}deg) scale(${(labelScalePct / 100).toFixed(2)})`;
-
-      const cards = [];
-      selected.forEach((item, idx) => {
-        for (let q = 0; q < qty; q++) {
-          const domId = `prev-qr-${idx}-${q}`;
-          cards.push({
-            code: item.code,
-            domId,
-            html: `
-              <div class="label-outer-stage">
-                <div class="label-inner-content" style="width:${dim.w}; height:${dim.h}; transform:${transformCss};">
-                  <div class="label-qr-holder" id="${domId}" style="width:${dim.qr}; height:${dim.qr};"></div>
-                  <div class="label-text-holder">
-                    <div class="label-code-txt">${escapeHtml(item.code)}</div>
-                    <div class="label-name-txt">${escapeHtml(item.name)}</div>
-                  </div>
-                </div>
-              </div>
-            `,
-          });
-        }
-      });
-
-      area.innerHTML = cards.slice(0, 40).map((c) => c.html).join('');
-      if (typeof QRCode !== 'undefined') {
-        cards.slice(0, 40).forEach((c) => {
-          const el = document.getElementById(c.domId);
-          if (el) {
-            new QRCode(el, { text: c.code, width: 120, height: 120, correctLevel: QRCode.CorrectLevel.M });
-          }
-        });
-      }
+      const area = document.getElementById('print-label-area'), sel = getSelectedAssetsList(), qty = Math.max(1, Math.min(50, parseInt(document.getElementById('print-label-qty')?.value||'1',10)||1));
+      if (!sel.length) { area.innerHTML = '<div style="font-size:13px;color:var(--muted);">Centang aset untuk pratinjau.</div>'; return; }
+      const dim = getInnerDimensionsForRotation(labelRotationDeg), t = `translate(calc(-50% + ${labelOffsetXmm}mm), calc(-50% + ${labelOffsetYmm}mm)) rotate(${labelRotationDeg}deg) scale(${(labelScalePct/100).toFixed(2)})`;
+      const cards = []; sel.forEach((it, i) => { for (let q=0; q<qty; q++) { const id=`prev-qr-${i}-${q}`; cards.push({ id, code:it.code, html:`<div class="label-outer-stage"><div class="label-inner-content" style="width:${dim.w};height:${dim.h};transform:${t};"><div class="label-qr-holder" id="${id}" style="width:${dim.qr};height:${dim.qr};"></div><div class="label-text-holder"><div class="label-code-txt">${escapeHtml(it.code)}</div><div class="label-name-txt">${escapeHtml(it.name)}</div></div></div></div>` }); } });
+      area.innerHTML = cards.slice(0,40).map((c)=>c.html).join('');
+      if (typeof QRCode !== 'undefined') cards.slice(0,40).forEach((c) => { const el=document.getElementById(c.id); if (el) new QRCode(el,{text:c.code,width:120,height:120}); });
     }
-
-    function generateQRDataUrl(text) {
-      if (typeof QRCode === 'undefined') return '';
-      const temp = document.createElement('div');
-      temp.style.position = 'fixed';
-      temp.style.left = '-9999px';
-      document.body.appendChild(temp);
-      new QRCode(temp, { text: String(text || ''), width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
-      const canvas = temp.querySelector('canvas');
-      const img = temp.querySelector('img');
-      let url = '';
-      if (canvas) {
-        try { url = canvas.toDataURL('image/png'); } catch (_) {}
-      }
-      if (!url && img && img.src) url = img.src;
-      document.body.removeChild(temp);
-      return url;
-    }
-
+    function generateQRDataUrl(txt) { const tmp=document.createElement('div'); tmp.style.position='fixed'; tmp.style.left='-9999px'; document.body.appendChild(tmp); new QRCode(tmp,{text:String(txt||''),width:220,height:220}); const cv=tmp.querySelector('canvas'); const u=cv?cv.toDataURL('image/png'):''; document.body.removeChild(tmp); return u; }
     function printLabelsCitizenCLE321() {
-      const selected = getSelectedAssetsList();
-      if (!selected.length) {
-        alert('Centang minimal 1 aset terlebih dahulu sebelum mencetak label.');
-        return;
-      }
-
-      const qty = Math.max(1, Math.min(50, parseInt(document.getElementById('print-label-qty')?.value || '1', 10) || 1));
-      const dim = getInnerDimensionsForRotation(labelRotationDeg);
-      const transformCss = `translate(calc(-50% + ${labelOffsetXmm}mm), calc(-50% + ${labelOffsetYmm}mm)) rotate(${labelRotationDeg}deg) scale(${(labelScalePct / 100).toFixed(2)})`;
-
-      const sheetHtml = [];
-      selected.forEach((item) => {
-        const qrSrc = generateQRDataUrl(item.code);
-        for (let q = 0; q < qty; q++) {
-          sheetHtml.push(`
-            <div class="label-sheet">
-              <div class="label-inner" style="width:${dim.w}; height:${dim.h}; transform:${transformCss};">
-                <div class="qr-box" style="width:${dim.qr}; height:${dim.qr};">
-                  ${qrSrc ? `<img src="${qrSrc}" alt="${escapeHtml(item.code)}" />` : `<span>${escapeHtml(item.code)}</span>`}
-                </div>
-                <div class="meta-box">
-                  <div class="code-txt">${escapeHtml(item.code)}</div>
-                  <div class="name-txt">${escapeHtml(item.name)}</div>
-                </div>
-              </div>
-            </div>
-          `);
-        }
-      });
-
-      const printWin = window.open('', '_blank', 'width=460,height=340');
-      if (!printWin) {
-        alert('Pop-up cetak diblokir browser. Izinkan pop-up agar dapat mencetak ke Citizen CL-E321.');
-        return;
-      }
-
-      printWin.document.open();
-      printWin.document.write(`<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <title>Label QR Aset</title>
-  <style>
-    @page { size: 65mm 30mm; margin: 0mm; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 65mm; background: #fff; font-family: Arial, Helvetica, sans-serif; }
-    .label-sheet {
-      width: 65mm;
-      height: 30mm;
-      position: relative;
-      overflow: hidden;
-      page-break-after: always;
-      break-after: page;
+      const sel = getSelectedAssetsList(); if (!sel.length) return alert('Centang minimal 1 aset.');
+      const qty = Math.max(1, Math.min(50, parseInt(document.getElementById('print-label-qty')?.value||'1',10)||1)), dim = getInnerDimensionsForRotation(labelRotationDeg), t = `translate(calc(-50% + ${labelOffsetXmm}mm), calc(-50% + ${labelOffsetYmm}mm)) rotate(${labelRotationDeg}deg) scale(${(labelScalePct/100).toFixed(2)})`;
+      const sheets = []; sel.forEach((it) => { const qr=generateQRDataUrl(it.code); for (let q=0; q<qty; q++) sheets.push(`<div class="label-sheet"><div class="label-inner" style="width:${dim.w};height:${dim.h};transform:${t};"><div class="qr-box" style="width:${dim.qr};height:${dim.qr};">${qr?`<img src="${qr}"/>`:escapeHtml(it.code)}</div><div class="meta-box"><div class="code-txt">${escapeHtml(it.code)}</div><div class="name-txt">${escapeHtml(it.name)}</div></div></div></div>`); });
+      const w = window.open('', '_blank', 'width=460,height=340'); if (!w) return alert('Izinkan pop-up.');
+      w.document.write(`<!DOCTYPE html><html><head><style>@page{size:65mm 30mm;margin:0}*{box-sizing:border-box;margin:0;padding:0}html,body{width:65mm;background:#fff;font-family:Arial,sans-serif}.label-sheet{width:65mm;height:30mm;position:relative;overflow:hidden;page-break-after:always}.label-sheet:last-child{page-break-after:auto}.label-inner{position:absolute;top:50%;left:50%;display:flex;align-items:center;gap:2.2mm;transform-origin:center}.qr-box{flex-shrink:0;display:flex;align-items:center;justify-content:center}.qr-box img{width:100%;height:100%;object-fit:contain}.meta-box{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1mm}.code-txt{font-size:9.5pt;font-weight:700;white-space:nowrap}.name-txt{font-size:7.5pt;font-weight:600;line-height:1.18;word-break:break-word}</style></head><body>${sheets.join('')}<script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);
+      w.document.close();
     }
-    .label-sheet:last-child { page-break-after: auto; break-after: auto; }
-    .label-inner {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      display: flex;
-      align-items: center;
-      gap: 2.2mm;
-      transform-origin: center center;
-    }
-    .qr-box { flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .qr-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .meta-box { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1mm; }
-    .code-txt { font-size: 9.5pt; font-weight: 700; color: #000; white-space: nowrap; line-height: 1.1; }
-    .name-txt { font-size: 7.5pt; font-weight: 600; color: #000; line-height: 1.18; word-break: break-word; }
-  </style>
-</head>
-<body>
-  ${sheetHtml.join('')}
-  <script>
-    window.onload = function() {
-      setTimeout(function() { window.print(); }, 250);
-    };
-  <\/script>
-</body>
-</html>`);
-      printWin.document.close();
-    }
-
     async function exportStockOpnameExcel() {
-      if (!isEffectiveAdmin()) return;
-      const scanMap = new Map((cacheAssetsSo || []).map((sc) => [sc.kode_qr || sc.asset_code, sc]));
-      const baseList = cacheMasterAssets.length ? cacheMasterAssets : cacheAssetsSo;
-
-      const rows = baseList.map((a) => {
-        const code = a.kode_qr || a.asset_code || '-';
-        const sc = scanMap.get(code);
-        return {
-          'No.': code,
-          'Description': a.nama_aset || a.asset_desc || '-',
-          'FA Subclass Code': a.kategori || a.subclass_code || 'EQUIPMENT',
-          'OUTLET Code / Location': a.outlet_terdaftar || a.outlet_scan || '-',
-          'Status Aset (BC)': a.status_aset || 'Aktif',
-          'Status Stock Opname': sc ? 'Sudah Di-scan' : 'Belum Ditemukan',
-          'Kondisi Scan SO': sc ? (sc.kondisi_scan || 'Baik') : (a.kondisi_terkini || '-'),
-          'Outlet Lokasi Scan': sc ? (sc.outlet_scan || '-') : '-',
-          'Catatan SO': sc ? (sc.catatan_opsional || '') : '',
-          'Petugas & Waktu Scan': sc ? `${sc.petugas_nama || '-'} (${String(sc.created_at || '').slice(0, 16)})` : '-',
-        };
-      });
-
-      if (!rows.length) {
-        alert('Belum ada data aset atau hasil Stock Opname untuk diekspor.');
-        return;
-      }
-
-      if (window.ExcelJS) {
-        const wb = new ExcelJS.Workbook();
-        const ws = wb.addWorksheet('Hasil SO Business Central');
-        ws.mergeCells('A1:J1');
-        const titleCell = ws.getCell('A1');
-        titleCell.value = 'LAPORAN HASIL STOCK OPNAME ASET (UPDATE BUSINESS CENTRAL) — MAPAN GROUP (GA 58)';
-        titleCell.font = { bold: true, size: 13, color: { argb: 'FF8C000F' } };
-        titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFF3C7' } };
-        titleCell.alignment = { vertical: 'middle', horizontal: 'left' };
-        ws.getRow(1).height = 28;
-
-        const scannedCount = rows.filter((r) => r['Status Stock Opname'] === 'Sudah Di-scan').length;
-        ws.mergeCells('A2:J2');
-        const sumCell = ws.getCell('A2');
-        sumCell.value = `Tanggal Ekspor: ${new Date().toISOString().slice(0, 10)} | Total Aset: ${rows.length} | Sudah Di-scan: ${scannedCount} | Belum Ditemukan: ${rows.length - scannedCount}`;
-        sumCell.font = { italic: true, size: 10, color: { argb: 'FF374151' } };
-        ws.getRow(2).height = 20;
-
-        const headers = Object.keys(rows[0]);
-        const headerRow = ws.addRow(headers);
-        headerRow.height = 24;
-        headerRow.font = { bold: true, color: { argb: 'FFFFD54F' } };
-        headerRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFBD0014' } };
-        headerRow.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
-        headerRow.eachCell((cell) => {
-          cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
-        });
-
-        rows.forEach((item, idx) => {
-          const row = ws.addRow(headers.map((h) => item[h]));
-          const isEven = idx % 2 === 1;
-          row.alignment = { vertical: 'top', wrapText: true };
-          row.eachCell((cell) => {
-            if (isEven) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF9FAFB' } };
-            cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
-          });
-        });
-
-        ws.views = [{ state: 'frozen', ySplit: 3 }];
-        const widths = [16, 30, 16, 22, 16, 18, 16, 20, 26, 26];
-        ws.columns.forEach((col, i) => { col.width = widths[i] || 20; });
-        const buf = await wb.xlsx.writeBuffer();
-        const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Hasil_SO_BusinessCentral_GA58_${new Date().toISOString().slice(0, 10)}.xlsx`;
-        a.click();
-        URL.revokeObjectURL(url);
-      }
+      if (!isEffectiveAdmin() || !window.ExcelJS) return;
+      const map = new Map((cacheAssetsSo||[]).map((s)=>[s.kode_qr,s]));
+      const rows = (cacheMasterAssets.length?cacheMasterAssets:cacheAssetsSo).map((a) => { const c=a.kode_qr||'-', sc=map.get(c); return {'No.':c,'Description':a.nama_aset||'-','FA Subclass Code':a.kategori||'EQUIPMENT','OUTLET Code / Location':a.outlet_terdaftar||'-','Status Aset (BC)':a.status_aset||'Aktif','Status Stock Opname':sc?'Sudah Di-scan':'Belum Ditemukan','Kondisi Scan SO':sc?(sc.kondisi_scan||'Baik'):(a.kondisi_terkini||'-'),'Outlet Lokasi Scan':sc?(sc.outlet_scan||'-'):'-','Catatan SO':sc?(sc.catatan_opsional||''):'','Petugas & Waktu Scan':sc?`${sc.petugas_nama||'-'} (${String(sc.created_at||'').slice(0,16)})`:'-'}; });
+      if (!rows.length) return;
+      const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet('Hasil SO Business Central');
+      ws.mergeCells('A1:J1'); ws.getCell('A1').value = 'LAPORAN HASIL STOCK OPNAME ASET (UPDATE BUSINESS CENTRAL) — MAPAN GROUP (GA 58)'; ws.getCell('A1').font = {bold:true,size:13,color:{argb:'FF8C000F'}}; ws.getCell('A1').fill = {type:'pattern',pattern:'solid',fgColor:{argb:'FFFFF3C7'}}; ws.getRow(1).height=28;
+      const cnt = rows.filter((r)=>r['Status Stock Opname']==='Sudah Di-scan').length;
+      ws.mergeCells('A2:J2'); ws.getCell('A2').value = `Tanggal: ${new Date().toISOString().slice(0,10)} | Total: ${rows.length} | Sudah Di-scan: ${cnt} | Belum: ${rows.length-cnt}`; ws.getRow(2).height=20;
+      const hdrs = Object.keys(rows[0]), hr = ws.addRow(hdrs); hr.height=24; hr.font={bold:true,color:{argb:'FFFFD54F'}}; hr.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFBD0014'}};
+      hr.eachCell((c)=>{c.border={top:{style:'thin'},left:{style:'thin'},bottom:{style:'thin'},right:{style:'thin'}};});
+      rows.forEach((it,i)=>{ const row=ws.addRow(hdrs.map((h)=>it[h])); row.eachCell((c)=>{if(i%2)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF9FAFB'}}; c.border={top:{style:'thin'},left:{style:'thin'},bottom:{style:'thin'},right:{style:'thin'}};}); });
+      ws.views=[{state:'frozen',ySplit:3}]; [16,30,16,22,16,18,16,20,26,26].forEach((w,i)=>{ws.columns[i].width=w;});
+      const buf = await wb.xlsx.writeBuffer(), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})); a.download = `Hasil_SO_BusinessCentral_GA58_${new Date().toISOString().slice(0,10)}.xlsx`; a.click();
     }
-
-    // GARANSI
-    async function loadWarranties() {
-      const tbody = document.getElementById('tbody-warranties');
-      const { data, error } = await supabaseClient
-        .from('assets')
-        .select('kode_qr, nama_aset, outlet_terdaftar, garansi_berakhir')
-        .not('garansi_berakhir', 'is', null)
-        .order('garansi_berakhir', { ascending: true });
-
-      if (error || !data || !data.length) {
-        tbody.innerHTML = '<tr><td colspan="5">Belum ada data aset dengan tanggal garansi tercatat.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = data.map((r) => `
-        <tr>
-          <td><strong>${escapeHtml(r.kode_qr)}</strong></td>
-          <td>${escapeHtml(r.nama_aset)}</td>
-          <td>${escapeHtml(r.outlet_terdaftar || '-')}</td>
-          <td>${escapeHtml(r.garansi_berakhir)}</td>
-          <td><span class="badge badge-approved">Terpantau</span></td>
-        </tr>
-      `).join('');
-    }
-
-    // INVENTARIS
-    function selectInvCategory(cat, btnEl) {
-      document.getElementById('inv-category').value = cat;
-      document.getElementById('inv-form-title').textContent = `Pengajuan ${cat}`;
-      btnEl.parentElement.querySelectorAll('.sub-btn').forEach((b) => b.classList.remove('active'));
-      btnEl.classList.add('active');
-    }
-
-    async function loadInventoryRequests() {
-      const tbody = document.getElementById('tbody-inventory');
-      const { data, error } = await supabaseClient
-        .from('atk_requests')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        cacheInventory = [];
-        tbody.innerHTML = `<tr><td colspan="4">Belum ada data inventaris (${escapeHtml(error.message)}).</td></tr>`;
-        return;
-      }
-
-      cacheInventory = data || [];
-      if (!cacheInventory.length) {
-        tbody.innerHTML = '<tr><td colspan="4">Belum ada pengajuan barang.</td></tr>';
-        return;
-      }
-
-      const adminMode = isEffectiveAdmin();
-      tbody.innerHTML = cacheInventory.map((r) => {
-        const st = String(r.status || 'pending').toLowerCase();
-        const badge = st === 'approved' ? 'badge-approved' : 'badge-pending';
-        const aksi = adminMode
-          ? `<td>${st !== 'approved' ? `<button type="button" class="btn btn-acc" onclick="approveInventory('${escapeHtml(r.id)}')">ACC</button>` : '-'}</td>`
-          : '';
-        return `
-          <tr>
-            <td><strong>${escapeHtml(r.item_name || '-')}</strong><br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.category || 'ATK')} • ${escapeHtml(r.requester_name || '')}</span></td>
-            <td>${escapeHtml(r.quantity || 1)}</td>
-            <td><span class="badge ${badge}">${escapeHtml(r.status || 'pending')}</span></td>
-            ${aksi}
-          </tr>
-        `;
-      }).join('');
-    }
-
-    async function submitInventoryRequest(e) {
-      e.preventDefault();
-      hideAlert('inv-msg');
-      const category = document.getElementById('inv-category').value;
-      const itemName = document.getElementById('inv-item').value.trim();
-      const quantity = Number(document.getElementById('inv-qty').value || 1);
-
-      const { error } = await supabaseClient.from('atk_requests').insert({
-        requester_name: getOfficerDisplayName(),
-        department: currentProfile?.department || '-',
-        category,
-        item_name: itemName,
-        quantity,
-        status: 'pending',
-      });
-
-      if (error) {
-        showAlert('inv-msg', 'Gagal mengirim pengajuan: ' + error.message);
-        return;
-      }
-      e.target.reset();
-      document.getElementById('inv-category').value = category;
-      showAlert('inv-msg', 'Pengajuan inventaris terkirim.', false);
-      await loadInventoryRequests();
-    }
-
-    async function approveInventory(id) {
-      const { error } = await supabaseClient.from('atk_requests').update({ status: 'approved' }).eq('id', id);
-      if (error) {
-        alert('Gagal ACC barang: ' + error.message);
-        return;
-      }
-      await loadInventoryRequests();
-    }
-
-    // KENDARAAN & SPIDOMETER PEMINJAM TERAKHIR
-    function parseBookingTimestamp(row) {
-      const d = String(row.booking_date || '').trim();
-      const t = String(row.return_time || row.start_time || '00:00').trim();
-      const created = String(row.created_at || '').trim();
-      const combined = d ? new Date(`${d}T${t.length === 5 ? t + ':00' : t}`).getTime() : NaN;
-      if (!Number.isNaN(combined)) return combined;
-      const cTime = created ? new Date(created).getTime() : 0;
-      return Number.isNaN(cTime) ? 0 : cTime;
-    }
-
-    function updateLatestOdometerDisplay(rows) {
-      const odoEl = document.getElementById('latest-odo-val');
-      const metaEl = document.getElementById('latest-odo-meta');
-      document.getElementById('total-booking-val').textContent = String((rows || []).length);
-
-      const withOdo = (rows || [])
-        .filter((r) => r.odometer_km !== undefined && r.odometer_km !== null && r.odometer_km !== '')
-        .sort((a, b) => parseBookingTimestamp(b) - parseBookingTimestamp(a));
-
-      if (!withOdo.length) {
-        odoEl.textContent = '0 km';
-        metaEl.textContent = 'Belum ada update spidometer peminjam';
-        return;
-      }
-
-      const latest = withOdo[0];
-      odoEl.textContent = `${Number(latest.odometer_km || 0).toLocaleString('id-ID')} km`;
-      metaEl.textContent = `Peminjam terakhir: ${latest.requester_name || '-'} (${latest.booking_date || ''} ${latest.return_time || ''})`;
-    }
-
-    async function loadVehicleBookings() {
-      const tbody = document.getElementById('tbody-vehicles');
-      const { data, error } = await supabaseClient
-        .from('vehicle_bookings')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        cacheBookings = [];
-        updateLatestOdometerDisplay([]);
-        tbody.innerHTML = `<tr><td colspan="4">Belum ada data kendaraan (${escapeHtml(error.message)}).</td></tr>`;
-        return;
-      }
-
-      cacheBookings = data || [];
-      updateLatestOdometerDisplay(cacheBookings);
-
-      if (!cacheBookings.length) {
-        tbody.innerHTML = '<tr><td colspan="4">Belum ada catatan kendaraan / booking.</td></tr>';
-        return;
-      }
-
-      const adminMode = isEffectiveAdmin();
-      tbody.innerHTML = cacheBookings.map((r) => {
-        const st = String(r.status || 'pending').toLowerCase();
-        const badge = st === 'approved' ? 'badge-approved' : 'badge-pending';
-        const kmText = r.odometer_km ? ` • ${Number(r.odometer_km).toLocaleString('id-ID')} km` : '';
-        const aksi = adminMode
-          ? `<td>${st !== 'approved' ? `<button type="button" class="btn btn-acc" onclick="approveBooking('${escapeHtml(r.id)}')">ACC</button>` : '-'}</td>`
-          : '';
-        return `
-          <tr>
-            <td><strong>${escapeHtml(r.vehicle_name || '-')}</strong><br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.requester_name || '')}</span></td>
-            <td>${escapeHtml(r.booking_date || '-')} ${escapeHtml(r.return_time || '')}${escapeHtml(kmText)}</td>
-            <td><span class="badge ${badge}">${escapeHtml(r.status || 'pending')}</span></td>
-            ${aksi}
-          </tr>
-        `;
-      }).join('');
-    }
-
-    async function submitVehicleBookingAndOdo(e) {
-      e.preventDefault();
-      hideAlert('book-msg');
-      const unitName = document.getElementById('book-unit').value.trim();
-      const bookingDate = document.getElementById('book-date').value;
-      const returnTime = document.getElementById('book-time').value;
-      const odoKm = Number(document.getElementById('book-odo').value || 0);
-      const destination = document.getElementById('book-dest').value.trim();
-
-      const { error } = await supabaseClient.from('vehicle_bookings').insert({
-        requester_name: getOfficerDisplayName(),
-        department: currentProfile?.department || '-',
-        vehicle_name: unitName,
-        booking_date: bookingDate,
-        return_time: returnTime,
-        odometer_km: odoKm,
-        destination,
-        status: 'pending',
-      });
-
-      if (error) {
-        showAlert('book-msg', 'Gagal menyimpan: ' + error.message);
-        return;
-      }
-      e.target.reset();
-      showAlert('book-msg', 'Data kendaraan & spidometer peminjam tersimpan.', false);
-      await loadVehicleBookings();
-    }
-
-    async function approveBooking(id) {
-      const { error } = await supabaseClient.from('vehicle_bookings').update({ status: 'approved' }).eq('id', id);
-      if (error) {
-        alert('Gagal ACC booking: ' + error.message);
-        return;
-      }
-      await loadVehicleBookings();
-    }
-
-    // PERENCANAAN & TAGIHAN RUTIN
-    async function loadWorkPlans() {
-      const tbody = document.getElementById('tbody-plans');
-      const { data, error } = await supabaseClient
-        .from('work_plans')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        cachePlans = [];
-        tbody.innerHTML = `<tr><td colspan="4">Belum ada data rencana/tagihan (${escapeHtml(error.message)}).</td></tr>`;
-        return;
-      }
-
-      cachePlans = data || [];
-      if (!cachePlans.length) {
-        tbody.innerHTML = '<tr><td colspan="4">Belum ada rencana kerja atau tagihan tercatat.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = cachePlans.map((r) => {
-        const itemType = r.item_type || r.status || 'Rencana Kerja';
-        const isBackdate = String(itemType).toLowerCase().includes('mundur') || String(itemType).toLowerCase().includes('susulan');
-        const badgeClass = isBackdate ? 'badge-backdate' : 'badge-pending';
-        return `
-          <tr>
-            <td><strong>${escapeHtml(r.program_title || r.title || '-')}</strong></td>
-            <td>${escapeHtml(r.pic_ga || '-')}</td>
-            <td>${escapeHtml(r.target_date || '-')}</td>
-            <td><span class="badge ${badgeClass}">${escapeHtml(itemType)}</span></td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    async function submitWorkPlan(e) {
-      e.preventDefault();
-      if (!isEffectiveAdmin()) return;
-      const title = document.getElementById('plan-title').value.trim();
-      const pic = document.getElementById('plan-pic').value.trim();
-      const targetDate = document.getElementById('plan-date').value;
-      const itemType = document.getElementById('plan-type').value;
-
-      const { error } = await supabaseClient.from('work_plans').insert({
-        program_title: title,
-        pic_ga: pic,
-        target_date: targetDate,
-        item_type: itemType,
-        status: itemType,
-      });
-
-      if (error) {
-        alert('Gagal menyimpan item: ' + error.message);
-        return;
-      }
-      e.target.reset();
-      await loadWorkPlans();
-    }
-
-    async function exportPlansExcel() {
-      const rows = (cachePlans || []).map((r, idx) => ({
-        'NO': idx + 1,
-        'KETERANGAN PEMBAYARAN / PROGRAM': r.program_title || r.title || '-',
-        'PIC / LOKASI': r.pic_ga || '-',
-        'TANGGAL': r.target_date || '-',
-        'JENIS / PERIODE': r.item_type || r.status || 'Rencana Kerja',
-      }));
-
-      if (!rows.length) {
-        alert('Belum ada data untuk diekspor.');
-        return;
-      }
-
-      if (window.ExcelJS) {
-        const wb = new ExcelJS.Workbook();
-        const ws = wb.addWorksheet('Rekap Rencana & Tagihan');
-        const headers = Object.keys(rows[0]);
-        const headerRow = ws.addRow(headers);
-        headerRow.font = { bold: true, color: { argb: 'FFFFD54F' } };
-        headerRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFBD0014' } };
-        rows.forEach((item) => ws.addRow(headers.map((h) => item[h])));
-        ws.columns.forEach((col) => { col.width = 24; });
-        const buf = await wb.xlsx.writeBuffer();
-        const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Rekap_Rencana_Tagihan_GA58_${new Date().toISOString().slice(0, 10)}.xlsx`;
-        a.click();
-        URL.revokeObjectURL(url);
-      }
-    }
-
-    // LAPORAN KINERJA
-    async function loadKinerjaSummary() {
-      const { data: reqs } = await supabaseClient.from('ga_account_requests').select('id');
-      const { data: sos } = await supabaseClient.from('stock_opname_scans').select('id');
-      const { data: plans } = await supabaseClient.from('work_plans').select('id');
-
-      document.getElementById('kpi-requests-count').textContent = (reqs || []).length;
-      document.getElementById('kpi-so-count').textContent = (sos || []).length;
-      document.getElementById('kpi-plans-count').textContent = (plans || []).length;
-    }
-
-    // PENGAJUAN AKUN & ACC
-    async function muatDaftarPengajuan() {
-      const tbody = document.getElementById('tbody-account-requests');
-      if (!tbody) return;
-      tbody.innerHTML = '<tr><td colspan="5">Memuat data pengajuan...</td></tr>';
-
-      const { data, error } = await supabaseClient
-        .from('ga_account_requests')
-        .select('id, employee_nik, full_name, department, status, created_at')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        tbody.innerHTML = `<tr><td colspan="5">Gagal memuat data: ${escapeHtml(error.message)}</td></tr>`;
-        return;
-      }
-
-      if (!data || !data.length) {
-        tbody.innerHTML = '<tr><td colspan="5">Belum ada pengajuan akun.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = data.map((row) => {
-        const statusLower = String(row.status || 'pending').toLowerCase();
-        const isPending = statusLower === 'pending';
-        const badgeClass = isPending ? 'badge-pending' : 'badge-approved';
-        const tombolAksi = isPending
-          ? `<button type="button" class="btn btn-acc" onclick='accPengajuanAkun(${JSON.stringify(row.id)}, ${JSON.stringify(row.employee_nik)}, ${JSON.stringify(row.full_name)})'>ACC</button>`
-          : `<span style="color:var(--muted); font-size:12.5px;">Disetujui</span>`;
-
-        return `
-          <tr>
-            <td><strong>${escapeHtml(row.employee_nik)}</strong></td>
-            <td>${escapeHtml(row.full_name)}</td>
-            <td>${escapeHtml(row.department)}</td>
-            <td><span class="badge ${badgeClass}">${escapeHtml(row.status)}</span></td>
-            <td>${tombolAksi}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    async function accPengajuanAkun(requestId, employeeNik, fullName) {
-      const defaultPass = `Mapan${String(employeeNik).trim()}`;
-      const tempPassword = prompt(
-        `Masukkan password sementara untuk ${fullName} (ID: ${employeeNik}, minimal 6 karakter):`,
-        defaultPass
-      );
-
-      if (tempPassword === null) return;
-      const cleanPw = tempPassword.trim();
-      if (cleanPw.length < 6) {
-        alert('Password sementara minimal 6 karakter.');
-        return;
-      }
-
-      const { error } = await supabaseClient
-        .from('ga_account_requests')
-        .update({ status: 'approved' })
-        .eq('id', requestId);
-
-      if (error) {
-        alert('Gagal mengubah status pengajuan: ' + error.message);
-        return;
-      }
-
-      alert(
-        `Pengajuan disetujui (approved)!
-` +
-        `Nama: ${fullName}
-` +
-        `ID Karyawan: ${employeeNik}
-` +
-        `Password Sementara untuk dicatat: ${cleanPw}`
-      );
-
-      await muatDaftarPengajuan();
-    }
-
-    async function logoutAkun() {
-      if (isScannerRunning) await stopQrScanner();
-      await supabaseClient.auth.signOut();
-      currentUser = null;
-      currentProfile = null;
-      previewRoleOverride = null;
-      document.getElementById('force-pw-modal').classList.add('hidden');
-      document.getElementById('dashboard-section').classList.add('hidden');
-      document.getElementById('mobile-bottom-nav').classList.add('hidden');
-      document.getElementById('auth-section').classList.remove('hidden');
-      document.getElementById('login-form').reset();
-      hideAlert('login-msg');
-    }
-
-    window.addEventListener('DOMContentLoaded', async () => {
-      document.getElementById('force-pw-modal').classList.add('hidden');
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (session?.user) {
-        await loadUserSessionAndProfile(session.user);
-      }
-    });
+    async function loadWarranties() { const {data} = await supabaseClient.from('assets').select('kode_qr,nama_aset,outlet_terdaftar,garansi_berakhir').not('garansi_berakhir','is',null); document.getElementById('tbody-warranties').innerHTML = (data?.length)?data.map((r)=>`<tr><td><strong>${escapeHtml(r.kode_qr)}</strong></td><td>${escapeHtml(r.nama_aset)}</td><td>${escapeHtml(r.outlet_terdaftar||'-')}</td><td>${escapeHtml(r.garansi_berakhir)}</td><td><span class="badge badge-approved">Terpantau</span></td></tr>`).join(''):'<tr><td colspan="5">Belum ada data.</td></tr>'; }
+    function selectInvCategory(c,b){ document.getElementById('inv-category').value=c; document.getElementById('inv-form-title').textContent=`Pengajuan ${c}`; b.parentElement.querySelectorAll('.sub-btn').forEach((x)=>x.classList.remove('active')); b.classList.add('active'); }
+    async function loadInventoryRequests() { const {data} = await supabaseClient.from('atk_requests').select('*').order('created_at',{ascending:false}); cacheInventory=data||[]; const adm=isEffectiveAdmin(); document.getElementById('tbody-inventory').innerHTML = cacheInventory.length?cacheInventory.map((r)=>`<tr><td><strong>${escapeHtml(r.item_name)}</strong><br><span style="font-size:12px;color:var(--muted)">${escapeHtml(r.category||'ATK')} • ${escapeHtml(r.requester_name||'')}</span></td><td>${escapeHtml(r.quantity||1)}</td><td><span class="badge ${r.status==='approved'?'badge-approved':'badge-pending'}">${escapeHtml(r.status||'pending')}</span></td>${adm?`<td>${r.status!=='approved'?`<button class="btn btn-acc" onclick="approveInventory('${escapeHtml(r.id)}')">ACC</button>`:'-'}</td>`:''}</tr>`).join(''):'<tr><td colspan="4">Kosong.</td></tr>'; }
+    async function submitInventoryRequest(e){ e.preventDefault(); const c=document.getElementById('inv-category').value; const {error}=await supabaseClient.from('atk_requests').insert({requester_name:getOfficerDisplayName(),department:currentProfile?.department||'-',category:c,item_name:document.getElementById('inv-item').value.trim(),quantity:Number(document.getElementById('inv-qty').value||1),status:'pending'}); if(error) return showAlert('inv-msg',error.message); e.target.reset(); document.getElementById('inv-category').value=c; showAlert('inv-msg','Terkirim.',false); await loadInventoryRequests(); }
+    async function approveInventory(id){ await supabaseClient.from('atk_requests').update({status:'approved'}).eq('id',id); await loadInventoryRequests(); }
+    const parseBookingTimestamp = (r) => { const t = Date.parse(`${r.booking_date||''}T${(r.return_time||'00:00').slice(0,5)}:00`); return Number.isNaN(t)?(Date.parse(r.created_at||'')||0):t; };
+    async function loadVehicleBookings(){ const {data}=await supabaseClient.from('vehicle_bookings').select('*').order('created_at',{ascending:false}); cacheBookings=data||[]; document.getElementById('total-booking-val').textContent=cacheBookings.length; const o=cacheBookings.filter((r)=>r.odometer_km!=null&&r.odometer_km!=='').sort((a,b)=>parseBookingTimestamp(b)-parseBookingTimestamp(a)); document.getElementById('latest-odo-val').textContent=o.length?`${Number(o[0].odometer_km).toLocaleString('id-ID')} km`:'0 km'; document.getElementById('latest-odo-meta').textContent=o.length?`Terakhir: ${o[0].requester_name||'-'}`:'Belum ada update'; const adm=isEffectiveAdmin(); document.getElementById('tbody-vehicles').innerHTML=cacheBookings.length?cacheBookings.map((r)=>`<tr><td><strong>${escapeHtml(r.vehicle_name)}</strong></td><td>${escapeHtml(r.booking_date||'')} ${escapeHtml(r.return_time||'')} • ${escapeHtml(r.odometer_km||0)} km</td><td><span class="badge ${r.status==='approved'?'badge-approved':'badge-pending'}">${escapeHtml(r.status||'pending')}</span></td>${adm?`<td>${r.status!=='approved'?`<button class="btn btn-acc" onclick="approveBooking('${escapeHtml(r.id)}')">ACC</button>`:'-'}</td>`:''}</tr>`).join(''):'<tr><td colspan="4">Kosong.</td></tr>'; }
+    async function submitVehicleBookingAndOdo(e){ e.preventDefault(); const {error}=await supabaseClient.from('vehicle_bookings').insert({requester_name:getOfficerDisplayName(),department:currentProfile?.department||'-',vehicle_name:document.getElementById('book-unit').value.trim(),booking_date:document.getElementById('book-date').value,return_time:document.getElementById('book-time').value,odometer_km:Number(document.getElementById('book-odo').value||0),destination:document.getElementById('book-dest').value.trim(),status:'pending'}); if(error) return showAlert('book-msg',error.message); e.target.reset(); showAlert('book-msg','Tersimpan.',false); await loadVehicleBookings(); }
+    async function approveBooking(id){ await supabaseClient.from('vehicle_bookings').update({status:'approved'}).eq('id',id); await loadVehicleBookings(); }
+    async function loadWorkPlans(){ const {data}=await supabaseClient.from('work_plans').select('*').order('created_at',{ascending:false}); cachePlans=data||[]; document.getElementById('tbody-plans').innerHTML=cachePlans.length?cachePlans.map((r)=>`<tr><td><strong>${escapeHtml(r.program_title||'-')}</strong></td><td>${escapeHtml(r.pic_ga||'-')}</td><td>${escapeHtml(r.target_date||'-')}</td><td><span class="badge badge-pending">${escapeHtml(r.item_type||r.status||'Rencana Kerja')}</span></td></tr>`).join(''):'<tr><td colspan="4">Kosong.</td></tr>'; }
+    async function submitWorkPlan(e){ e.preventDefault(); if(!isEffectiveAdmin())return; const t=document.getElementById('plan-type').value; await supabaseClient.from('work_plans').insert({program_title:document.getElementById('plan-title').value.trim(),pic_ga:document.getElementById('plan-pic').value.trim(),target_date:document.getElementById('plan-date').value,item_type:t,status:t}); e.target.reset(); await loadWorkPlans(); }
+    async function exportPlansExcel(){ if(!cachePlans.length||!window.ExcelJS)return; const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Rekap'); ws.addRow(['NO','PROGRAM','PIC','TANGGAL','JENIS']); cachePlans.forEach((r,i)=>ws.addRow([i+1,r.program_title||'-',r.pic_ga||'-',r.target_date||'-',r.item_type||'-'])); const buf=await wb.xlsx.writeBuffer(),a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})); a.download=`Rekap_Rencana_Tagihan_GA58_${new Date().toISOString().slice(0,10)}.xlsx`; a.click(); }
+    async function loadKinerjaSummary(){ const [{data:r},{data:s},{data:p}]=await Promise.all([supabaseClient.from('ga_account_requests').select('id'),supabaseClient.from('stock_opname_scans').select('id'),supabaseClient.from('work_plans').select('id')]); document.getElementById('kpi-requests-count').textContent=(r||[]).length; document.getElementById('kpi-so-count').textContent=(s||[]).length; document.getElementById('kpi-plans-count').textContent=(p||[]).length; }
+    async function muatDaftarPengajuan(){ const {data}=await supabaseClient.from('ga_account_requests').select('id,employee_nik,full_name,department,status').order('created_at',{ascending:false}); document.getElementById('tbody-account-requests').innerHTML=(data||[]).map((r)=>`<tr><td><strong>${escapeHtml(r.employee_nik)}</strong></td><td>${escapeHtml(r.full_name)}</td><td>${escapeHtml(r.department)}</td><td><span class="badge ${r.status==='pending'?'badge-pending':'badge-approved'}">${escapeHtml(r.status)}</span></td><td>${r.status==='pending'?`<button class="btn btn-acc" onclick="accPengajuanAkun('${escapeHtml(r.id)}','${escapeHtml(r.employee_nik)}','${escapeHtml(r.full_name)}')">ACC</button>`:'Disetujui'}</td></tr>`).join(''); }
+    async function accPengajuanAkun(id,nik,name){ const pw=prompt(`Password sementara ${name} (${nik}):`,`Mapan${nik}`); if(!pw||pw.trim().length<6)return; await supabaseClient.from('ga_account_requests').update({status:'approved'}).eq('id',id); alert(`Disetujui. Password sementara: ${pw.trim()}`); await muatDaftarPengajuan(); }
+    async function logoutAkun(){ if(isScannerRunning)await stopQrScanner(); await supabaseClient.auth.signOut(); currentUser=currentProfile=previewRoleOverride=null; document.getElementById('dashboard-section').classList.add('hidden'); document.getElementById('mobile-bottom-nav').classList.add('hidden'); document.getElementById('auth-section').classList.remove('hidden'); }
+    window.addEventListener('DOMContentLoaded',async()=>{ const {data:{session}}=await supabaseClient.auth.getSession(); if(session?.user)await loadUserSessionAndProfile(session.user); });
   </script>
 </body>
 </html>
