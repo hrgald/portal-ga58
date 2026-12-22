@@ -811,8 +811,9 @@
                   <label id="so-photo-label" for="so-photo" style="margin:0;">Foto Bukti Aset (Opsional jika Baik/Mutasi • Wajib jika Rusak Ringan/Berat)</label>
                   <span id="so-photo-badge" class="badge badge-pending">Opsional</span>
                 </div>
-                <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:8px;">
-                  <input type="file" id="so-photo" accept="image/*" capture="environment" onchange="handleSoPhotoChange(event)" style="flex:1; min-width:220px;" />
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:8px;">
+                  <button type="button" id="btn-open-photo-cam" class="btn btn-gold" onclick="openPhotoCameraModal()">📸 Jepret Kamera Langsung</button>
+                  <input type="file" id="so-photo" accept="image/*" capture="environment" onchange="handleSoPhotoChange(event)" style="flex:1; min-width:200px;" />
                   <img id="so-photo-preview" class="so-thumb hidden" alt="Pratinjau Foto Aset" />
                   <button type="button" id="btn-clear-so-photo" class="btn btn-outline hidden" onclick="clearSoPhoto()">Hapus Foto</button>
                 </div>
@@ -1244,6 +1245,25 @@
     </div>
   </div>
 
+
+  <!-- MODAL JEPRET FOTO LANGSUNG DARI KAMERA -->
+  <div id="cam-capture-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:520px;">
+      <h3 style="margin:0 0 8px; color:var(--primary-dark);">Jepret Foto Bukti Aset</h3>
+      <p id="cam-capture-status" style="margin:0 0 10px; font-size:12.5px; color:var(--muted);">
+        Mengaktifkan kamera langsung...
+      </p>
+      <div style="background:#000; border-radius:10px; overflow:hidden; margin-bottom:12px;">
+        <video id="cam-capture-video" autoplay playsinline muted style="width:100%; max-height:320px; object-fit:cover; display:block;"></video>
+      </div>
+      <canvas id="cam-capture-canvas" class="hidden"></canvas>
+      <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" onclick="closePhotoCameraModal()">Batal</button>
+        <button type="button" id="btn-snap-photo" class="btn btn-primary" onclick="snapPhotoFromCamera()">📸 Ambil Foto</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================
     // GANTI SUPABASE_ANON_KEY DENGAN PUBLISHABLE / ANON KEY ANDA
@@ -1305,6 +1325,86 @@
           setTimeout(() => { osc.stop(); ctx.close(); }, isDuplicate ? 220 : 120);
         }
       } catch (_) {}
+    }
+
+
+    let photoStream = null;
+
+    async function openPhotoCameraModal() {
+      const modal = document.getElementById('cam-capture-modal');
+      const video = document.getElementById('cam-capture-video');
+      const status = document.getElementById('cam-capture-status');
+      if (!modal || !video) return;
+
+      modal.classList.remove('hidden');
+      status.textContent = 'Membuka kamera belakang...';
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        status.textContent = 'Browser tidak mendukung akses kamera langsung (pastikan HTTPS).';
+        return;
+      }
+
+      stopPhotoCameraStream();
+      try {
+        photoStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false,
+        });
+      } catch (_) {
+        try {
+          photoStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        } catch (err) {
+          status.textContent = 'Gagal membuka kamera: ' + (err?.message || err);
+          return;
+        }
+      }
+
+      video.srcObject = photoStream;
+      status.textContent = 'Kamera aktif. Arahkan ke aset lalu klik Ambil Foto.';
+    }
+
+    function snapPhotoFromCamera() {
+      const video = document.getElementById('cam-capture-video');
+      const canvas = document.getElementById('cam-capture-canvas');
+      if (!video || !canvas || !video.videoWidth) {
+        showToast('Kamera belum siap memotret.', 'warn');
+        return;
+      }
+
+      const maxW = 960;
+      const scale = Math.min(1, maxW / video.videoWidth);
+      canvas.width = Math.round(video.videoWidth * scale);
+      canvas.height = Math.round(video.videoHeight * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      soPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+      const img = document.getElementById('so-photo-preview');
+      const btnClear = document.getElementById('btn-clear-so-photo');
+      const fileInput = document.getElementById('so-photo');
+      if (fileInput) fileInput.value = '';
+      if (img) {
+        img.src = soPhotoDataUrl;
+        img.classList.remove('hidden');
+      }
+      if (btnClear) btnClear.classList.remove('hidden');
+
+      closePhotoCameraModal();
+      showToast('Foto bukti berhasil dijepret dari kamera.', 'success');
+    }
+
+    function stopPhotoCameraStream() {
+      if (photoStream) {
+        photoStream.getTracks().forEach((t) => t.stop());
+        photoStream = null;
+      }
+      const video = document.getElementById('cam-capture-video');
+      if (video) video.srcObject = null;
+    }
+
+    function closePhotoCameraModal() {
+      stopPhotoCameraStream();
+      document.getElementById('cam-capture-modal')?.classList.add('hidden');
     }
 
     function handleSoConditionChange() {
@@ -1820,7 +1920,7 @@
           status_aset: 'Aktif',
         }, { onConflict: 'kode_qr' });
 
-        const { error } = await supabaseClient.from('stock_opname_scans').insert({
+        const basePayload = {
           kode_qr: assetCode,
           nama_aset: assetDesc,
           kategori: subclassCode,
@@ -1828,7 +1928,36 @@
           kondisi_scan: condition,
           catatan_opsional: optionalNotes,
           petugas_nama: getOfficerDisplayName(),
-        });
+        };
+
+        let { error } = await supabaseClient.from('stock_opname_scans').insert(basePayload);
+
+        if (error && /column|schema cache/i.test(error.message || '')) {
+          const fallbackPayloads = [
+            {
+              kode_qr: assetCode,
+              nama_aset: assetDesc,
+              outlet_scan: location,
+              kondisi_scan: condition,
+              catatan_opsional: optionalNotes,
+              petugas_nama: getOfficerDisplayName(),
+            },
+            {
+              kode_qr: assetCode,
+              nama_aset: assetDesc,
+              outlet_scan: location,
+              kondisi_scan: condition,
+            },
+          ];
+          for (const fb of fallbackPayloads) {
+            const res = await supabaseClient.from('stock_opname_scans').insert(fb);
+            if (!res.error) {
+              error = null;
+              break;
+            }
+            error = res.error;
+          }
+        }
 
         if (error) {
           showAlert('so-msg', 'Gagal menyimpan hasil SO: ' + error.message);
