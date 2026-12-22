@@ -776,7 +776,8 @@
             <form onsubmit="submitStockOpname(event)" class="grid-3" style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px;">
               <div class="form-group" style="margin:0;">
                 <label for="so-code">No. / Kode QR Aset (Otomatis dari Scan / Ketik)</label>
-                <input type="text" id="so-code" placeholder="Scan QR atau ketik No. Aset (misal FA-00123)" oninput="autofillAssetFromMaster(this.value)" required />
+                <input type="text" id="so-code" list="so-asset-datalist" placeholder="Scan QR atau ketik No. Aset (misal FA-00123)" oninput="autofillAssetFromMaster(this.value)" onblur="autofillAssetFromMaster(this.value, true)" required />
+                <datalist id="so-asset-datalist"></datalist>
               </div>
               <div class="form-group" style="margin:0;">
                 <label for="so-desc">Description / Nama Aset</label>
@@ -1619,6 +1620,7 @@
         forceModal.classList.add('hidden');
       }
 
+      await loadMasterAssets();
       await refreshActiveView();
     }
 
@@ -1832,21 +1834,37 @@
     async function loadMasterAssets() {
       const { data } = await supabaseClient.from('assets').select('*').limit(1000);
       cacheMasterAssets = data || [];
+      const dl = document.getElementById('so-asset-datalist');
+      if (dl) {
+        dl.innerHTML = cacheMasterAssets
+          .map((a) => `<option value="${escapeHtml(a.kode_qr || '')}">${escapeHtml(a.nama_aset || '')}</option>`)
+          .join('');
+      }
     }
 
-    function autofillAssetFromMaster(codeInput) {
+    async function autofillAssetFromMaster(codeInput, queryIfMissing = false) {
       const clean = String(codeInput || '').trim().toLowerCase();
       if (!clean) return;
-      const found = cacheMasterAssets.find((a) => String(a.kode_qr || '').trim().toLowerCase() === clean);
-      if (found) {
-        document.getElementById('so-desc').value = found.nama_aset || '';
-        const cat = String(found.kategori || '').toUpperCase();
-        if (cat === 'FURNITURE' || cat === 'EQUIPMENT') {
-          document.getElementById('so-subclass').value = cat;
-        }
-        if (found.outlet_terdaftar && !document.getElementById('so-location').value) {
-          document.getElementById('so-location').value = found.outlet_terdaftar;
-        }
+      let found = cacheMasterAssets.find((a) => String(a.kode_qr || '').trim().toLowerCase() === clean);
+      if (!found && queryIfMissing && clean.length >= 3) {
+        const { data } = await supabaseClient
+          .from('assets')
+          .select('*')
+          .ilike('kode_qr', clean)
+          .maybeSingle();
+        found = data || null;
+      }
+      if (!found) return;
+      const descEl = document.getElementById('so-desc');
+      const subEl = document.getElementById('so-subclass');
+      const locEl = document.getElementById('so-location');
+      if (descEl) descEl.value = found.nama_aset || '';
+      const cat = String(found.kategori || '').toUpperCase();
+      if (subEl && (cat === 'FURNITURE' || cat === 'EQUIPMENT')) {
+        subEl.value = cat;
+      }
+      if (locEl && found.outlet_terdaftar) {
+        locEl.value = found.outlet_terdaftar;
       }
     }
 
