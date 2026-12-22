@@ -38,14 +38,14 @@
       display: none !important;
     }
 
-    /* Layout Desktop dengan Sidebar Merah Marun Mie Mapan */
+    /* Layout Utama: Sidebar Merah Mie Mapan + Konten */
     .app-shell {
       display: flex;
       min-height: 100vh;
     }
 
     .sidebar {
-      width: 250px;
+      width: 255px;
       background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
       color: #fff;
       padding: 18px 14px;
@@ -56,12 +56,12 @@
     }
 
     .brand-box {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
       padding-bottom: 14px;
       margin-bottom: 14px;
     }
 
-    .brand-box .brand-tag {
+    .brand-tag {
       display: inline-block;
       background: var(--gold);
       color: #1f2937;
@@ -107,7 +107,7 @@
     }
 
     .nav-item:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
     }
 
     .nav-item.active {
@@ -138,7 +138,7 @@
       background: linear-gradient(100deg, #fff6db 0%, #ffe49e 55%, #f8c85c 100%);
       border: 1px solid #f3c862;
       border-radius: 14px;
-      padding: 16px 20px;
+      padding: 15px 20px;
       margin-bottom: 18px;
       display: flex;
       justify-content: space-between;
@@ -149,7 +149,7 @@
 
     .hero-banner h2 {
       margin: 0 0 4px;
-      font-size: 18px;
+      font-size: 17.5px;
       color: var(--primary-dark);
     }
 
@@ -170,7 +170,7 @@
 
     .content-wrap {
       padding: 20px;
-      max-width: 1240px;
+      max-width: 1260px;
       width: 100%;
       margin: 0 auto;
     }
@@ -240,7 +240,7 @@
 
     .grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -254,7 +254,7 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 16px;
     }
 
@@ -301,7 +301,7 @@
     }
 
     .btn {
-      padding: 8px 14px;
+      padding: 8px 13px;
       border: none;
       border-radius: 8px;
       font-weight: 600;
@@ -311,6 +311,11 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -334,7 +339,14 @@
     .btn-acc {
       background: var(--success);
       color: #fff;
-      padding: 5px 11px;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      padding: 5px 10px;
       font-size: 12px;
     }
 
@@ -377,6 +389,7 @@
       padding: 9px 11px;
       text-align: left;
       border-bottom: 1px solid var(--border);
+      vertical-align: top;
     }
 
     th {
@@ -433,39 +446,74 @@
       background: #000;
     }
 
-    /* Label QR 65mm x 30mm Citizen CL-E321 */
+    /* Cetak Label QR 65mm x 30mm (Citizen CL-E321) dengan Rotasi & Geser mm */
     .label-preview-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 12px;
       margin-top: 12px;
     }
 
-    .qr-label-65x30 {
+    .label-outer-stage {
       width: 65mm;
       height: 30mm;
       border: 1px dashed #374151;
       border-radius: 4px;
-      padding: 1.8mm 2.2mm;
       background: #fff;
-      display: flex;
-      align-items: center;
-      gap: 2.5mm;
+      position: relative;
       overflow: hidden;
     }
 
-    .qr-label-img {
-      width: 22mm;
-      height: 22mm;
+    .label-inner-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      gap: 2.2mm;
+      transform-origin: center center;
+    }
+
+    .label-qr-holder {
+      width: 21mm;
+      height: 21mm;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .qr-label-meta {
+    .label-qr-holder img,
+    .label-qr-holder canvas {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain;
+      display: block;
+    }
+
+    .label-text-holder {
       flex: 1;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1mm;
+    }
+
+    .label-code-txt {
+      font-size: 9.5pt;
+      font-weight: 800;
+      color: #000;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+
+    .label-name-txt {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #000;
+      line-height: 1.18;
+      word-break: break-word;
     }
 
     .modal-backdrop {
@@ -530,33 +578,43 @@
         color: #1f2937;
       }
     }
-
-    @media print {
-      @page {
-        size: 65mm 30mm;
-        margin: 0;
-      }
-      body * {
-        visibility: hidden;
-      }
-      #print-label-area, #print-label-area * {
-        visibility: visible;
-      }
-      #print-label-area {
-        position: absolute;
-        left: 0;
-        top: 0;
-        display: block;
-      }
-      .qr-label-65x30 {
-        border: none;
-        page-break-after: always;
-        break-after: page;
-      }
+  
+    /* Toast Notifikasi Scan & Aksi */
+    .toast-banner {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 10000;
+      max-width: 380px;
+      background: #111827;
+      color: #fff;
+      border-left: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 13px 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      font-size: 13px;
+      line-height: 1.4;
     }
+    .toast-banner.toast-success { border-left-color: #22c55e; }
+    .toast-banner.toast-warn { border-left-color: #f59e0b; }
+    .toast-banner.toast-error { border-left-color: #ef4444; }
+    .photo-box-req {
+      border: 1.5px solid var(--danger) !important;
+      background: #fef2f2;
+    }
+    .so-thumb {
+      width: 54px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
   </style>
 </head>
 <body>
+  <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
 
   <!-- HALAMAN LOGIN & PENGAJUAN AKUN -->
   <section id="auth-section" class="auth-container">
@@ -604,7 +662,7 @@
     </div>
   </section>
 
-  <!-- DASHBOARD UTAMA DENGAN SIDEBAR MERAH MIE MAPAN -->
+  <!-- DASHBOARD UTAMA -->
   <div id="dashboard-section" class="app-shell hidden">
     <aside class="sidebar">
       <div>
@@ -616,7 +674,7 @@
 
         <nav class="side-nav">
           <button type="button" class="nav-item active" data-mod="dashboard" onclick="switchModule('dashboard')">🏠 Dashboard</button>
-          <button type="button" class="nav-item" data-mod="aset" onclick="switchModule('aset')">📷 Aset & Scan SO</button>
+          <button type="button" class="nav-item" data-mod="aset" onclick="switchModule('aset')">📷 Aset & Stock Opname</button>
           <button type="button" class="nav-item" data-mod="garansi" onclick="switchModule('garansi')">🛡️ Garansi</button>
           <button type="button" class="nav-item" data-mod="inventaris" onclick="switchModule('inventaris')">📦 Inventaris</button>
           <button type="button" class="nav-item" data-mod="kendaraan" onclick="switchModule('kendaraan')">🚗 Kendaraan</button>
@@ -626,7 +684,7 @@
         </nav>
       </div>
 
-      <div style="border-top:1px solid rgba(255,255,255,0.18); padding-top:12px;">
+      <div style="border-top:1px solid rgba(255,255,255,0.2); padding-top:12px;">
         <button type="button" class="btn btn-gold btn-full" onclick="logoutAkun()">Keluar Akun</button>
       </div>
     </aside>
@@ -639,6 +697,10 @@
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <span id="role-badge" class="badge badge-role">USER</span>
+          <select id="preview-role-select" class="hidden" onchange="switchPreviewRole(this.value)" style="padding:6px 10px; border-radius:8px; border:1px solid #d1d5db; font-size:12.5px; font-weight:600; background:#fff;">
+            <option value="actual">Tampilan: Pengelola GA</option>
+            <option value="user">Tampilan: Karyawan / Outlet (User)</option>
+          </select>
           <button type="button" class="btn btn-gold" onclick="switchModule('aset', true)">📷 Scan QR SO</button>
           <button type="button" class="btn btn-outline" onclick="refreshActiveView()">↻ Sinkronkan</button>
           <button type="button" class="btn btn-outline" onclick="logoutAkun()">Keluar</button>
@@ -686,19 +748,19 @@
           </div>
         </div>
 
-        <!-- PANEL 1: ASET & SCAN QR STOCK OPNAME -->
+        <!-- PANEL 1: ASET & STOCK OPNAME -->
         <div id="mod-aset" class="card module-panel hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <h3 style="margin:0;">Aset & Stock Opname (Scan QR Kamera + Business Central)</h3>
-            <button type="button" class="btn btn-gold" onclick="exportStockOpnameExcel()">📥 Ekspor Hasil SO (.XLSX)</button>
+            <h3 style="margin:0;">Aset & Stock Opname (Selaras Business Central)</h3>
+            <button type="button" id="btn-export-so" class="btn btn-gold" onclick="exportStockOpnameExcel()">📥 Ekspor Hasil SO (.XLSX)</button>
           </div>
 
           <div class="sub-tabs">
             <button type="button" id="subtab-so-btn" class="sub-btn active" onclick="switchAssetSubTab('so')">📷 Fokus Stock Opname</button>
-            <button type="button" id="subtab-master-btn" class="sub-btn" onclick="switchAssetSubTab('master')">🏷️ Manajemen Aset & Cetak Label</button>
+            <button type="button" id="subtab-master-btn" class="sub-btn" onclick="switchAssetSubTab('master')">🏷️ Manajemen Aset & Cetak Label QR</button>
           </div>
 
-          <!-- SUB-TAB FOKUS STOCK OPNAME -->
+          <!-- SUB-TAB FOKUS STOCK OPNAME (TERBUKA UNTUK PENGGUNA & GA) -->
           <div id="asset-sub-so">
             <div class="scanner-box">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -713,7 +775,7 @@
 
             <form onsubmit="submitStockOpname(event)" class="grid-3" style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px;">
               <div class="form-group" style="margin:0;">
-                <label for="so-code">No. / Kode QR Aset (Otomatis dari Scan / Manual)</label>
+                <label for="so-code">No. / Kode QR Aset (Otomatis dari Scan / Ketik)</label>
                 <input type="text" id="so-code" placeholder="Scan QR atau ketik No. Aset (misal FA-00123)" oninput="autofillAssetFromMaster(this.value)" required />
               </div>
               <div class="form-group" style="margin:0;">
@@ -733,7 +795,7 @@
               </div>
               <div class="form-group" style="margin:0;">
                 <label for="so-condition">Kondisi Fisik</label>
-                <select id="so-condition">
+                <select id="so-condition" onchange="handleSoConditionChange()">
                   <option value="Baik">Baik</option>
                   <option value="Rusak Ringan">Rusak Ringan</option>
                   <option value="Rusak Berat">Rusak Berat</option>
@@ -743,6 +805,17 @@
               <div class="form-group" style="margin:0;">
                 <label for="so-notes">Catatan Khusus (Opsional)</label>
                 <input type="text" id="so-notes" placeholder="Kosongkan jika tidak ada kerusakan/catatan" />
+              </div>
+              <div id="so-photo-group" class="form-group" style="grid-column: 1 / -1; margin:0; border:1px dashed #d1d5db; border-radius:10px; padding:10px 12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <label id="so-photo-label" for="so-photo" style="margin:0;">Foto Bukti Aset (Opsional jika Baik/Mutasi • Wajib jika Rusak Ringan/Berat)</label>
+                  <span id="so-photo-badge" class="badge badge-pending">Opsional</span>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:8px;">
+                  <input type="file" id="so-photo" accept="image/*" capture="environment" onchange="handleSoPhotoChange(event)" style="flex:1; min-width:220px;" />
+                  <img id="so-photo-preview" class="so-thumb hidden" alt="Pratinjau Foto Aset" />
+                  <button type="button" id="btn-clear-so-photo" class="btn btn-outline hidden" onclick="clearSoPhoto()">Hapus Foto</button>
+                </div>
               </div>
               <div style="grid-column: 1 / -1; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                 <button type="submit" id="btn-submit-so" class="btn btn-primary">Simpan Hasil Scan SO</button>
@@ -759,6 +832,7 @@
                     <th>Subclass</th>
                     <th>Lokasi Scan</th>
                     <th>Kondisi</th>
+                    <th>Foto</th>
                     <th>Catatan</th>
                     <th>Petugas</th>
                   </tr>
@@ -770,26 +844,129 @@
             </div>
           </div>
 
-          <!-- SUB-TAB MANAJEMEN ASET & CETAK LABEL -->
+          <!-- SUB-TAB MANAJEMEN ASET & CETAK LABEL QR (KHUSUS PENGELOLA GA) -->
           <div id="asset-sub-master" class="hidden">
-            <div class="grid-3" style="margin-bottom:12px;">
-              <div class="form-group" style="margin:0;">
-                <label for="filter-label-loc">Filter Lokasi / Outlet</label>
-                <input type="text" id="filter-label-loc" placeholder="Semua lokasi (ketik untuk filter)" oninput="renderQrLabels()" />
+            <!-- Mutasi & Terapkan Hasil SO -->
+            <div style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px; background:#faf8f5;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <h4 style="margin:0;">Mutasi Aset & Sinkronisasi Master Data</h4>
+                <button type="button" class="btn btn-acc" onclick="applySoResultsToMaster()">✓ Terapkan Hasil Scan SO ke Master Aset</button>
               </div>
-              <div class="form-group" style="margin:0;">
-                <label for="filter-label-type">Filter Tipe Aset</label>
-                <select id="filter-label-type" onchange="renderQrLabels()">
-                  <option value="ALL">Semua (EQUIPMENT & FURNITURE)</option>
-                  <option value="EQUIPMENT">EQUIPMENT</option>
-                  <option value="FURNITURE">FURNITURE</option>
-                </select>
+              <form onsubmit="submitAssetMutation(event)" class="grid-4" style="margin:0;">
+                <div class="form-group" style="margin:0;">
+                  <label for="mut-code">Kode QR Aset</label>
+                  <input type="text" id="mut-code" placeholder="Contoh: FA-00123" required />
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label for="mut-outlet">Pindah ke Outlet Tujuan</label>
+                  <input type="text" id="mut-outlet" placeholder="Contoh: Mie Mapan Rungkut" required />
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label for="mut-cond">Kondisi Terkini</label>
+                  <select id="mut-cond">
+                    <option value="Baik">Baik</option>
+                    <option value="Rusak Ringan">Rusak Ringan</option>
+                    <option value="Rusak Berat">Rusak Berat</option>
+                  </select>
+                </div>
+                <div style="display:flex; align-items:flex-end;">
+                  <button type="submit" class="btn btn-primary btn-full">Simpan Mutasi Aset</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Panel Cetak Label QR 6,5 cm x 3 cm (Citizen CL-E321) -->
+            <div style="border:1px solid var(--border); border-radius:10px; padding:14px;">
+              <h4 style="margin:0 0 10px;">Cetak Label QR Aset (6,5 cm × 3 cm • Citizen CL-E321)</h4>
+
+              <div class="grid-4">
+                <div class="form-group" style="margin:0;">
+                  <label for="filter-label-loc">Filter Outlet / Lokasi</label>
+                  <input type="text" id="filter-label-loc" placeholder="Semua outlet..." oninput="renderLabelSelectionTable()" />
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label for="filter-label-type">Filter Tipe Aset</label>
+                  <select id="filter-label-type" onchange="renderLabelSelectionTable()">
+                    <option value="ALL">Semua (EQUIPMENT & FURNITURE)</option>
+                    <option value="EQUIPMENT">EQUIPMENT</option>
+                    <option value="FURNITURE">FURNITURE</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label for="filter-label-so">Filter Status SO</label>
+                  <select id="filter-label-so" onchange="renderLabelSelectionTable()">
+                    <option value="ALL">Semua Status</option>
+                    <option value="SCANNED">Sudah Di-scan SO</option>
+                    <option value="UNSCANNED">Belum Di-scan SO</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label for="print-label-qty">Salinan per Aset (Qty)</label>
+                  <input type="number" id="print-label-qty" min="1" max="50" value="1" oninput="updateLabelPreview()" />
+                </div>
               </div>
-              <div style="display:flex; align-items:flex-end;">
-                <button type="button" class="btn btn-primary btn-full" onclick="window.print()">🖨️ Cetak Label QR (6,5 × 3 cm)</button>
+
+              <!-- Kontrol Rotasi & Geser Posisi mm -->
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:#f9fafb; padding:10px; border-radius:8px; border:1px solid var(--border); margin-bottom:12px;">
+                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                  <span style="font-size:12px; font-weight:700;">Rotasi:</span>
+                  <button type="button" class="btn btn-outline" onclick="setLabelRotation(0)">0° Normal</button>
+                  <button type="button" class="btn btn-outline" onclick="setLabelRotation(90)">90° Kanan</button>
+                  <button type="button" class="btn btn-outline" onclick="setLabelRotation(-90)">-90° Kiri</button>
+                  <button type="button" class="btn btn-outline" onclick="setLabelRotation(180)">180°</button>
+                  <span id="label-rot-info" style="font-size:12px; color:var(--primary-dark); font-weight:700;">(0°)</span>
+                </div>
+
+                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                  <span style="font-size:12px; font-weight:700;">Geser Posisi:</span>
+                  <button type="button" class="btn btn-outline" onclick="nudgeLabelOffset(-2, 0)">← Kiri</button>
+                  <button type="button" class="btn btn-outline" onclick="nudgeLabelOffset(2, 0)">Kanan →</button>
+                  <button type="button" class="btn btn-outline" onclick="nudgeLabelOffset(0, -2)">↑ Atas</button>
+                  <button type="button" class="btn btn-outline" onclick="nudgeLabelOffset(0, 2)">↓ Bawah</button>
+                  <button type="button" class="btn btn-outline" onclick="resetLabelCalibration()">Reset</button>
+                  <span id="label-offset-info" style="font-size:12px; color:var(--muted);">(X: 0mm, Y: 0mm)</span>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; width:100%; border-top:1px solid var(--border); padding-top:8px;">
+                  <label for="label-scale-pct" style="font-size:12px; font-weight:700; margin:0;">Skala Cetak:</label>
+                  <input type="range" id="label-scale-pct" min="75" max="115" value="100" oninput="setLabelScale(this.value)" style="width:130px;" />
+                  <span id="label-scale-info" style="font-size:12px; font-weight:700;">100%</span>
+                  <span style="font-size:11.5px; color:var(--muted);">Tips Citizen CL-E321: Paper size 65×30mm, Margins None, Headers & footers Off.</span>
+                </div>
+              </div>
+
+              <!-- Tombol Pilih Aset & Cetak -->
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline" onclick="toggleAllLabelCheckboxes(true)">☑ Centang Semua Hasil Filter</button>
+                  <button type="button" class="btn btn-outline" onclick="toggleAllLabelCheckboxes(false)">☐ Bersihkan Pilihan</button>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="printLabelsCitizenCLE321()">🖨️ Cetak Semua Terpilih (Citizen CL-E321)</button>
+              </div>
+
+              <!-- Tabel Checklist Pemilihan Aset -->
+              <div class="table-wrap" style="max-height:240px; overflow-y:auto; border:1px solid var(--border); border-radius:8px; margin-bottom:14px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:36px;">Pilih</th>
+                      <th>Kode QR</th>
+                      <th>Nama Aset</th>
+                      <th>Kategori</th>
+                      <th>Outlet Terdaftar</th>
+                      <th>Status SO</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-label-select">
+                    <tr><td colspan="6">Memuat daftar aset...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div>
+                <strong style="font-size:13px;">Pratinjau Susunan Label Cetak (65mm × 30mm — Hanya QR, Nomor Aset & Nama Aset):</strong>
+                <div id="print-label-area" class="label-preview-grid"></div>
               </div>
             </div>
-            <div id="print-label-area" class="label-preview-grid"></div>
           </div>
         </div>
 
@@ -797,7 +974,7 @@
         <div id="mod-garansi" class="card module-panel hidden">
           <h3 style="margin:0 0 6px;">Manajemen Garansi Aset</h3>
           <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
-            Daftar masa garansi aset terdaftar dari tabel <code>assets</code> yang memiliki tanggal garansi.
+            Pemantauan masa berlaku garansi aset terdaftar dari tabel <code>assets</code>.
           </p>
           <div class="table-wrap">
             <table>
@@ -831,8 +1008,8 @@
               <h4 id="inv-form-title" style="margin:0 0 10px;">Pengajuan ATK</h4>
               <input type="hidden" id="inv-category" value="ATK" />
               <div class="form-group">
-                <label for="inv-item">Nama Barang & Keterangan / Ukuran</label>
-                <input type="text" id="inv-item" placeholder="Contoh: Kertas Struk / Seragam Crew Size L" required />
+                <label for="inv-item">Nama Barang & Keterangan / Ukuran (S/M/L/XL/XXL)</label>
+                <input type="text" id="inv-item" placeholder="Contoh: Kertas Struk Thermal / Seragam Crew Size L" required />
               </div>
               <div class="form-group">
                 <label for="inv-qty">Jumlah</label>
@@ -1078,6 +1255,7 @@
 
     let currentUser = null;
     let currentProfile = null;
+    let previewRoleOverride = null; // null = peran asli, 'user' = pratinjau tampilan pengguna/outlet
     let activeModule = 'dashboard';
 
     let cacheMasterAssets = [];
@@ -1086,8 +1264,99 @@
     let cacheInventory = [];
     let cachePlans = [];
 
+    let selectedLabelCodes = new Set();
+    let labelRotationDeg = 0;
+    let labelOffsetXmm = 0;
+    let labelOffsetYmm = 0;
+
     let html5QrScanner = null;
     let isScannerRunning = false;
+
+
+    let soPhotoDataUrl = '';
+    let labelScalePct = 100;
+    const localSoPhotoMap = new Map();
+
+    function showToast(message, type = 'success') {
+      const el = document.getElementById('toast-banner');
+      if (!el) return;
+      el.textContent = message;
+      el.className = `toast-banner toast-${type}`;
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 3600);
+    }
+
+    function playScanFeedback(isDuplicate = false) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(isDuplicate ? [90, 60, 90] : 120);
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = isDuplicate ? 440 : 880;
+          gain.gain.value = 0.06;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          setTimeout(() => { osc.stop(); ctx.close(); }, isDuplicate ? 220 : 120);
+        }
+      } catch (_) {}
+    }
+
+    function handleSoConditionChange() {
+      const cond = document.getElementById('so-condition')?.value || 'Baik';
+      const isBad = cond === 'Rusak Ringan' || cond === 'Rusak Berat';
+      const box = document.getElementById('so-photo-group');
+      const label = document.getElementById('so-photo-label');
+      const badge = document.getElementById('so-photo-badge');
+      const input = document.getElementById('so-photo');
+      if (box) box.classList.toggle('photo-box-req', isBad);
+      if (label) {
+        label.textContent = isBad
+          ? 'Foto Bukti Kerusakan Aset (WAJIB untuk Rusak Ringan / Rusak Berat)'
+          : 'Foto Bukti Aset (Opsional jika Baik/Mutasi • Wajib jika Rusak Ringan/Berat)';
+      }
+      if (badge) {
+        badge.textContent = isBad ? 'WAJIB FOTO' : 'Opsional';
+        badge.className = `badge ${isBad ? 'badge-backdate' : 'badge-pending'}`;
+      }
+      if (input) input.required = isBad;
+    }
+
+    function handleSoPhotoChange(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) { clearSoPhoto(); return; }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        soPhotoDataUrl = String(e.target?.result || '');
+        const img = document.getElementById('so-photo-preview');
+        const btn = document.getElementById('btn-clear-so-photo');
+        if (img) { img.src = soPhotoDataUrl; img.classList.remove('hidden'); }
+        if (btn) btn.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearSoPhoto() {
+      soPhotoDataUrl = '';
+      const input = document.getElementById('so-photo');
+      const img = document.getElementById('so-photo-preview');
+      const btn = document.getElementById('btn-clear-so-photo');
+      if (input) input.value = '';
+      if (img) { img.src = ''; img.classList.add('hidden'); }
+      if (btn) btn.classList.add('hidden');
+    }
+
+    function setLabelScale(val) {
+      labelScalePct = Math.max(75, Math.min(115, Number(val) || 100));
+      const info = document.getElementById('label-scale-info');
+      if (info) info.textContent = `${labelScalePct}%`;
+      updateLabelPreview();
+    }
 
     function escapeHtml(text) {
       return String(text ?? '')
@@ -1120,9 +1389,47 @@
       return role === 'super_admin' || String(currentProfile?.employee_nik || '').trim() === '12252';
     }
 
-    function isAdminGAUser() {
-      const role = String(currentProfile?.role || '').toLowerCase();
-      return isSuperAdminUser() || role === 'admin_ga';
+    function getEffectiveRole() {
+      if (isSuperAdminUser() && previewRoleOverride === 'user') return 'user';
+      return String(currentProfile?.role || 'user').toLowerCase();
+    }
+
+    function isEffectiveAdmin() {
+      const r = getEffectiveRole();
+      return r === 'super_admin' || r === 'admin_ga';
+    }
+
+    function switchPreviewRole(mode) {
+      previewRoleOverride = mode === 'user' ? 'user' : null;
+      applyRoleVisibility();
+      if (activeModule === 'akun' && !isEffectiveAdmin()) {
+        switchModule('dashboard');
+      } else {
+        refreshActiveView();
+      }
+    }
+
+    function applyRoleVisibility() {
+      const adminMode = isEffectiveAdmin();
+      const effRole = getEffectiveRole();
+      const previewSel = document.getElementById('preview-role-select');
+      if (previewSel) {
+        previewSel.classList.toggle('hidden', !isSuperAdminUser());
+      }
+
+      document.getElementById('role-badge').textContent =
+        previewRoleOverride === 'user' ? 'USER (PRATINJAU)' : effRole.toUpperCase();
+
+      document.getElementById('nav-akun-btn').classList.toggle('hidden', !adminMode);
+      document.getElementById('th-book-aksi').classList.toggle('hidden', !adminMode);
+      document.getElementById('th-inv-aksi').classList.toggle('hidden', !adminMode);
+      document.getElementById('subtab-master-btn')?.classList.toggle('hidden', !adminMode);
+      document.getElementById('btn-export-so')?.classList.toggle('hidden', !adminMode);
+      document.querySelectorAll('.admin-only-block').forEach((el) => el.classList.toggle('hidden', !adminMode));
+
+      if (!adminMode) {
+        switchAssetSubTab('so');
+      }
     }
 
     function switchAuthTab(tab) {
@@ -1180,22 +1487,19 @@
       }
 
       currentProfile = profile;
+      previewRoleOverride = null;
+      const previewSel = document.getElementById('preview-role-select');
+      if (previewSel) previewSel.value = 'actual';
+
       document.getElementById('auth-section').classList.add('hidden');
       document.getElementById('dashboard-section').classList.remove('hidden');
       document.getElementById('mobile-bottom-nav').classList.remove('hidden');
 
-      const role = String(profile.role || 'user').toLowerCase();
-      const adminMode = isAdminGAUser();
-
       document.getElementById('welcome-title').textContent = `Selamat Datang, ${getOfficerDisplayName()}`;
       document.getElementById('welcome-meta').textContent =
         `ID Karyawan: ${profile.employee_nik} • Lokasi/Divisi: ${profile.department || '-'}`;
-      document.getElementById('role-badge').textContent = role.toUpperCase();
 
-      document.getElementById('nav-akun-btn').classList.toggle('hidden', !adminMode);
-      document.getElementById('th-book-aksi').classList.toggle('hidden', !adminMode);
-      document.getElementById('th-inv-aksi').classList.toggle('hidden', !adminMode);
-      document.querySelectorAll('.admin-only-block').forEach((el) => el.classList.toggle('hidden', !adminMode));
+      applyRoleVisibility();
 
       const forceModal = document.getElementById('force-pw-modal');
       if (!isSuperAdminUser() && profile.must_change_password === true) {
@@ -1276,7 +1580,7 @@
     }
 
     async function switchModule(modKey, autoOpenCamera = false) {
-      if (modKey === 'akun' && !isAdminGAUser()) return;
+      if (modKey === 'akun' && !isEffectiveAdmin()) return;
       if (modKey !== 'aset' && isScannerRunning) {
         await stopQrScanner();
       }
@@ -1305,7 +1609,7 @@
       } else if (activeModule === 'aset') {
         await loadMasterAssets();
         await loadAssetsOpname();
-        renderQrLabels();
+        renderLabelSelectionTable();
       } else if (activeModule === 'garansi') {
         await loadWarranties();
       } else if (activeModule === 'inventaris') {
@@ -1316,7 +1620,7 @@
         await loadWorkPlans();
       } else if (activeModule === 'kinerja') {
         await loadKinerjaSummary();
-      } else if (activeModule === 'akun' && isAdminGAUser()) {
+      } else if (activeModule === 'akun' && isEffectiveAdmin()) {
         await muatDaftarPengajuan();
       }
     }
@@ -1371,9 +1675,20 @@
           (decodedText) => {
             const cleanCode = String(decodedText || '').trim();
             if (!cleanCode) return;
+            const alreadyScanned = (cacheAssetsSo || []).some(
+              (r) => String(r.kode_qr || r.asset_code || '').trim().toLowerCase() === cleanCode.toLowerCase()
+            );
             document.getElementById('so-code').value = cleanCode;
             autofillAssetFromMaster(cleanCode);
-            statusEl.textContent = `QR Terbaca: ${cleanCode} — Silakan cek kondisi lalu klik Simpan.`;
+            if (alreadyScanned) {
+              statusEl.textContent = `QR Terbaca: ${cleanCode} (SUDAH PERNAH DI-SCAN — cek agar tidak ganda).`;
+              showToast(`QR ${cleanCode} sudah tercatat di hasil SO!`, 'warn');
+              playScanFeedback(true);
+            } else {
+              statusEl.textContent = `QR Terbaca: ${cleanCode} — Selesai di-scan, silakan cek kondisi lalu klik Simpan.`;
+              showToast(`Selesai scan QR: ${cleanCode}`, 'success');
+              playScanFeedback(false);
+            }
           },
           () => {}
         );
@@ -1425,12 +1740,12 @@
     }
 
     function switchAssetSubTab(tab) {
-      const isSo = tab === 'so';
+      const isSo = tab === 'so' || !isEffectiveAdmin();
       document.getElementById('asset-sub-so').classList.toggle('hidden', !isSo);
       document.getElementById('asset-sub-master').classList.toggle('hidden', isSo);
       document.getElementById('subtab-so-btn').classList.toggle('active', isSo);
       document.getElementById('subtab-master-btn').classList.toggle('active', !isSo);
-      if (!isSo) renderQrLabels();
+      if (!isSo) renderLabelSelectionTable();
     }
 
     async function loadAssetsOpname() {
@@ -1452,17 +1767,27 @@
         return;
       }
 
-      tbody.innerHTML = cacheAssetsSo.map((r) => `
+      tbody.innerHTML = cacheAssetsSo.map((r) => {
+        const code = String(r.kode_qr || r.asset_code || '-');
+        const photoUrl = r.foto_url || localSoPhotoMap.get(code) || '';
+        const photoCell = photoUrl
+          ? `<a href="${escapeHtml(photoUrl)}" target="_blank"><img src="${escapeHtml(photoUrl)}" class="so-thumb" alt="Foto ${escapeHtml(code)}" /></a>`
+          : '<span style="color:var(--muted);font-size:12px;">-</span>';
+        const cond = String(r.kondisi_scan || r.condition || 'Baik');
+        const isBad = cond === 'Rusak Ringan' || cond === 'Rusak Berat';
+        return `
         <tr>
-          <td><strong>${escapeHtml(r.kode_qr || r.asset_code || '-')}</strong></td>
+          <td><strong>${escapeHtml(code)}</strong></td>
           <td>${escapeHtml(r.nama_aset || r.asset_desc || '-')}</td>
           <td>${escapeHtml(r.kategori || r.subclass_code || 'EQUIPMENT')}</td>
           <td>${escapeHtml(r.outlet_scan || r.location || '-')}</td>
-          <td><span class="badge badge-approved">${escapeHtml(r.kondisi_scan || r.condition || 'Baik')}</span></td>
+          <td><span class="badge ${isBad ? 'badge-backdate' : 'badge-approved'}">${escapeHtml(cond)}</span></td>
+          <td>${photoCell}</td>
           <td>${escapeHtml(r.catatan_opsional || r.notes || '')}</td>
           <td>${escapeHtml(r.petugas_nama || r.auditor_name || '-')}</td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
     }
 
     async function submitStockOpname(e) {
@@ -1475,11 +1800,17 @@
       const location = document.getElementById('so-location').value.trim();
       const condition = document.getElementById('so-condition').value;
       const optionalNotes = document.getElementById('so-notes').value.trim();
+      const isBadCondition = condition === 'Rusak Ringan' || condition === 'Rusak Berat';
+
+      if (isBadCondition && !soPhotoDataUrl) {
+        showAlert('so-msg', `Kondisi ${condition} wajib menyertakan foto bukti aset.`);
+        showToast(`Wajib lampirkan foto untuk kondisi ${condition}!`, 'error');
+        return;
+      }
 
       btn.disabled = true;
       btn.textContent = '⏳ Menyimpan...';
       try {
-        // Pastikan master aset ada agar tidak terkendala foreign key bila terpasang
         await supabaseClient.from('assets').upsert({
           kode_qr: assetCode,
           nama_aset: assetDesc,
@@ -1504,67 +1835,329 @@
           return;
         }
 
+        if (soPhotoDataUrl) localSoPhotoMap.set(assetCode, soPhotoDataUrl);
         e.target.reset();
+        clearSoPhoto();
+        handleSoConditionChange();
         showAlert('so-msg', 'Hasil scan tersimpan!', false);
+        showToast(`Tersimpan: ${assetCode} (${condition})`, 'success');
         await loadMasterAssets();
         await loadAssetsOpname();
-        renderQrLabels();
+        renderLabelSelectionTable();
       } finally {
         btn.disabled = false;
         btn.textContent = 'Simpan Hasil Scan SO';
       }
     }
 
-    function renderQrLabels() {
-      const area = document.getElementById('print-label-area');
-      if (!area) return;
+    async function submitAssetMutation(e) {
+      e.preventDefault();
+      if (!isEffectiveAdmin()) return;
+      const code = document.getElementById('mut-code').value.trim();
+      const targetOutlet = document.getElementById('mut-outlet').value.trim();
+      const cond = document.getElementById('mut-cond').value;
+
+      const { error } = await supabaseClient
+        .from('assets')
+        .update({ outlet_terdaftar: targetOutlet, kondisi_terkini: cond, status_aset: 'Dimutasi' })
+        .eq('kode_qr', code);
+
+      if (error) {
+        alert('Gagal mutasi aset: ' + error.message);
+        return;
+      }
+      e.target.reset();
+      alert(`Aset ${code} diperbarui ke ${targetOutlet} (${cond}).`);
+      await loadMasterAssets();
+      renderLabelSelectionTable();
+    }
+
+    async function applySoResultsToMaster() {
+      if (!isEffectiveAdmin() || !cacheAssetsSo.length) {
+        alert('Belum ada data scan Stock Opname untuk diterapkan.');
+        return;
+      }
+      let updated = 0;
+      for (const sc of cacheAssetsSo) {
+        const code = sc.kode_qr || sc.asset_code;
+        if (!code) continue;
+        const { error } = await supabaseClient
+          .from('assets')
+          .update({
+            outlet_terdaftar: sc.outlet_scan || sc.location,
+            kondisi_terkini: sc.kondisi_scan || sc.condition || 'Baik',
+          })
+          .eq('kode_qr', code);
+        if (!error) updated++;
+      }
+      alert(`${updated} data master aset berhasil diperbarui dari hasil Stock Opname.`);
+      await loadMasterAssets();
+      renderLabelSelectionTable();
+    }
+
+    // =========================================================
+    // CETAK LABEL QR CITIZEN CL-E321 (6,5 CM x 3 CM + PILIH + ROTASI + GESER MM)
+    // =========================================================
+    function getFilteredAssetsForLabels() {
       const locFilter = String(document.getElementById('filter-label-loc')?.value || '').trim().toLowerCase();
       const typeFilter = document.getElementById('filter-label-type')?.value || 'ALL';
+      const soFilter = document.getElementById('filter-label-so')?.value || 'ALL';
+      const scannedSet = new Set((cacheAssetsSo || []).map((s) => String(s.kode_qr || s.asset_code || '').trim()));
 
       const sourceList = cacheMasterAssets.length ? cacheMasterAssets : cacheAssetsSo;
-      const items = sourceList.filter((r) => {
+      return sourceList.filter((r) => {
+        const code = String(r.kode_qr || r.asset_code || '').trim();
         const sub = String(r.kategori || r.subclass_code || 'EQUIPMENT').toUpperCase();
         if (typeFilter !== 'ALL' && sub !== typeFilter) return false;
+
         const loc = String(r.outlet_terdaftar || r.outlet_scan || r.location || '').toLowerCase();
         if (locFilter && !loc.includes(locFilter)) return false;
-        return true;
-      }).slice(0, 60);
+
+        const isScanned = scannedSet.has(code);
+        if (soFilter === 'SCANNED' && !isScanned) return false;
+        if (soFilter === 'UNSCANNED' && isScanned) return false;
+        return Boolean(code);
+      });
+    }
+
+    function renderLabelSelectionTable() {
+      const tbody = document.getElementById('tbody-label-select');
+      if (!tbody) return;
+      const items = getFilteredAssetsForLabels().slice(0, 150);
+      const scannedSet = new Set((cacheAssetsSo || []).map((s) => String(s.kode_qr || s.asset_code || '').trim()));
 
       if (!items.length) {
-        area.innerHTML = '<div style="font-size:13px; color:var(--muted);">Belum ada aset yang sesuai filter untuk dicetak label (6,5 × 3 cm).</div>';
+        tbody.innerHTML = '<tr><td colspan="6">Tidak ada aset yang cocok dengan filter.</td></tr>';
+        updateLabelPreview();
         return;
       }
 
-      area.innerHTML = items.map((r, idx) => {
-        const code = r.kode_qr || r.asset_code || '-';
+      tbody.innerHTML = items.map((r) => {
+        const code = String(r.kode_qr || r.asset_code || '').trim();
         const name = r.nama_aset || r.asset_desc || '-';
+        const cat = r.kategori || r.subclass_code || 'EQUIPMENT';
+        const loc = r.outlet_terdaftar || r.outlet_scan || r.location || '-';
+        const isScanned = scannedSet.has(code);
+        const checked = selectedLabelCodes.has(code) ? 'checked' : '';
         return `
-          <div class="qr-label-65x30">
-            <div class="qr-label-img" id="qr-box-${idx}"></div>
-            <div class="qr-label-meta">
-              <div style="font-size:11px; font-weight:800; color:#000;">${escapeHtml(code)}</div>
-              <div style="font-size:9.5px; font-weight:600; color:#111; line-height:1.2;">${escapeHtml(name)}</div>
-            </div>
-          </div>
+          <tr>
+            <td><input type="checkbox" value="${escapeHtml(code)}" ${checked} onchange="toggleSingleLabelCode(this.value, this.checked)" /></td>
+            <td><strong>${escapeHtml(code)}</strong></td>
+            <td>${escapeHtml(name)}</td>
+            <td>${escapeHtml(cat)}</td>
+            <td>${escapeHtml(loc)}</td>
+            <td><span class="badge ${isScanned ? 'badge-approved' : 'badge-pending'}">${isScanned ? 'Sudah Scan' : 'Belum Scan'}</span></td>
+          </tr>
         `;
       }).join('');
 
+      updateLabelPreview();
+    }
+
+    function toggleSingleLabelCode(code, isChecked) {
+      if (isChecked) selectedLabelCodes.add(code);
+      else selectedLabelCodes.delete(code);
+      updateLabelPreview();
+    }
+
+    function toggleAllLabelCheckboxes(selectAll) {
+      const items = getFilteredAssetsForLabels().slice(0, 150);
+      if (selectAll) {
+        items.forEach((r) => selectedLabelCodes.add(String(r.kode_qr || r.asset_code || '').trim()));
+      } else {
+        selectedLabelCodes.clear();
+      }
+      renderLabelSelectionTable();
+    }
+
+    function setLabelRotation(deg) {
+      labelRotationDeg = deg;
+      document.getElementById('label-rot-info').textContent = `(${deg}°)`;
+      updateLabelPreview();
+    }
+
+    function nudgeLabelOffset(dx, dy) {
+      labelOffsetXmm += dx;
+      labelOffsetYmm += dy;
+      document.getElementById('label-offset-info').textContent = `(X: ${labelOffsetXmm}mm, Y: ${labelOffsetYmm}mm)`;
+      updateLabelPreview();
+    }
+
+    function resetLabelCalibration() {
+      labelRotationDeg = 0;
+      labelOffsetXmm = 0;
+      labelOffsetYmm = 0;
+      document.getElementById('label-rot-info').textContent = '(0°)';
+      document.getElementById('label-offset-info').textContent = '(X: 0mm, Y: 0mm)';
+      updateLabelPreview();
+    }
+
+    function getSelectedAssetsList() {
+      const sourceList = cacheMasterAssets.length ? cacheMasterAssets : cacheAssetsSo;
+      const mapByCode = new Map();
+      sourceList.forEach((r) => {
+        const c = String(r.kode_qr || r.asset_code || '').trim();
+        if (c) mapByCode.set(c, { code: c, name: r.nama_aset || r.asset_desc || '-' });
+      });
+      return Array.from(selectedLabelCodes).map((c) => mapByCode.get(c)).filter(Boolean);
+    }
+
+    function getInnerDimensionsForRotation(deg) {
+      const isVertical = Math.abs(deg) === 90;
+      return isVertical ? { w: '26mm', h: '58mm', qr: '14mm' } : { w: '60mm', h: '26mm', qr: '20mm' };
+    }
+
+    function updateLabelPreview() {
+      const area = document.getElementById('print-label-area');
+      if (!area) return;
+      const selected = getSelectedAssetsList();
+      const qty = Math.max(1, Math.min(50, parseInt(document.getElementById('print-label-qty')?.value || '1', 10) || 1));
+
+      if (!selected.length) {
+        area.innerHTML = '<div style="font-size:13px; color:var(--muted);">Centang minimal satu aset pada tabel di atas untuk melihat pratinjau label 6,5 × 3 cm.</div>';
+        return;
+      }
+
+      const dim = getInnerDimensionsForRotation(labelRotationDeg);
+      const transformCss = `translate(calc(-50% + ${labelOffsetXmm}mm), calc(-50% + ${labelOffsetYmm}mm)) rotate(${labelRotationDeg}deg) scale(${(labelScalePct / 100).toFixed(2)})`;
+
+      const cards = [];
+      selected.forEach((item, idx) => {
+        for (let q = 0; q < qty; q++) {
+          const domId = `prev-qr-${idx}-${q}`;
+          cards.push({
+            code: item.code,
+            domId,
+            html: `
+              <div class="label-outer-stage">
+                <div class="label-inner-content" style="width:${dim.w}; height:${dim.h}; transform:${transformCss};">
+                  <div class="label-qr-holder" id="${domId}" style="width:${dim.qr}; height:${dim.qr};"></div>
+                  <div class="label-text-holder">
+                    <div class="label-code-txt">${escapeHtml(item.code)}</div>
+                    <div class="label-name-txt">${escapeHtml(item.name)}</div>
+                  </div>
+                </div>
+              </div>
+            `,
+          });
+        }
+      });
+
+      area.innerHTML = cards.slice(0, 40).map((c) => c.html).join('');
       if (typeof QRCode !== 'undefined') {
-        items.forEach((r, idx) => {
-          const box = document.getElementById(`qr-box-${idx}`);
-          if (box) {
-            new QRCode(box, {
-              text: String(r.kode_qr || r.asset_code || ''),
-              width: 76,
-              height: 76,
-              correctLevel: QRCode.CorrectLevel.M,
-            });
+        cards.slice(0, 40).forEach((c) => {
+          const el = document.getElementById(c.domId);
+          if (el) {
+            new QRCode(el, { text: c.code, width: 120, height: 120, correctLevel: QRCode.CorrectLevel.M });
           }
         });
       }
     }
 
+    function generateQRDataUrl(text) {
+      if (typeof QRCode === 'undefined') return '';
+      const temp = document.createElement('div');
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      new QRCode(temp, { text: String(text || ''), width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+      const canvas = temp.querySelector('canvas');
+      const img = temp.querySelector('img');
+      let url = '';
+      if (canvas) {
+        try { url = canvas.toDataURL('image/png'); } catch (_) {}
+      }
+      if (!url && img && img.src) url = img.src;
+      document.body.removeChild(temp);
+      return url;
+    }
+
+    function printLabelsCitizenCLE321() {
+      const selected = getSelectedAssetsList();
+      if (!selected.length) {
+        alert('Centang minimal 1 aset terlebih dahulu sebelum mencetak label.');
+        return;
+      }
+
+      const qty = Math.max(1, Math.min(50, parseInt(document.getElementById('print-label-qty')?.value || '1', 10) || 1));
+      const dim = getInnerDimensionsForRotation(labelRotationDeg);
+      const transformCss = `translate(calc(-50% + ${labelOffsetXmm}mm), calc(-50% + ${labelOffsetYmm}mm)) rotate(${labelRotationDeg}deg) scale(${(labelScalePct / 100).toFixed(2)})`;
+
+      const sheetHtml = [];
+      selected.forEach((item) => {
+        const qrSrc = generateQRDataUrl(item.code);
+        for (let q = 0; q < qty; q++) {
+          sheetHtml.push(`
+            <div class="label-sheet">
+              <div class="label-inner" style="width:${dim.w}; height:${dim.h}; transform:${transformCss};">
+                <div class="qr-box" style="width:${dim.qr}; height:${dim.qr};">
+                  ${qrSrc ? `<img src="${qrSrc}" alt="${escapeHtml(item.code)}" />` : `<span>${escapeHtml(item.code)}</span>`}
+                </div>
+                <div class="meta-box">
+                  <div class="code-txt">${escapeHtml(item.code)}</div>
+                  <div class="name-txt">${escapeHtml(item.name)}</div>
+                </div>
+              </div>
+            </div>
+          `);
+        }
+      });
+
+      const printWin = window.open('', '_blank', 'width=460,height=340');
+      if (!printWin) {
+        alert('Pop-up cetak diblokir browser. Izinkan pop-up agar dapat mencetak ke Citizen CL-E321.');
+        return;
+      }
+
+      printWin.document.open();
+      printWin.document.write(`<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Label QR Aset</title>
+  <style>
+    @page { size: 65mm 30mm; margin: 0mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 65mm; background: #fff; font-family: Arial, Helvetica, sans-serif; }
+    .label-sheet {
+      width: 65mm;
+      height: 30mm;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .label-sheet:last-child { page-break-after: auto; break-after: auto; }
+    .label-inner {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      gap: 2.2mm;
+      transform-origin: center center;
+    }
+    .qr-box { flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .qr-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .meta-box { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1mm; }
+    .code-txt { font-size: 9.5pt; font-weight: 700; color: #000; white-space: nowrap; line-height: 1.1; }
+    .name-txt { font-size: 7.5pt; font-weight: 600; color: #000; line-height: 1.18; word-break: break-word; }
+  </style>
+</head>
+<body>
+  ${sheetHtml.join('')}
+  <script>
+    window.onload = function() {
+      setTimeout(function() { window.print(); }, 250);
+    };
+  <\/script>
+</body>
+</html>`);
+      printWin.document.close();
+    }
+
     async function exportStockOpnameExcel() {
+      if (!isEffectiveAdmin()) return;
       const scanMap = new Map((cacheAssetsSo || []).map((sc) => [sc.kode_qr || sc.asset_code, sc]));
       const baseList = cacheMasterAssets.length ? cacheMasterAssets : cacheAssetsSo;
 
@@ -1593,25 +2186,44 @@
       if (window.ExcelJS) {
         const wb = new ExcelJS.Workbook();
         const ws = wb.addWorksheet('Hasil SO Business Central');
-        ws.addRow(['LAPORAN HASIL STOCK OPNAME ASET (UPDATE BUSINESS CENTRAL) — MAPAN GROUP (GA 58)']);
+        ws.mergeCells('A1:J1');
+        const titleCell = ws.getCell('A1');
+        titleCell.value = 'LAPORAN HASIL STOCK OPNAME ASET (UPDATE BUSINESS CENTRAL) — MAPAN GROUP (GA 58)';
+        titleCell.font = { bold: true, size: 13, color: { argb: 'FF8C000F' } };
+        titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFF3C7' } };
+        titleCell.alignment = { vertical: 'middle', horizontal: 'left' };
+        ws.getRow(1).height = 28;
+
+        const scannedCount = rows.filter((r) => r['Status Stock Opname'] === 'Sudah Di-scan').length;
+        ws.mergeCells('A2:J2');
+        const sumCell = ws.getCell('A2');
+        sumCell.value = `Tanggal Ekspor: ${new Date().toISOString().slice(0, 10)} | Total Aset: ${rows.length} | Sudah Di-scan: ${scannedCount} | Belum Ditemukan: ${rows.length - scannedCount}`;
+        sumCell.font = { italic: true, size: 10, color: { argb: 'FF374151' } };
+        ws.getRow(2).height = 20;
+
         const headers = Object.keys(rows[0]);
         const headerRow = ws.addRow(headers);
+        headerRow.height = 24;
         headerRow.font = { bold: true, color: { argb: 'FFFFD54F' } };
         headerRow.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFBD0014' } };
+        headerRow.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+        headerRow.eachCell((cell) => {
+          cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
+        });
 
-        rows.forEach((item) => {
+        rows.forEach((item, idx) => {
           const row = ws.addRow(headers.map((h) => item[h]));
+          const isEven = idx % 2 === 1;
+          row.alignment = { vertical: 'top', wrapText: true };
           row.eachCell((cell) => {
-            cell.border = {
-              top: { style: 'thin' },
-              left: { style: 'thin' },
-              bottom: { style: 'thin' },
-              right: { style: 'thin' },
-            };
+            if (isEven) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF9FAFB' } };
+            cell.border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
           });
         });
 
-        ws.columns.forEach((col) => { col.width = 22; });
+        ws.views = [{ state: 'frozen', ySplit: 3 }];
+        const widths = [16, 30, 16, 22, 16, 18, 16, 20, 26, 26];
+        ws.columns.forEach((col, i) => { col.width = widths[i] || 20; });
         const buf = await wb.xlsx.writeBuffer();
         const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
         const url = URL.createObjectURL(blob);
@@ -1675,7 +2287,7 @@
         return;
       }
 
-      const adminMode = isAdminGAUser();
+      const adminMode = isEffectiveAdmin();
       tbody.innerHTML = cacheInventory.map((r) => {
         const st = String(r.status || 'pending').toLowerCase();
         const badge = st === 'approved' ? 'badge-approved' : 'badge-pending';
@@ -1781,7 +2393,7 @@
         return;
       }
 
-      const adminMode = isAdminGAUser();
+      const adminMode = isEffectiveAdmin();
       tbody.innerHTML = cacheBookings.map((r) => {
         const st = String(r.status || 'pending').toLowerCase();
         const badge = st === 'approved' ? 'badge-approved' : 'badge-pending';
@@ -1875,7 +2487,7 @@
 
     async function submitWorkPlan(e) {
       e.preventDefault();
-      if (!isAdminGAUser()) return;
+      if (!isEffectiveAdmin()) return;
       const title = document.getElementById('plan-title').value.trim();
       const pic = document.getElementById('plan-pic').value.trim();
       const targetDate = document.getElementById('plan-date').value;
@@ -2008,9 +2620,12 @@
       }
 
       alert(
-        `Pengajuan disetujui (approved)!\n` +
-        `Nama: ${fullName}\n` +
-        `ID Karyawan: ${employeeNik}\n` +
+        `Pengajuan disetujui (approved)!
+` +
+        `Nama: ${fullName}
+` +
+        `ID Karyawan: ${employeeNik}
+` +
         `Password Sementara untuk dicatat: ${cleanPw}`
       );
 
@@ -2022,6 +2637,7 @@
       await supabaseClient.auth.signOut();
       currentUser = null;
       currentProfile = null;
+      previewRoleOverride = null;
       document.getElementById('force-pw-modal').classList.add('hidden');
       document.getElementById('dashboard-section').classList.add('hidden');
       document.getElementById('mobile-bottom-nav').classList.add('hidden');
