@@ -814,7 +814,7 @@
                 </div>
                 <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:8px;">
                   <button type="button" id="btn-open-photo-cam" class="btn btn-gold" onclick="openPhotoCameraModal()">📸 Jepret Kamera Langsung</button>
-                  <input type="file" id="so-photo" accept="image/*" capture="environment" onchange="handleSoPhotoChange(event)" style="flex:1; min-width:200px;" />
+                  <span style="font-size:12px; color:var(--muted);">Upload galeri dinonaktifkan (wajib kamera langsung).</span>
                   <img id="so-photo-preview" class="so-thumb hidden" alt="Pratinjau Foto Aset" />
                   <button type="button" id="btn-clear-so-photo" class="btn btn-outline hidden" onclick="clearSoPhoto()">Hapus Foto</button>
                 </div>
@@ -1204,7 +1204,7 @@
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
                     <div>
                       <strong style="font-size:13px;">Foto Bukti Serah Terima Kendaraan (Wajib • Timestamp Aktual)</strong>
-                      <div style="font-size:11.5px; color:var(--muted);">Setiap foto wajib dijepret/diunggah dan otomatis dicap waktu aktual (tanggal, jam, detik).</div>
+                      <div style="font-size:11.5px; color:var(--muted);">Upload galeri dinonaktifkan — setiap foto wajib dijepret langsung dari kamera dan otomatis dicap waktu aktual.</div>
                     </div>
                     <span id="handover-photo-count" class="badge badge-pending">0 / 6 Foto</span>
                   </div>
@@ -1620,7 +1620,7 @@
       const btnClear = document.getElementById('btn-clear-so-photo');
       const fileInput = document.getElementById('so-photo');
       try {
-        if (fileInput && typeof DataTransfer !== 'undefined') {
+        if (fileInput && fileInput.type === 'file' && typeof DataTransfer !== 'undefined') {
           const res = await fetch(soPhotoDataUrl);
           const blob = await res.blob();
           const file = new File([blob], `bukti-so-${Date.now()}.jpg`, { type: 'image/jpeg' });
@@ -1709,7 +1709,7 @@
       const input = document.getElementById('so-photo');
       const img = document.getElementById('so-photo-preview');
       const btn = document.getElementById('btn-clear-so-photo');
-      if (input) input.value = '';
+      if (input && 'value' in input) input.value = '';
       if (img) { img.src = ''; img.classList.add('hidden'); }
       if (btn) btn.classList.add('hidden');
     }
@@ -3405,8 +3405,7 @@
               ${badgeHtml}
             </div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px;">
-              <button type="button" class="btn btn-gold" onclick="openHandoverSlotCamera('${slot.key}')">📸 Kamera</button>
-              <input type="file" accept="image/*" capture="environment" onchange="handleHandoverSlotFileChange('${slot.key}', event)" style="flex:1; min-width:160px; font-size:12px;" />
+              <button type="button" class="btn btn-primary" onclick="openHandoverSlotCamera('${slot.key}')">📸 Jepret Kamera Langsung</button>
               ${previewHtml}
             </div>
           </div>
