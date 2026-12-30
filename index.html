@@ -466,7 +466,6 @@
       btn.textContent = 'Memeriksa jadwal...';
 
       try {
-        // Cek bentrok terhadap jadwal yang sudah APPROVED
         const { data: existing, error: fetchErr } = await sb
           .from('vehicle_bookings')
           .select('id, plat_nomor, tanggal_pakai, tanggal_kembali, jam_pakai, jam_mulai, jam_kembali, jam_selesai, status')
