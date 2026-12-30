@@ -1170,19 +1170,45 @@
                     <option value="Pengambilan">Pengambilan (Serah Terima Keluar)</option>
                   </select>
                 </div>
-                <div class="grid-2" style="gap:8px;">
-                  <div class="form-group">
-                    <label for="book-date">Tanggal</label>
-                    <input type="date" id="book-date" required />
+                <div style="border:1px solid var(--border); border-radius:10px; padding:10px 12px; background:#fff; margin-bottom:10px;">
+                  <strong style="font-size:12.5px; display:block; margin-bottom:6px; color:var(--primary-dark);">Waktu Pengambilan (Aktual)</strong>
+                  <div class="grid-2" style="gap:8px; margin-bottom:0;">
+                    <div class="form-group" style="margin:0;">
+                      <label for="pickup-date">Tanggal Ambil</label>
+                      <input type="date" id="pickup-date" required />
+                    </div>
+                    <div class="form-group" style="margin:0;">
+                      <label for="pickup-time">Jam Ambil</label>
+                      <input type="time" id="pickup-time" required />
+                    </div>
                   </div>
-                  <div class="form-group">
-                    <label for="book-time">Jam Serah Terima</label>
-                    <input type="time" id="book-time" value="16:00" required />
+                </div>
+                <div style="border:1px solid var(--border); border-radius:10px; padding:10px 12px; background:#fff; margin-bottom:10px;">
+                  <strong style="font-size:12.5px; display:block; margin-bottom:6px; color:var(--primary-dark);">Waktu Mengembalikan (Aktual)</strong>
+                  <div class="grid-2" style="gap:8px; margin-bottom:0;">
+                    <div class="form-group" style="margin:0;">
+                      <label for="book-date">Tanggal Kembali</label>
+                      <input type="date" id="book-date" required />
+                    </div>
+                    <div class="form-group" style="margin:0;">
+                      <label for="book-time">Jam Kembali</label>
+                      <input type="time" id="book-time" required />
+                    </div>
                   </div>
                 </div>
                 <div class="form-group">
-                  <label for="book-odo">Spidometer / KM Peminjam</label>
+                  <label for="book-odo">Spidometer / KM Peminjam (Input Manual)</label>
                   <input type="number" id="book-odo" min="0" placeholder="Contoh: 45250" required />
+                </div>
+                <div class="form-group" style="border:1px solid var(--border); border-radius:10px; padding:12px; background:#faf8f5;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                    <div>
+                      <strong style="font-size:13px;">Foto Bukti Serah Terima Kendaraan (Wajib • Timestamp Aktual)</strong>
+                      <div style="font-size:11.5px; color:var(--muted);">Setiap foto wajib dijepret/diunggah dan otomatis dicap waktu aktual (tanggal, jam, detik).</div>
+                    </div>
+                    <span id="handover-photo-count" class="badge badge-pending">0 / 6 Foto</span>
+                  </div>
+                  <div id="handover-photo-slots" style="display:flex; flex-direction:column; gap:8px;"></div>
                 </div>
                 <div class="form-group">
                   <label for="book-dest">Catatan Kondisi / Rute</label>
@@ -1199,8 +1225,9 @@
                     <thead>
                       <tr>
                         <th>Unit & Petugas</th>
-                        <th>Jenis & Waktu</th>
+                        <th>Jenis & Timestamp</th>
                         <th>KM</th>
+                        <th>Foto</th>
                       </tr>
                     </thead>
                     <tbody id="tbody-vehicle-handovers">
@@ -1610,6 +1637,21 @@
       }
       if (btnClear) btnClear.classList.remove('hidden');
 
+      const matchedSlot = HANDOVER_PHOTO_SLOTS.find((s) => s.key === odoCameraTarget);
+      if (matchedSlot) {
+        const ts = formatActualTimestamp(new Date());
+        const unit = document.getElementById('book-unit')?.value || '-';
+        const km = document.getElementById('book-odo')?.value || '-';
+        handoverPhotos[matchedSlot.key] = {
+          dataUrl: stampPhotoCanvas(canvas, [
+            `TIMESTAMP: ${ts} WIB • ${matchedSlot.label.toUpperCase()}`,
+            `UNIT: ${unit} • KM: ${km}`,
+          ]),
+          timestamp: ts,
+        };
+        renderHandoverPhotoSlots();
+        odoCameraTarget = 'so';
+      }
       closePhotoCameraModal();
       showToast('Foto bukti berhasil dijepret dari kamera.', 'success');
     }
@@ -3018,7 +3060,23 @@
     let cacheVehicleIssues = [];
     let activeVehicleSubTab = 'booking';
 
+    function prefillHandoverActualTimes() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const d = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const t = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      const pDate = document.getElementById('pickup-date');
+      const pTime = document.getElementById('pickup-time');
+      const rDate = document.getElementById('book-date');
+      const rTime = document.getElementById('book-time');
+      if (pDate && !pDate.value) pDate.value = d;
+      if (pTime && !pTime.value) pTime.value = t;
+      if (rDate && !rDate.value) rDate.value = d;
+      if (rTime && !rTime.value) rTime.value = t;
+    }
+
     function switchVehicleSubTab(tab) {
+      if (tab === 'handover') prefillHandoverActualTimes();
       activeVehicleSubTab = tab;
       const map = {
         booking: 'veh-sub-booking',
@@ -3261,13 +3319,143 @@
         tbody.innerHTML = '<tr><td colspan="3">Belum ada riwayat pengambilan / pengembalian.</td></tr>';
         return;
       }
-      tbody.innerHTML = cacheVehicleHandovers.slice(0, 30).map((r) => `
+      tbody.innerHTML = cacheVehicleHandovers.slice(0, 30).map((r) => {
+        const pickupLabel = r.pickup_at || `${r.pickup_date || ''} ${r.pickup_time || ''}`.trim();
+        const returnLabel = r.return_at || `${r.booking_date || ''} ${r.return_time || ''}`.trim();
+        const tsLabel = [
+          pickupLabel ? `Ambil: ${pickupLabel}` : '',
+          returnLabel ? `Kembali: ${returnLabel}` : '',
+          r.actual_timestamp ? `TS: ${r.actual_timestamp}` : '',
+        ].filter(Boolean).join(' • ');
+        const pUrl = r.photo_url || localOdoPhotoMap.get(`${r.vehicle_name}|${r.actual_timestamp}`) || '';
+        const pCell = pUrl ? `<a href="${escapeHtml(pUrl)}" target="_blank"><img src="${escapeHtml(pUrl)}" class="so-thumb" alt="Spidometer" /></a>` : '-';
+        return `
         <tr>
           <td><strong>${escapeHtml(r.vehicle_name || '-')}</strong><br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.requester_name || r.officer_name || '-')}</span></td>
-          <td>${escapeHtml(r.handover_type || 'Pengembalian')}<br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.booking_date || '')} ${escapeHtml(r.return_time || '')}</span></td>
+          <td>${escapeHtml(r.handover_type || 'Pengembalian')}<br><span style="color:var(--muted);font-size:12px;">${escapeHtml(tsLabel)}</span></td>
           <td><strong>${Number(r.odometer_km || 0).toLocaleString('id-ID')} km</strong></td>
+          <td>${pCell}</td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
+    }
+
+    const HANDOVER_PHOTO_SLOTS = [
+      { key: 'km_bensin', label: 'Foto KM Akhir & Bensin', required: true },
+      { key: 'depan', label: 'Foto Kendaraan Tampak Depan', required: true },
+      { key: 'kanan', label: 'Foto Kendaraan Tampak Samping Kanan', required: true },
+      { key: 'belakang', label: 'Foto Kendaraan Tampak Belakang', required: true },
+      { key: 'kiri', label: 'Foto Kendaraan Tampak Samping Kiri', required: true },
+      { key: 'dalam', label: 'Foto Kendaraan Tampak Dalam', required: true },
+    ];
+    const handoverPhotos = {}; // key -> { dataUrl, timestamp }
+    let odoCameraTarget = 'so'; // 'so' | slot.key
+    const localOdoPhotoMap = new Map();
+
+    function formatActualTimestamp(dt = new Date()) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}:${pad(dt.getSeconds())}`;
+    }
+
+    function stampPhotoCanvas(sourceCanvasOrImg, metaLines) {
+      const w = sourceCanvasOrImg.videoWidth || sourceCanvasOrImg.naturalWidth || sourceCanvasOrImg.width || 640;
+      const h = sourceCanvasOrImg.videoHeight || sourceCanvasOrImg.naturalHeight || sourceCanvasOrImg.height || 480;
+      const maxW = 960;
+      const scale = Math.min(1, maxW / w);
+      const out = document.createElement('canvas');
+      out.width = Math.round(w * scale);
+      out.height = Math.round(h * scale);
+      const ctx = out.getContext('2d');
+      ctx.drawImage(sourceCanvasOrImg, 0, 0, out.width, out.height);
+
+      const barH = Math.max(46, Math.round(out.height * 0.12));
+      ctx.fillStyle = 'rgba(17, 24, 39, 0.78)';
+      ctx.fillRect(0, out.height - barH, out.width, barH);
+      ctx.fillStyle = '#ffbf3c';
+      ctx.font = `bold ${Math.max(12, Math.round(barH * 0.34))}px Segoe UI, sans-serif`;
+      ctx.fillText(metaLines[0] || '', 12, out.height - barH + Math.round(barH * 0.42));
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `${Math.max(11, Math.round(barH * 0.28))}px Segoe UI, sans-serif`;
+      ctx.fillText(metaLines[1] || '', 12, out.height - barH + Math.round(barH * 0.8));
+      return out.toDataURL('image/jpeg', 0.82);
+    }
+
+    function renderHandoverPhotoSlots() {
+      const wrap = document.getElementById('handover-photo-slots');
+      if (!wrap) return;
+      let doneCount = 0;
+
+      wrap.innerHTML = HANDOVER_PHOTO_SLOTS.map((slot) => {
+        const item = handoverPhotos[slot.key];
+        if (item?.dataUrl) doneCount++;
+        const badgeHtml = item?.timestamp
+          ? `<span class="badge badge-approved">${escapeHtml(item.timestamp)}</span>`
+          : `<span class="badge badge-pending">Wajib *</span>`;
+        const previewHtml = item?.dataUrl
+          ? `<img src="${escapeHtml(item.dataUrl)}" class="so-thumb" alt="${escapeHtml(slot.label)}" />
+             <button type="button" class="btn btn-outline" onclick="clearHandoverSlot('${slot.key}')">Hapus</button>`
+          : '';
+        return `
+          <div style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div>
+                <strong style="font-size:12.5px;">${escapeHtml(slot.label)} <span style="color:var(--danger);">*</span></strong>
+                <div style="font-size:11px; color:var(--muted);">Foto dengan mark timestamp aktual</div>
+              </div>
+              ${badgeHtml}
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-gold" onclick="openHandoverSlotCamera('${slot.key}')">📸 Kamera</button>
+              <input type="file" accept="image/*" capture="environment" onchange="handleHandoverSlotFileChange('${slot.key}', event)" style="flex:1; min-width:160px; font-size:12px;" />
+              ${previewHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const countBadge = document.getElementById('handover-photo-count');
+      if (countBadge) {
+        countBadge.textContent = `${doneCount} / ${HANDOVER_PHOTO_SLOTS.length} Foto`;
+        countBadge.className = `badge ${doneCount === HANDOVER_PHOTO_SLOTS.length ? 'badge-approved' : 'badge-pending'}`;
+      }
+    }
+
+    function openHandoverSlotCamera(slotKey) {
+      odoCameraTarget = slotKey;
+      openPhotoCameraModal();
+    }
+
+    function clearHandoverSlot(slotKey) {
+      delete handoverPhotos[slotKey];
+      renderHandoverPhotoSlots();
+    }
+
+    function clearAllHandoverPhotos() {
+      HANDOVER_PHOTO_SLOTS.forEach((s) => delete handoverPhotos[s.key]);
+      renderHandoverPhotoSlots();
+    }
+
+    function handleHandoverSlotFileChange(slotKey, event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      const slot = HANDOVER_PHOTO_SLOTS.find((s) => s.key === slotKey);
+      const ts = formatActualTimestamp(new Date());
+      const unit = document.getElementById('book-unit')?.value || '-';
+      const km = document.getElementById('book-odo')?.value || '-';
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const stamped = stampPhotoCanvas(img, [
+            `TIMESTAMP: ${ts} WIB • ${(slot?.label || slotKey).toUpperCase()}`,
+            `UNIT: ${unit} • KM: ${km}`,
+          ]);
+          handoverPhotos[slotKey] = { dataUrl: stamped, timestamp: ts };
+          renderHandoverPhotoSlots();
+        };
+        img.src = String(e.target?.result || '');
+      };
+      reader.readAsDataURL(file);
     }
 
     async function submitVehicleHandover(e) {
@@ -3275,24 +3463,70 @@
       hideAlert('book-msg');
       const unitName = document.getElementById('book-unit').value.trim();
       const handoverType = document.getElementById('handover-type').value;
+      const pickupDate = document.getElementById('pickup-date').value;
+      const pickupTime = document.getElementById('pickup-time').value;
       const bookingDate = document.getElementById('book-date').value;
       const returnTime = document.getElementById('book-time').value;
+
+      const pickupAt = `${pickupDate} ${pickupTime}`;
+      const returnAt = `${bookingDate} ${returnTime}`;
+      if (new Date(`${bookingDate}T${returnTime}:00`).getTime() < new Date(`${pickupDate}T${pickupTime}:00`).getTime()) {
+        showAlert('book-msg', 'Waktu mengembalikan tidak boleh lebih awal dari waktu pengambilan.');
+        return;
+      }
       const odoKm = Number(document.getElementById('book-odo').value || 0);
       const destination = document.getElementById('book-dest').value.trim();
       const officer = getOfficerDisplayName();
 
-      const { error } = await supabaseClient.from('vehicle_handovers').insert({
+      if (!odoKm || odoKm <= 0) {
+        showAlert('book-msg', 'Angka spidometer / KM wajib diisi secara manual.');
+        return;
+      }
+
+      const missingSlots = HANDOVER_PHOTO_SLOTS.filter((s) => !handoverPhotos[s.key]?.dataUrl);
+      if (missingSlots.length) {
+        showAlert('book-msg', `Lengkapi semua foto wajib ber-timestamp (${missingSlots.map((s) => s.label).join(', ')}).`);
+        return;
+      }
+
+      const actualTs = handoverPhotos.km_bensin?.timestamp || formatActualTimestamp(new Date());
+      const primaryPhoto = handoverPhotos.km_bensin.dataUrl;
+      const photoBundle = Object.fromEntries(
+        HANDOVER_PHOTO_SLOTS.map((s) => [s.key, handoverPhotos[s.key]])
+      );
+
+      const payload = {
         vehicle_name: unitName,
         handover_type: handoverType,
+        pickup_date: pickupDate,
+        pickup_time: pickupTime,
+        pickup_at: pickupAt,
         booking_date: bookingDate,
         return_time: returnTime,
+        return_at: returnAt,
         odometer_km: odoKm,
-        notes: destination,
+        actual_timestamp: actualTs,
+        photo_url: primaryPhoto,
+        photos_json: photoBundle,
+        notes: `${destination} [Ambil: ${pickupAt} | Kembali: ${returnAt}]`,
         officer_name: officer,
-      });
+      };
+
+      let { error } = await supabaseClient.from('vehicle_handovers').insert(payload);
+      if (error && /column|schema cache/i.test(error.message || '')) {
+        const fb = await supabaseClient.from('vehicle_handovers').insert({
+          vehicle_name: unitName,
+          handover_type: handoverType,
+          booking_date: bookingDate,
+          return_time: returnTime,
+          odometer_km: odoKm,
+          notes: `${destination} [Ambil: ${pickupAt} | Kembali: ${returnAt} | TS: ${actualTs} • 6 Foto]`,
+          officer_name: officer,
+        });
+        error = fb.error;
+      }
 
       if (error) {
-        // Fallback ke vehicle_bookings bila tabel vehicle_handovers belum dibuat
         const { error: fbErr } = await supabaseClient.from('vehicle_bookings').insert({
           requester_name: officer,
           department: currentProfile?.department || '-',
@@ -3300,7 +3534,7 @@
           booking_date: bookingDate,
           return_time: returnTime,
           odometer_km: odoKm,
-          destination: `[${handoverType}] ${destination}`,
+          destination: `[${handoverType} • Ambil: ${pickupAt} • Kembali: ${returnAt} • TS: ${actualTs}] ${destination}`,
           status: 'approved',
         });
         if (fbErr) {
@@ -3308,8 +3542,11 @@
           return;
         }
       }
+
+      localOdoPhotoMap.set(`${unitName}|${actualTs}`, primaryPhoto);
       e.target.reset();
-      showAlert('book-msg', `${handoverType} & spidometer ${odoKm.toLocaleString('id-ID')} km tersimpan.`, false);
+      clearAllHandoverPhotos();
+      showAlert('book-msg', `${handoverType} • Ambil: ${pickupAt} • Kembali: ${returnAt} • KM ${odoKm.toLocaleString('id-ID')} • 6 Foto TS ${actualTs} tersimpan.`, false);
       await loadVehicleBookings();
     }
 
@@ -3653,6 +3890,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
+      renderHandoverPhotoSlots();
       document.getElementById('force-pw-modal').classList.add('hidden');
       const { data: { session } } = await supabaseClient.auth.getSession();
       if (session?.user) {
