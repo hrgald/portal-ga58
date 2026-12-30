@@ -1113,6 +1113,14 @@
                     <input type="date" id="book-only-date" required />
                   </div>
                   <div class="form-group">
+                    <label for="book-only-start-time">Jam Pakai</label>
+                    <input type="time" id="book-only-start-time" value="08:00" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="book-only-return-date">Tanggal Kembali</label>
+                    <input type="date" id="book-only-return-date" required />
+                  </div>
+                  <div class="form-group">
                     <label for="book-only-time">Jam Rencana Kembali</label>
                     <input type="time" id="book-only-time" value="16:00" required />
                   </div>
@@ -3109,7 +3117,7 @@
               return `
                 <tr>
                   <td><strong>${escapeHtml(r.vehicle_name || '-')}</strong><br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.requester_name || '')}</span></td>
-                  <td>${escapeHtml(r.booking_date || '-')} ${escapeHtml(r.return_time || '')}<br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.destination || '')}</span></td>
+                  <td>${escapeHtml(r.tanggal_pakai || r.booking_date || '-')}${(r.tanggal_kembali && r.tanggal_kembali !== (r.tanggal_pakai || r.booking_date)) ? ' s/d ' + escapeHtml(r.tanggal_kembali) : ''} • ${escapeHtml((r.jam_pakai || r.jam_mulai || '').slice(0,5))}${(r.jam_pakai || r.jam_mulai || r.jam_kembali || r.return_time) ? '-' : ''}${escapeHtml((r.jam_kembali || r.jam_selesai || r.return_time || '').slice(0,5))}<br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.destination || '')}</span></td>
                   <td><span class="badge ${badge}">${escapeHtml(r.status || 'pending')}</span></td>
                   ${aksi}
                 </tr>
@@ -3125,29 +3133,112 @@
       populateVehicleUnitDatalist();
     }
 
+    (function bindVehicleBookingDateSync() {
+      const startDateEl = document.getElementById('book-only-date');
+      const endDateEl = document.getElementById('book-only-return-date');
+      if (!startDateEl || !endDateEl) return;
+      startDateEl.addEventListener('change', () => {
+        if (!endDateEl.value || endDateEl.value < startDateEl.value) {
+          endDateEl.value = startDateEl.value;
+        }
+      });
+    })();
+
+    function normalizeVehiclePlateKey(val) {
+      const s = String(val || '').trim();
+      const parts = s.split('•');
+      const candidate = (parts.length > 1 ? parts[parts.length - 1] : s).trim();
+      return candidate.replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    function parseBookingRangeMs(row) {
+      const dStart = String(row.tanggal_pakai || row.booking_date || '').slice(0, 10);
+      const tStart = String(row.jam_pakai || row.jam_mulai || row.start_time || '08:00').slice(0, 5);
+      const dEnd = String(row.tanggal_kembali || row.tanggal_pakai || row.booking_date || '').slice(0, 10);
+      const tEnd = String(row.jam_kembali || row.jam_selesai || row.return_time || '16:00').slice(0, 5);
+      const startMs = dStart ? new Date(`${dStart}T${tStart}:00`).getTime() : NaN;
+      const endMs = dEnd ? new Date(`${dEnd}T${tEnd}:00`).getTime() : NaN;
+      return { startMs, endMs };
+    }
+
     async function submitVehicleBookingOnly(e) {
       e.preventDefault();
       hideAlert('book-only-msg');
       const unitName = document.getElementById('book-only-unit').value.trim();
       const bookingDate = document.getElementById('book-only-date').value;
-      const returnTime = document.getElementById('book-only-time').value;
+      const startTime = document.getElementById('book-only-start-time').value || '08:00';
+      const returnDate = document.getElementById('book-only-return-date').value || bookingDate;
+      const returnTime = document.getElementById('book-only-time').value || '16:00';
       const destination = document.getElementById('book-only-dest').value.trim();
 
-      const { error } = await supabaseClient.from('vehicle_bookings').insert({
+      const startMs = new Date(`${bookingDate}T${startTime}:00`).getTime();
+      const endMs = new Date(`${returnDate}T${returnTime}:00`).getTime();
+      if (!startMs || !endMs || endMs <= startMs) {
+        showAlert('book-only-msg', 'Tanggal/jam kembali harus setelah tanggal/jam pakai.');
+        return;
+      }
+
+      const unitKey = normalizeVehiclePlateKey(unitName);
+      const { data: existingRows, error: chkErr } = await supabaseClient
+        .from('vehicle_bookings')
+        .select('*')
+        .limit(300);
+
+      if (!chkErr && Array.isArray(existingRows)) {
+        const hasConflict = existingRows.some((r) => {
+          const st = String(r.status || '').toLowerCase();
+          if (!['approved', 'disetujui'].includes(st)) return false;
+          const rKey = normalizeVehiclePlateKey(r.plat_nomor || r.vehicle_name || '');
+          if (!rKey || rKey !== unitKey) return false;
+          const { startMs: rStart, endMs: rEnd } = parseBookingRangeMs(r);
+          if (!rStart || !rEnd) return false;
+          return startMs < rEnd && endMs > rStart;
+        });
+        if (hasConflict) {
+          showAlert('book-only-msg', 'Booking bentrok dengan jadwal kendaraan yang sudah APPROVED.');
+          return;
+        }
+      }
+
+      const fullPayload = {
         requester_name: getOfficerDisplayName(),
         department: currentProfile?.department || '-',
         vehicle_name: unitName,
+        plat_nomor: unitName.split('•').pop().trim(),
         booking_date: bookingDate,
+        tanggal_pakai: bookingDate,
+        tanggal_kembali: returnDate,
+        jam_pakai: startTime,
+        jam_kembali: returnTime,
+        jam_mulai: startTime,
+        jam_selesai: returnTime,
         return_time: returnTime,
         destination,
         status: 'pending',
-      });
+      };
+
+      let { error } = await supabaseClient.from('vehicle_bookings').insert(fullPayload);
+      if (error && /column|schema cache/i.test(error.message || '')) {
+        const fallbackPayload = {
+          requester_name: getOfficerDisplayName(),
+          department: currentProfile?.department || '-',
+          vehicle_name: unitName,
+          booking_date: bookingDate,
+          return_time: returnTime,
+          destination,
+          status: 'pending',
+        };
+        const fb = await supabaseClient.from('vehicle_bookings').insert(fallbackPayload);
+        error = fb.error;
+      }
 
       if (error) {
         showAlert('book-only-msg', 'Gagal menyimpan booking: ' + error.message);
         return;
       }
       e.target.reset();
+      document.getElementById('book-only-start-time').value = '08:00';
+      document.getElementById('book-only-time').value = '16:00';
       showAlert('book-only-msg', 'Booking kendaraan berhasil dikirim.', false);
       await loadVehicleBookings();
     }
