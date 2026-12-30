@@ -979,6 +979,30 @@
           <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
             Pemantauan masa berlaku garansi aset terdaftar dari tabel <code>assets</code>.
           </p>
+                    <form id="warranty-form" onsubmit="submitWarrantyRecord(event)" class="grid-4 admin-only-block" style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px; background:#faf8f5;">
+            <div class="form-group" style="margin:0;">
+              <label for="war-code">Kode QR Aset</label>
+              <input type="text" id="war-code" list="war-asset-datalist" placeholder="Contoh: CKCKB0001" oninput="autofillWarrantyAsset(this.value)" required />
+              <datalist id="war-asset-datalist"></datalist>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="war-name">Nama Aset</label>
+              <input type="text" id="war-name" placeholder="Otomatis dari master aset" required />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="war-outlet">Lokasi / Outlet</label>
+              <input type="text" id="war-outlet" placeholder="Contoh: CK ASRI" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="war-end">Garansi Berakhir</label>
+              <input type="date" id="war-end" required />
+            </div>
+            <div style="grid-column: 1 / -1; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <button type="submit" id="btn-save-warranty" class="btn btn-primary">Simpan / Update Garansi</button>
+              <span id="war-msg" class="alert hidden" style="margin:0;"></span>
+            </div>
+          </form>
+
           <div class="table-wrap">
             <table>
               <thead>
@@ -999,11 +1023,10 @@
 
         <!-- PANEL 3: INVENTARIS (ATK, SERAGAM OUTLET, NON-ASET) -->
         <div id="mod-inventaris" class="card module-panel hidden">
-          <h3 style="margin:0 0 6px;">Manajemen Inventaris (ATK, Seragam Outlet & Barang Non-Aset)</h3>
+          <h3 style="margin:0 0 6px;">Manajemen Inventaris (ATK & Seragam Outlet)</h3>
           <div class="sub-tabs">
             <button type="button" class="sub-btn active" onclick="selectInvCategory('ATK', this)">📝 ATK</button>
             <button type="button" class="sub-btn" onclick="selectInvCategory('Seragam Outlet', this)">👔 Seragam Outlet</button>
-            <button type="button" class="sub-btn" onclick="selectInvCategory('Barang Non-Aset', this)">🛠️ Barang Non-Aset</button>
           </div>
 
           <div class="grid-2">
@@ -1043,11 +1066,11 @@
           </div>
         </div>
 
-        <!-- PANEL 4: KENDARAAN (BOOKING & SPIDOMETER PEMINJAM TERAKHIR) -->
+        <!-- PANEL 4: KENDARAAN (BOOKING, PENGAMBILAN/PENGEMBALIAN, SERVIS KM, KERUSAKAN & ALAT STANDAR) -->
         <div id="mod-kendaraan" class="card module-panel hidden">
-          <h3 style="margin:0 0 6px;">Manajemen Kendaraan & Spidometer Peminjam Terakhir</h3>
+          <h3 style="margin:0 0 6px;">Manajemen Kendaraan & Armada</h3>
           <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
-            Spidometer mutakhir otomatis mengikuti input pengembalian peminjam paling akhir dalam urutan waktu harian.
+            Booking kendaraan, pengambilan & pengembalian (spidometer mutakhir), jadwal servis acuan kilometer, serta laporan kerusakan & alat standar mobil.
           </p>
 
           <div class="grid-3">
@@ -1057,9 +1080,9 @@
               <div id="latest-odo-meta" style="font-size:12px; color:var(--muted); margin-top:3px;">Belum ada update</div>
             </div>
             <div class="stat-box">
-              <div class="stat-label">Legalitas & Perawatan</div>
-              <div class="stat-val" style="font-size:15px;">KIR, STNK & Servis Berkala</div>
-              <div style="font-size:12px; color:var(--muted); margin-top:3px;">Dikelola Admin GA</div>
+              <div class="stat-label">Jadwal Servis Terdekat</div>
+              <div id="veh-service-alert" class="stat-val" style="font-size:15px;">Belum ada data</div>
+              <div style="font-size:12px; color:var(--muted); margin-top:3px;">Acuan kilometer servis</div>
             </div>
             <div class="stat-box">
               <div class="stat-label">Total Riwayat Pemakaian</div>
@@ -1067,51 +1090,228 @@
             </div>
           </div>
 
-          <div class="grid-2">
-            <form onsubmit="submitVehicleBookingAndOdo(event)" style="border:1px solid var(--border); border-radius:10px; padding:14px;">
-              <h4 style="margin:0 0 10px;">Form Peminjaman / Pengembalian & Spidometer</h4>
-              <div class="form-group">
-                <label for="book-unit">Unit Kendaraan</label>
-                <input type="text" id="book-unit" placeholder="Contoh: Gran Max Box • L 8821 MP" required />
-              </div>
-              <div class="grid-2" style="gap:8px;">
-                <div class="form-group">
-                  <label for="book-date">Tanggal</label>
-                  <input type="date" id="book-date" required />
-                </div>
-                <div class="form-group">
-                  <label for="book-time">Jam Pengembalian</label>
-                  <input type="time" id="book-time" value="16:00" required />
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="book-odo">Spidometer / KM Akhir Peminjam</label>
-                <input type="number" id="book-odo" min="0" placeholder="Contoh: 45250" required />
-              </div>
-              <div class="form-group">
-                <label for="book-dest">Tujuan & Keterangan</label>
-                <input type="text" id="book-dest" placeholder="Contoh: Kembali dari Outlet Kediri" required />
-              </div>
-              <button type="submit" class="btn btn-primary">Simpan & Update Spidometer</button>
-              <div id="book-msg" class="alert hidden"></div>
-            </form>
+          <div class="sub-tabs">
+            <button type="button" id="vtab-booking-btn" class="sub-btn active" onclick="switchVehicleSubTab('booking')">📅 Form Booking</button>
+            <button type="button" id="vtab-handover-btn" class="sub-btn" onclick="switchVehicleSubTab('handover')">🔑 Pengambilan & Pengembalian</button>
+            <button type="button" id="vtab-service-btn" class="sub-btn" onclick="switchVehicleSubTab('service')">🛠️ Riwayat & Jadwal Servis (KM)</button>
+            <button type="button" id="vtab-issue-btn" class="sub-btn" onclick="switchVehicleSubTab('issue')">⚠️ Kerusakan & Alat Standar</button>
+          </div>
 
-            <div>
-              <h4 style="margin:0 0 10px;">Riwayat Peminjaman & Spidometer</h4>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Unit & Peminjam</th>
-                      <th>Waktu & KM</th>
-                      <th>Status</th>
-                      <th id="th-book-aksi" class="hidden">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tbody-vehicles">
-                    <tr><td colspan="4">Memuat data kendaraan...</td></tr>
-                  </tbody>
-                </table>
+          <!-- SUB-TAB 1: FORM BOOKING -->
+          <div id="veh-sub-booking" class="veh-sub-panel">
+            <div class="grid-2">
+              <form onsubmit="submitVehicleBookingOnly(event)" style="border:1px solid var(--border); border-radius:10px; padding:14px;">
+                <h4 style="margin:0 0 10px;">Form Booking Kendaraan</h4>
+                <div class="form-group">
+                  <label for="book-only-unit">Unit Kendaraan</label>
+                  <input type="text" id="book-only-unit" list="veh-unit-datalist" placeholder="Contoh: Gran Max Box • L 8821 MP" required />
+                  <datalist id="veh-unit-datalist"></datalist>
+                </div>
+                <div class="grid-2" style="gap:8px;">
+                  <div class="form-group">
+                    <label for="book-only-date">Tanggal Pakai</label>
+                    <input type="date" id="book-only-date" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="book-only-time">Jam Rencana Kembali</label>
+                    <input type="time" id="book-only-time" value="16:00" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="book-only-dest">Tujuan & Keperluan</label>
+                  <input type="text" id="book-only-dest" placeholder="Contoh: Kunjungan Outlet Kediri" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Kirim Booking Kendaraan</button>
+                <div id="book-only-msg" class="alert hidden"></div>
+              </form>
+
+              <div>
+                <h4 style="margin:0 0 10px;">Daftar Booking Kendaraan</h4>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Unit & Pemohon</th>
+                        <th>Jadwal & Tujuan</th>
+                        <th>Status</th>
+                        <th id="th-book-aksi" class="hidden">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbody-vehicles">
+                      <tr><td colspan="4">Memuat data booking...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 2: PENGAMBILAN & PENGEMBALIAN -->
+          <div id="veh-sub-handover" class="veh-sub-panel hidden">
+            <div class="grid-2">
+              <form onsubmit="submitVehicleHandover(event)" style="border:1px solid var(--border); border-radius:10px; padding:14px;">
+                <h4 style="margin:0 0 10px;">Form Pengambilan & Pengembalian Kendaraan</h4>
+                <div class="form-group">
+                  <label for="book-unit">Unit Kendaraan</label>
+                  <input type="text" id="book-unit" list="veh-unit-datalist" placeholder="Contoh: Gran Max Box • L 8821 MP" required />
+                </div>
+                <div class="form-group">
+                  <label for="handover-type">Jenis Transaksi</label>
+                  <select id="handover-type">
+                    <option value="Pengembalian">Pengembalian (Update Spidometer Akhir)</option>
+                    <option value="Pengambilan">Pengambilan (Serah Terima Keluar)</option>
+                  </select>
+                </div>
+                <div class="grid-2" style="gap:8px;">
+                  <div class="form-group">
+                    <label for="book-date">Tanggal</label>
+                    <input type="date" id="book-date" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="book-time">Jam Serah Terima</label>
+                    <input type="time" id="book-time" value="16:00" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="book-odo">Spidometer / KM Peminjam</label>
+                  <input type="number" id="book-odo" min="0" placeholder="Contoh: 45250" required />
+                </div>
+                <div class="form-group">
+                  <label for="book-dest">Catatan Kondisi / Rute</label>
+                  <input type="text" id="book-dest" placeholder="Contoh: Kembali dari Outlet Kediri, BBM aman" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Simpan & Update Spidometer</button>
+                <div id="book-msg" class="alert hidden"></div>
+              </form>
+
+              <div>
+                <h4 style="margin:0 0 10px;">Riwayat Pengambilan & Pengembalian</h4>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Unit & Petugas</th>
+                        <th>Jenis & Waktu</th>
+                        <th>KM</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbody-vehicle-handovers">
+                      <tr><td colspan="3">Memuat riwayat serah terima...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 3: RIWAYAT & JADWAL SERVIS ACUAN KILOMETER -->
+          <div id="veh-sub-service" class="veh-sub-panel hidden">
+            <div class="grid-2">
+              <form onsubmit="submitVehicleServiceLog(event)" style="border:1px solid var(--border); border-radius:10px; padding:14px;">
+                <h4 style="margin:0 0 10px;">Input Riwayat & Jadwal Servis (Acuan KM)</h4>
+                <div class="form-group">
+                  <label for="srv-unit">Unit Kendaraan</label>
+                  <input type="text" id="srv-unit" list="veh-unit-datalist" placeholder="Contoh: Gran Max Box • L 8821 MP" required />
+                </div>
+                <div class="grid-2" style="gap:8px;">
+                  <div class="form-group">
+                    <label for="srv-date">Tanggal Servis</label>
+                    <input type="date" id="srv-date" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="srv-km-now">KM Saat Servis</label>
+                    <input type="number" id="srv-km-now" min="0" placeholder="Contoh: 45000" required />
+                  </div>
+                </div>
+                <div class="grid-2" style="gap:8px;">
+                  <div class="form-group">
+                    <label for="srv-interval">Interval Servis (KM)</label>
+                    <input type="number" id="srv-interval" min="1000" value="5000" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="srv-km-next">Jadwal Servis Berikutnya (KM)</label>
+                    <input type="number" id="srv-km-next" min="0" placeholder="Otomatis / isi manual" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="srv-notes">Pekerjaan / Bengkel</label>
+                  <input type="text" id="srv-notes" placeholder="Contoh: Ganti oli mesin, filter oli, cek rem" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Simpan Jadwal & Riwayat Servis</button>
+                <div id="srv-msg" class="alert hidden"></div>
+              </form>
+
+              <div>
+                <h4 style="margin:0 0 10px;">Jadwal & Riwayat Servis Acuan Kilometer</h4>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Unit & Tanggal</th>
+                        <th>KM Servis / Target</th>
+                        <th>Status Acuan KM</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbody-vehicle-services">
+                      <tr><td colspan="3">Memuat jadwal servis...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 4: LAPORAN KERUSAKAN & KETIDAKLENGKAPAN ALAT STANDAR -->
+          <div id="veh-sub-issue" class="veh-sub-panel hidden">
+            <div class="grid-2">
+              <form onsubmit="submitVehicleIssueReport(event)" style="border:1px solid var(--border); border-radius:10px; padding:14px;">
+                <h4 style="margin:0 0 10px;">Laporan Kerusakan & Ketidaklengkapan Alat Standar</h4>
+                <div class="form-group">
+                  <label for="iss-unit">Unit Kendaraan</label>
+                  <input type="text" id="iss-unit" list="veh-unit-datalist" placeholder="Contoh: Gran Max Box • L 8821 MP" required />
+                </div>
+                <div class="form-group">
+                  <label for="iss-type">Jenis Laporan</label>
+                  <select id="iss-type">
+                    <option value="Kerusakan Kendaraan">Kerusakan Kendaraan</option>
+                    <option value="Ketidaklengkapan Alat Standar">Ketidaklengkapan Alat Standar</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label style="display:block; margin-bottom:6px;">Checklist Alat Standar Mobil</label>
+                  <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; font-size:12.5px;">
+                    <label><input type="checkbox" class="std-tool-chk" value="Dongkrak" checked /> Dongkrak</label>
+                    <label><input type="checkbox" class="std-tool-chk" value="Kunci Roda" checked /> Kunci Roda</label>
+                    <label><input type="checkbox" class="std-tool-chk" value="Ban Serep" checked /> Ban Serep</label>
+                    <label><input type="checkbox" class="std-tool-chk" value="Segitiga Pengaman" checked /> Segitiga Pengaman</label>
+                    <label><input type="checkbox" class="std-tool-chk" value="P3K / APAR" checked /> P3K / APAR</label>
+                    <label><input type="checkbox" class="std-tool-chk" value="STNK & KIR" checked /> STNK & KIR</label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="iss-detail">Detail Kerusakan / Item Kurang</label>
+                  <textarea id="iss-detail" rows="2" placeholder="Contoh: Wiper kiri getas / dongkrak tidak ada di kabin" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Kirim Laporan Kendaraan</button>
+                <div id="iss-msg" class="alert hidden"></div>
+              </form>
+
+              <div>
+                <h4 style="margin:0 0 10px;">Riwayat Kerusakan & Alat Standar</h4>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Unit & Jenis</th>
+                        <th>Detail & Alat Kurang</th>
+                        <th>Pelapor</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbody-vehicle-issues">
+                      <tr><td colspan="3">Memuat laporan kendaraan...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           </div>
@@ -2581,28 +2781,147 @@
     }
 
     // GARANSI
+    function populateWarrantyDatalist() {
+      const dl = document.getElementById('war-asset-datalist');
+      if (!dl) return;
+      dl.innerHTML = (cacheMasterAssets || [])
+        .map((a) => `<option value="${escapeHtml(a.kode_qr || '')}">${escapeHtml(a.nama_aset || '')}</option>`)
+        .join('');
+    }
+
+    function autofillWarrantyAsset(codeInput) {
+      const clean = String(codeInput || '').trim().toLowerCase();
+      if (!clean) return;
+      const found = (cacheMasterAssets || []).find(
+        (a) => String(a.kode_qr || '').trim().toLowerCase() === clean
+      );
+      if (!found) return;
+      const nameEl = document.getElementById('war-name');
+      const outEl = document.getElementById('war-outlet');
+      const endEl = document.getElementById('war-end');
+      if (nameEl && !nameEl.value) nameEl.value = found.nama_aset || '';
+      if (outEl && !outEl.value) outEl.value = found.outlet_terdaftar || '';
+      if (endEl && found.garansi_berakhir) endEl.value = String(found.garansi_berakhir).slice(0, 10);
+    }
+
+    function fillWarrantyForm(code, name, outlet, endDate) {
+      switchModule('garansi');
+      const codeEl = document.getElementById('war-code');
+      const nameEl = document.getElementById('war-name');
+      const outEl = document.getElementById('war-outlet');
+      const endEl = document.getElementById('war-end');
+      if (codeEl) codeEl.value = code || '';
+      if (nameEl) nameEl.value = name || '';
+      if (outEl) outEl.value = outlet || '';
+      if (endEl) endEl.value = endDate ? String(endDate).slice(0, 10) : '';
+      codeEl?.focus();
+    }
+
+    async function submitWarrantyRecord(e) {
+      e.preventDefault();
+      if (!isEffectiveAdmin()) return;
+      hideAlert('war-msg');
+      const btn = document.getElementById('btn-save-warranty');
+      const code = document.getElementById('war-code').value.trim();
+      const name = document.getElementById('war-name').value.trim();
+      const outlet = document.getElementById('war-outlet').value.trim();
+      const endDate = document.getElementById('war-end').value;
+
+      if (!code || !endDate) {
+        showAlert('war-msg', 'Kode QR aset dan tanggal berakhir garansi wajib diisi.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        const existing = (cacheMasterAssets || []).find(
+          (a) => String(a.kode_qr || '').trim().toLowerCase() === code.toLowerCase()
+        );
+        const payload = {
+          kode_qr: code,
+          nama_aset: name || existing?.nama_aset || code,
+          kategori: existing?.kategori || 'EQUIPMENT',
+          outlet_terdaftar: outlet || existing?.outlet_terdaftar || '-',
+          kondisi_terkini: existing?.kondisi_terkini || 'Baik',
+          status_aset: existing?.status_aset || 'Aktif',
+          garansi_berakhir: endDate,
+        };
+
+        const { error } = await supabaseClient
+          .from('assets')
+          .upsert(payload, { onConflict: 'kode_qr' });
+
+        if (error) {
+          showAlert('war-msg', 'Gagal menyimpan garansi: ' + error.message);
+          return;
+        }
+
+        document.getElementById('warranty-form').reset();
+        showAlert('war-msg', `Garansi aset ${code} (${endDate}) tersimpan.`, false);
+        showToast(`Garansi ${code} disimpan`, 'success');
+        await loadMasterAssets();
+        await loadWarranties();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan / Update Garansi';
+      }
+    }
+
     async function loadWarranties() {
       const tbody = document.getElementById('tbody-warranties');
+      if (!cacheMasterAssets.length) await loadMasterAssets();
+      populateWarrantyDatalist();
+
       const { data, error } = await supabaseClient
         .from('assets')
         .select('kode_qr, nama_aset, outlet_terdaftar, garansi_berakhir')
         .not('garansi_berakhir', 'is', null)
         .order('garansi_berakhir', { ascending: true });
 
-      if (error || !data || !data.length) {
-        tbody.innerHTML = '<tr><td colspan="5">Belum ada data aset dengan tanggal garansi tercatat.</td></tr>';
+      if (error) {
+        tbody.innerHTML = `<tr><td colspan="5">Gagal memuat data garansi (${escapeHtml(error.message)}).</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = data.map((r) => `
+      if (!data || !data.length) {
+        tbody.innerHTML = '<tr><td colspan="5">Belum ada data aset dengan tanggal garansi tercatat. Gunakan form di atas untuk menambahkan.</td></tr>';
+        return;
+      }
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      tbody.innerHTML = data.map((r) => {
+        const endStr = String(r.garansi_berakhir || '').slice(0, 10);
+        const endDt = new Date(`${endStr}T00:00:00`);
+        const diffDays = Number.isNaN(endDt.getTime()) ? null : Math.round((endDt - today) / 86400000);
+        let badgeClass = 'badge-approved';
+        let statusText = 'Terpantau';
+        if (diffDays !== null) {
+          if (diffDays < 0) {
+            badgeClass = 'badge-backdate';
+            statusText = `Expired (${Math.abs(diffDays)} hr)`;
+          } else if (diffDays <= 30) {
+            badgeClass = 'badge-pending';
+            statusText = `Hampir Habis (${diffDays} hr)`;
+          } else {
+            statusText = `Aktif (${diffDays} hr)`;
+          }
+        }
+        const editAction = isEffectiveAdmin()
+          ? ` <button type="button" class="btn btn-outline" style="padding:3px 8px;font-size:11px;margin-left:6px;" onclick='fillWarrantyForm(${JSON.stringify(r.kode_qr)}, ${JSON.stringify(r.nama_aset)}, ${JSON.stringify(r.outlet_terdaftar || '')}, ${JSON.stringify(endStr)})'>Edit</button>`
+          : '';
+        return `
         <tr>
           <td><strong>${escapeHtml(r.kode_qr)}</strong></td>
           <td>${escapeHtml(r.nama_aset)}</td>
           <td>${escapeHtml(r.outlet_terdaftar || '-')}</td>
-          <td>${escapeHtml(r.garansi_berakhir)}</td>
-          <td><span class="badge badge-approved">Terpantau</span></td>
+          <td>${escapeHtml(endStr)}</td>
+          <td><span class="badge ${badgeClass}">${escapeHtml(statusText)}</span>${editAction}</td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
     }
 
     // INVENTARIS
@@ -2685,7 +3004,36 @@
       await loadInventoryRequests();
     }
 
-    // KENDARAAN & SPIDOMETER PEMINJAM TERAKHIR
+    // KENDARAAN (BOOKING, PENGAMBILAN/PENGEMBALIAN, SERVIS KM, KERUSAKAN & ALAT STANDAR)
+    let cacheVehicleHandovers = [];
+    let cacheVehicleServices = [];
+    let cacheVehicleIssues = [];
+    let activeVehicleSubTab = 'booking';
+
+    function switchVehicleSubTab(tab) {
+      activeVehicleSubTab = tab;
+      const map = {
+        booking: 'veh-sub-booking',
+        handover: 'veh-sub-handover',
+        service: 'veh-sub-service',
+        issue: 'veh-sub-issue',
+      };
+      Object.entries(map).forEach(([k, id]) => {
+        document.getElementById(id)?.classList.toggle('hidden', k !== tab);
+        document.getElementById(`vtab-${k}-btn`)?.classList.toggle('active', k === tab);
+      });
+    }
+
+    function populateVehicleUnitDatalist() {
+      const dl = document.getElementById('veh-unit-datalist');
+      if (!dl) return;
+      const names = new Set();
+      (cacheBookings || []).forEach((r) => r.vehicle_name && names.add(String(r.vehicle_name).trim()));
+      (cacheVehicleHandovers || []).forEach((r) => r.vehicle_name && names.add(String(r.vehicle_name).trim()));
+      (cacheVehicleServices || []).forEach((r) => r.vehicle_name && names.add(String(r.vehicle_name).trim()));
+      dl.innerHTML = Array.from(names).map((n) => `<option value="${escapeHtml(n)}"></option>`).join('');
+    }
+
     function parseBookingTimestamp(row) {
       const d = String(row.booking_date || '').trim();
       const t = String(row.return_time || row.start_time || '00:00').trim();
@@ -2699,21 +3047,43 @@
     function updateLatestOdometerDisplay(rows) {
       const odoEl = document.getElementById('latest-odo-val');
       const metaEl = document.getElementById('latest-odo-meta');
-      document.getElementById('total-booking-val').textContent = String((rows || []).length);
+      document.getElementById('total-booking-val').textContent = String((cacheBookings || []).length);
 
-      const withOdo = (rows || [])
+      const combined = [...(cacheVehicleHandovers || []), ...(rows || [])];
+      const withOdo = combined
         .filter((r) => r.odometer_km !== undefined && r.odometer_km !== null && r.odometer_km !== '')
         .sort((a, b) => parseBookingTimestamp(b) - parseBookingTimestamp(a));
 
       if (!withOdo.length) {
         odoEl.textContent = '0 km';
         metaEl.textContent = 'Belum ada update spidometer peminjam';
-        return;
+        return withOdo;
       }
 
       const latest = withOdo[0];
       odoEl.textContent = `${Number(latest.odometer_km || 0).toLocaleString('id-ID')} km`;
-      metaEl.textContent = `Peminjam terakhir: ${latest.requester_name || '-'} (${latest.booking_date || ''} ${latest.return_time || ''})`;
+      metaEl.textContent = `${latest.vehicle_name || '-'} • ${latest.requester_name || '-'} (${latest.booking_date || ''} ${latest.return_time || ''})`;
+      return withOdo;
+    }
+
+    function updateServiceAlertSummary(latestKm) {
+      const el = document.getElementById('veh-service-alert');
+      if (!el) return;
+      if (!cacheVehicleServices.length) {
+        el.textContent = 'Belum ada data';
+        return;
+      }
+      const nextTargets = cacheVehicleServices
+        .map((s) => Number(s.next_service_km || 0))
+        .filter((n) => n > 0)
+        .sort((a, b) => a - b);
+      if (!nextTargets.length) {
+        el.textContent = 'Terpantau';
+        return;
+      }
+      const nearest = nextTargets[0];
+      const sisa = nearest - (Number(latestKm) || 0);
+      el.textContent = sisa <= 0 ? `Lewat ${Math.abs(sisa).toLocaleString('id-ID')} km` : `Target ${nearest.toLocaleString('id-ID')} km`;
     }
 
     async function loadVehicleBookings() {
@@ -2725,46 +3095,43 @@
 
       if (error) {
         cacheBookings = [];
-        updateLatestOdometerDisplay([]);
-        tbody.innerHTML = `<tr><td colspan="4">Belum ada data kendaraan (${escapeHtml(error.message)}).</td></tr>`;
-        return;
+        tbody.innerHTML = `<tr><td colspan="4">Belum ada data booking (${escapeHtml(error.message)}).</td></tr>`;
+      } else {
+        cacheBookings = data || [];
+        const adminMode = isEffectiveAdmin();
+        tbody.innerHTML = cacheBookings.length
+          ? cacheBookings.map((r) => {
+              const st = String(r.status || 'pending').toLowerCase();
+              const badge = st === 'approved' ? 'badge-approved' : 'badge-pending';
+              const aksi = adminMode
+                ? `<td>${st !== 'approved' ? `<button type="button" class="btn btn-acc" onclick="approveBooking('${escapeHtml(r.id)}')">ACC</button>` : '-'}</td>`
+                : '';
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(r.vehicle_name || '-')}</strong><br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.requester_name || '')}</span></td>
+                  <td>${escapeHtml(r.booking_date || '-')} ${escapeHtml(r.return_time || '')}<br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.destination || '')}</span></td>
+                  <td><span class="badge ${badge}">${escapeHtml(r.status || 'pending')}</span></td>
+                  ${aksi}
+                </tr>
+              `;
+            }).join('')
+          : '<tr><td colspan="4">Belum ada booking kendaraan.</td></tr>';
       }
 
-      cacheBookings = data || [];
-      updateLatestOdometerDisplay(cacheBookings);
-
-      if (!cacheBookings.length) {
-        tbody.innerHTML = '<tr><td colspan="4">Belum ada catatan kendaraan / booking.</td></tr>';
-        return;
-      }
-
-      const adminMode = isEffectiveAdmin();
-      tbody.innerHTML = cacheBookings.map((r) => {
-        const st = String(r.status || 'pending').toLowerCase();
-        const badge = st === 'approved' ? 'badge-approved' : 'badge-pending';
-        const kmText = r.odometer_km ? ` • ${Number(r.odometer_km).toLocaleString('id-ID')} km` : '';
-        const aksi = adminMode
-          ? `<td>${st !== 'approved' ? `<button type="button" class="btn btn-acc" onclick="approveBooking('${escapeHtml(r.id)}')">ACC</button>` : '-'}</td>`
-          : '';
-        return `
-          <tr>
-            <td><strong>${escapeHtml(r.vehicle_name || '-')}</strong><br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.requester_name || '')}</span></td>
-            <td>${escapeHtml(r.booking_date || '-')} ${escapeHtml(r.return_time || '')}${escapeHtml(kmText)}</td>
-            <td><span class="badge ${badge}">${escapeHtml(r.status || 'pending')}</span></td>
-            ${aksi}
-          </tr>
-        `;
-      }).join('');
+      await Promise.all([loadVehicleHandovers(), loadVehicleServices(), loadVehicleIssues()]);
+      const latestRows = updateLatestOdometerDisplay(cacheBookings);
+      const latestKm = latestRows?.length ? Number(latestRows[0].odometer_km || 0) : 0;
+      updateServiceAlertSummary(latestKm);
+      populateVehicleUnitDatalist();
     }
 
-    async function submitVehicleBookingAndOdo(e) {
+    async function submitVehicleBookingOnly(e) {
       e.preventDefault();
-      hideAlert('book-msg');
-      const unitName = document.getElementById('book-unit').value.trim();
-      const bookingDate = document.getElementById('book-date').value;
-      const returnTime = document.getElementById('book-time').value;
-      const odoKm = Number(document.getElementById('book-odo').value || 0);
-      const destination = document.getElementById('book-dest').value.trim();
+      hideAlert('book-only-msg');
+      const unitName = document.getElementById('book-only-unit').value.trim();
+      const bookingDate = document.getElementById('book-only-date').value;
+      const returnTime = document.getElementById('book-only-time').value;
+      const destination = document.getElementById('book-only-dest').value.trim();
 
       const { error } = await supabaseClient.from('vehicle_bookings').insert({
         requester_name: getOfficerDisplayName(),
@@ -2772,18 +3139,221 @@
         vehicle_name: unitName,
         booking_date: bookingDate,
         return_time: returnTime,
-        odometer_km: odoKm,
         destination,
         status: 'pending',
       });
 
       if (error) {
-        showAlert('book-msg', 'Gagal menyimpan: ' + error.message);
+        showAlert('book-only-msg', 'Gagal menyimpan booking: ' + error.message);
         return;
       }
       e.target.reset();
-      showAlert('book-msg', 'Data kendaraan & spidometer peminjam tersimpan.', false);
+      showAlert('book-only-msg', 'Booking kendaraan berhasil dikirim.', false);
       await loadVehicleBookings();
+    }
+
+    async function loadVehicleHandovers() {
+      const tbody = document.getElementById('tbody-vehicle-handovers');
+      if (!tbody) return;
+      const { data, error } = await supabaseClient
+        .from('vehicle_handovers')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        cacheVehicleHandovers = (cacheBookings || []).filter((r) => r.odometer_km !== null && r.odometer_km !== undefined);
+      } else {
+        cacheVehicleHandovers = data || [];
+      }
+
+      if (!cacheVehicleHandovers.length) {
+        tbody.innerHTML = '<tr><td colspan="3">Belum ada riwayat pengambilan / pengembalian.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = cacheVehicleHandovers.slice(0, 30).map((r) => `
+        <tr>
+          <td><strong>${escapeHtml(r.vehicle_name || '-')}</strong><br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.requester_name || r.officer_name || '-')}</span></td>
+          <td>${escapeHtml(r.handover_type || 'Pengembalian')}<br><span style="color:var(--muted);font-size:12px;">${escapeHtml(r.booking_date || '')} ${escapeHtml(r.return_time || '')}</span></td>
+          <td><strong>${Number(r.odometer_km || 0).toLocaleString('id-ID')} km</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    async function submitVehicleHandover(e) {
+      e.preventDefault();
+      hideAlert('book-msg');
+      const unitName = document.getElementById('book-unit').value.trim();
+      const handoverType = document.getElementById('handover-type').value;
+      const bookingDate = document.getElementById('book-date').value;
+      const returnTime = document.getElementById('book-time').value;
+      const odoKm = Number(document.getElementById('book-odo').value || 0);
+      const destination = document.getElementById('book-dest').value.trim();
+      const officer = getOfficerDisplayName();
+
+      const { error } = await supabaseClient.from('vehicle_handovers').insert({
+        vehicle_name: unitName,
+        handover_type: handoverType,
+        booking_date: bookingDate,
+        return_time: returnTime,
+        odometer_km: odoKm,
+        notes: destination,
+        officer_name: officer,
+      });
+
+      if (error) {
+        // Fallback ke vehicle_bookings bila tabel vehicle_handovers belum dibuat
+        const { error: fbErr } = await supabaseClient.from('vehicle_bookings').insert({
+          requester_name: officer,
+          department: currentProfile?.department || '-',
+          vehicle_name: unitName,
+          booking_date: bookingDate,
+          return_time: returnTime,
+          odometer_km: odoKm,
+          destination: `[${handoverType}] ${destination}`,
+          status: 'approved',
+        });
+        if (fbErr) {
+          showAlert('book-msg', 'Gagal menyimpan serah terima: ' + error.message);
+          return;
+        }
+      }
+      e.target.reset();
+      showAlert('book-msg', `${handoverType} & spidometer ${odoKm.toLocaleString('id-ID')} km tersimpan.`, false);
+      await loadVehicleBookings();
+    }
+
+    async function loadVehicleServices() {
+      const tbody = document.getElementById('tbody-vehicle-services');
+      if (!tbody) return;
+      const { data, error } = await supabaseClient
+        .from('vehicle_service_logs')
+        .select('*')
+        .order('service_date', { ascending: false });
+
+      if (error) {
+        cacheVehicleServices = [];
+        tbody.innerHTML = '<tr><td colspan="3">Belum ada riwayat servis (buat tabel <code>vehicle_service_logs</code> di Supabase untuk menyimpan).</td></tr>';
+        return;
+      }
+
+      cacheVehicleServices = data || [];
+      if (!cacheVehicleServices.length) {
+        tbody.innerHTML = '<tr><td colspan="3">Belum ada jadwal/riwayat servis tercatat.</td></tr>';
+        return;
+      }
+
+      const latestRows = [...(cacheVehicleHandovers || []), ...(cacheBookings || [])]
+        .filter((r) => r.odometer_km !== undefined && r.odometer_km !== null)
+        .sort((a, b) => parseBookingTimestamp(b) - parseBookingTimestamp(a));
+      const latestKm = latestRows.length ? Number(latestRows[0].odometer_km || 0) : 0;
+
+      tbody.innerHTML = cacheVehicleServices.map((s) => {
+        const targetKm = Number(s.next_service_km || 0);
+        const sisa = targetKm - latestKm;
+        let badge = 'badge-approved';
+        let label = targetKm ? `Sisa ${sisa.toLocaleString('id-ID')} km` : 'Tercatat';
+        if (targetKm && sisa <= 0) {
+          badge = 'badge-backdate';
+          label = `Lewat ${Math.abs(sisa).toLocaleString('id-ID')} km`;
+        } else if (targetKm && sisa <= 1000) {
+          badge = 'badge-pending';
+          label = `Dekat (${sisa.toLocaleString('id-ID')} km)`;
+        }
+        return `
+          <tr>
+            <td><strong>${escapeHtml(s.vehicle_name || '-')}</strong><br><span style="color:var(--muted);font-size:12px;">${escapeHtml(s.service_date || '-')} • ${escapeHtml(s.notes || '')}</span></td>
+            <td>KM ${Number(s.service_km || 0).toLocaleString('id-ID')} → <strong>${targetKm.toLocaleString('id-ID')} km</strong></td>
+            <td><span class="badge ${badge}">${escapeHtml(label)}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function submitVehicleServiceLog(e) {
+      e.preventDefault();
+      hideAlert('srv-msg');
+      const unitName = document.getElementById('srv-unit').value.trim();
+      const serviceDate = document.getElementById('srv-date').value;
+      const serviceKm = Number(document.getElementById('srv-km-now').value || 0);
+      const intervalKm = Number(document.getElementById('srv-interval').value || 5000);
+      let nextKm = Number(document.getElementById('srv-km-next').value || 0);
+      if (!nextKm) nextKm = serviceKm + intervalKm;
+      const notes = document.getElementById('srv-notes').value.trim();
+
+      const { error } = await supabaseClient.from('vehicle_service_logs').insert({
+        vehicle_name: unitName,
+        service_date: serviceDate,
+        service_km: serviceKm,
+        interval_km: intervalKm,
+        next_service_km: nextKm,
+        notes,
+        officer_name: getOfficerDisplayName(),
+      });
+
+      if (error) {
+        showAlert('srv-msg', 'Gagal menyimpan servis: ' + error.message);
+        return;
+      }
+      e.target.reset();
+      showAlert('srv-msg', `Jadwal servis berikutnya di ${nextKm.toLocaleString('id-ID')} km tersimpan.`, false);
+      await loadVehicleServices();
+    }
+
+    async function loadVehicleIssues() {
+      const tbody = document.getElementById('tbody-vehicle-issues');
+      if (!tbody) return;
+      const { data, error } = await supabaseClient
+        .from('vehicle_issue_reports')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        cacheVehicleIssues = [];
+        tbody.innerHTML = '<tr><td colspan="3">Belum ada laporan kerusakan/alat standar (buat tabel <code>vehicle_issue_reports</code> di Supabase).</td></tr>';
+        return;
+      }
+
+      cacheVehicleIssues = data || [];
+      if (!cacheVehicleIssues.length) {
+        tbody.innerHTML = '<tr><td colspan="3">Belum ada laporan kerusakan atau ketidaklengkapan alat standar.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = cacheVehicleIssues.map((r) => `
+        <tr>
+          <td><strong>${escapeHtml(r.vehicle_name || '-')}</strong><br><span class="badge badge-pending">${escapeHtml(r.issue_type || '-')}</span></td>
+          <td>${escapeHtml(r.detail || '-')}<br><span style="color:var(--muted);font-size:12px;">Alat kurang: ${escapeHtml(r.missing_tools || 'Lengkap')}</span></td>
+          <td>${escapeHtml(r.reporter_name || '-')}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function submitVehicleIssueReport(e) {
+      e.preventDefault();
+      hideAlert('iss-msg');
+      const unitName = document.getElementById('iss-unit').value.trim();
+      const issueType = document.getElementById('iss-type').value;
+      const detail = document.getElementById('iss-detail').value.trim();
+      const missing = Array.from(document.querySelectorAll('.std-tool-chk'))
+        .filter((chk) => !chk.checked)
+        .map((chk) => chk.value);
+
+      const { error } = await supabaseClient.from('vehicle_issue_reports').insert({
+        vehicle_name: unitName,
+        issue_type: issueType,
+        missing_tools: missing.length ? missing.join(', ') : 'Lengkap',
+        detail,
+        reporter_name: getOfficerDisplayName(),
+      });
+
+      if (error) {
+        showAlert('iss-msg', 'Gagal mengirim laporan: ' + error.message);
+        return;
+      }
+      e.target.reset();
+      document.querySelectorAll('.std-tool-chk').forEach((chk) => { chk.checked = true; });
+      showAlert('iss-msg', 'Laporan kerusakan & alat standar terkirim.', false);
+      await loadVehicleIssues();
     }
 
     async function approveBooking(id) {
