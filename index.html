@@ -9,20 +9,21 @@
   <style>
     .hidden { display: none !important; }
     body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .nav-item.active { background-color: #b91c1c; color: #ffffff; }
+    .subtab-btn.active { border-bottom: 2px solid #b91c1c; color: #b91c1c; font-weight: 600; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
 
   <!-- ==================== VIEW LOGIN & PENGAJUAN AKUN ==================== -->
-  <div id="auth-view" class="min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8">
+  <div id="auth-view" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-100 to-slate-200">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8">
       <div class="text-center mb-6">
-        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-red-700 text-white font-bold text-xl mb-3">GA</div>
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-red-700 text-white font-bold text-2xl mb-3 shadow-sm">GA</div>
         <h1 class="text-xl font-bold text-slate-900">GA Management System</h1>
-        <p class="text-sm text-slate-500">Mapan Group • Portal Operasional</p>
+        <p class="text-sm text-slate-500">Mapan Group • Portal Operasional Terpadu</p>
       </div>
 
-      <!-- Tab Login / Daftar -->
       <div class="flex rounded-lg bg-slate-100 p-1 mb-5">
         <button id="tab-login-btn" type="button" onclick="switchAuthTab('login')" class="flex-1 py-2 text-sm font-semibold rounded-md bg-white text-slate-900 shadow-sm">Masuk</button>
         <button id="tab-req-btn" type="button" onclick="switchAuthTab('request')" class="flex-1 py-2 text-sm font-semibold rounded-md text-slate-600">Ajukan Akun</button>
@@ -34,7 +35,7 @@
       <form id="login-form" class="space-y-4">
         <div>
           <label for="login-nik" class="block text-sm font-medium text-slate-700 mb-1">ID Karyawan (NIK)</label>
-          <input id="login-nik" type="text" placeholder="Contoh: 13454" required
+          <input id="login-nik" type="text" placeholder="Contoh: 12252" required
             class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600" />
         </div>
         <div>
@@ -44,7 +45,7 @@
         </div>
         <button id="login-submit-btn" type="submit"
           class="w-full py-2.5 px-4 rounded-lg bg-red-700 hover:bg-red-800 text-white font-semibold transition">
-          Masuk ke Portal
+          Masuk ke Sistem
         </button>
       </form>
 
@@ -77,7 +78,7 @@
   <div id="force-pwd-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-6">
       <h2 class="text-lg font-bold text-slate-900 mb-1">Wajib Ganti Password</h2>
-      <p class="text-sm text-slate-500 mb-4">Untuk keamanan akun baru, silakan buat password pribadi minimal 6 karakter.</p>
+      <p class="text-sm text-slate-500 mb-4">Demi keamanan akun baru, silakan buat password pribadi minimal 6 karakter.</p>
       <div id="force-pwd-alert" class="hidden mb-3 p-3 rounded-lg text-sm"></div>
       <form id="force-pwd-form" class="space-y-3">
         <div>
@@ -97,149 +98,477 @@
     </div>
   </div>
 
-  <!-- ==================== VIEW APP UTAMA ==================== -->
-  <div id="app-view" class="hidden min-h-screen flex flex-col">
-    <!-- Header -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-      <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-red-700 text-white font-bold flex items-center justify-center">GA</div>
-          <div>
-            <div class="font-bold text-slate-900 leading-tight">GA Management System</div>
-            <div id="user-badge" class="text-xs text-slate-500">Memuat profil...</div>
-          </div>
+  <!-- ==================== VIEW APP UTAMA (SIDEBAR LAYOUT) ==================== -->
+  <div id="app-view" class="hidden min-h-screen flex bg-slate-50">
+
+    <!-- Sidebar Desktop -->
+    <aside class="hidden md:flex md:flex-col w-64 bg-white border-r border-slate-200 sticky top-0 h-screen shrink-0">
+      <div class="p-4 border-b border-slate-200 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-red-700 text-white font-bold flex items-center justify-center shrink-0">GA</div>
+        <div class="min-w-0">
+          <div class="font-bold text-slate-900 truncate">GA Management</div>
+          <div class="text-xs text-slate-500 truncate">Mapan Group</div>
         </div>
-        <button type="button" onclick="logout()" class="px-3 py-1.5 text-sm font-medium rounded-lg border border-slate-300 hover:bg-slate-100">
+      </div>
+
+      <nav class="flex-1 p-3 space-y-1 overflow-y-auto text-sm">
+        <button data-nav="dashboard" onclick="switchModule('dashboard')" class="nav-item active w-full text-left px-3.5 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">Dashboard</button>
+        <button data-nav="kendaraan" onclick="switchModule('kendaraan')" class="nav-item w-full text-left px-3.5 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100 flex items-center justify-between">
+          <span>Kendaraan</span>
+          <span id="badge-bk-pending" class="hidden px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800 font-semibold">0</span>
+        </button>
+        <button data-nav="inventaris" onclick="switchModule('inventaris')" class="nav-item w-full text-left px-3.5 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">Inventaris (ATK & Seragam)</button>
+        <button data-nav="aset" onclick="switchModule('aset')" class="nav-item admin-only w-full text-left px-3.5 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">Aset & Stock Opname</button>
+        <button data-nav="garansi" onclick="switchModule('garansi')" class="nav-item admin-only w-full text-left px-3.5 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">Garansi</button>
+        <button data-nav="perencanaan" onclick="switchModule('perencanaan')" class="nav-item admin-only w-full text-left px-3.5 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">Perencanaan & Tagihan</button>
+        <button data-nav="kinerja" onclick="switchModule('kinerja')" class="nav-item admin-only w-full text-left px-3.5 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100">Laporan Kinerja</button>
+        <button data-nav="approval" onclick="switchModule('approval')" class="nav-item admin-only w-full text-left px-3.5 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-slate-100 flex items-center justify-between">
+          <span>Persetujuan Akun</span>
+          <span id="badge-acc-pending" class="hidden px-2 py-0.5 text-xs rounded-full bg-red-100 text-red-700 font-semibold">0</span>
+        </button>
+      </nav>
+
+      <div class="p-3 border-t border-slate-200">
+        <div id="user-badge-side" class="text-xs text-slate-600 mb-2 truncate px-1">Memuat profil...</div>
+        <button type="button" onclick="logout()" class="w-full py-2 text-sm font-medium rounded-lg border border-slate-300 hover:bg-slate-100">
           Keluar
         </button>
       </div>
-      <!-- Navigasi Modul -->
-      <nav class="max-w-7xl mx-auto px-4 flex gap-2 overflow-x-auto pb-2">
-        <button data-nav="kendaraan" onclick="switchModule('kendaraan')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-red-700 text-white whitespace-nowrap">Kendaraan</button>
-        <button data-nav="inventaris" onclick="switchModule('inventaris')" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap">Inventaris</button>
-        <button id="nav-approval-btn" data-nav="approval" onclick="switchModule('approval')" class="hidden nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap">Persetujuan Akun</button>
-      </nav>
-    </header>
+    </aside>
 
-    <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1">
+    <!-- Konten Utama -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Topbar Mobile & Status -->
+      <header class="bg-white border-b border-slate-200 sticky top-0 z-30 px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-slate-300 text-slate-700">☰</button>
+          <div class="min-w-0">
+            <h1 id="page-title" class="text-lg font-bold text-slate-900 truncate">Dashboard GA</h1>
+            <p id="user-badge-top" class="text-xs text-slate-500 truncate"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="sb-status-pill" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Terhubung</span>
+          <button type="button" onclick="logout()" class="md:hidden px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300">Keluar</button>
+        </div>
+      </header>
 
-      <!-- ==================== MODUL KENDARAAN ==================== -->
-      <section id="mod-kendaraan" class="space-y-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 p-3 space-y-1 text-sm">
+        <button data-nav="dashboard" onclick="switchModule('dashboard');toggleMobileMenu()" class="nav-item active w-full text-left px-3 py-2 rounded-lg">Dashboard</button>
+        <button data-nav="kendaraan" onclick="switchModule('kendaraan');toggleMobileMenu()" class="nav-item w-full text-left px-3 py-2 rounded-lg">Kendaraan</button>
+        <button data-nav="inventaris" onclick="switchModule('inventaris');toggleMobileMenu()" class="nav-item w-full text-left px-3 py-2 rounded-lg">Inventaris</button>
+        <button data-nav="aset" onclick="switchModule('aset');toggleMobileMenu()" class="nav-item admin-only w-full text-left px-3 py-2 rounded-lg">Aset & Stock Opname</button>
+        <button data-nav="garansi" onclick="switchModule('garansi');toggleMobileMenu()" class="nav-item admin-only w-full text-left px-3 py-2 rounded-lg">Garansi</button>
+        <button data-nav="perencanaan" onclick="switchModule('perencanaan');toggleMobileMenu()" class="nav-item admin-only w-full text-left px-3 py-2 rounded-lg">Perencanaan & Tagihan</button>
+        <button data-nav="kinerja" onclick="switchModule('kinerja');toggleMobileMenu()" class="nav-item admin-only w-full text-left px-3 py-2 rounded-lg">Laporan Kinerja</button>
+        <button data-nav="approval" onclick="switchModule('approval');toggleMobileMenu()" class="nav-item admin-only w-full text-left px-3 py-2 rounded-lg">Persetujuan Akun</button>
+      </div>
 
-          <!-- Form Booking Kendaraan (4 Field Waktu + Anti-Bentrok) -->
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
-            <h2 class="text-lg font-bold text-slate-900 mb-4">Form Booking Kendaraan</h2>
-            <div id="bk-alert" class="hidden mb-4 p-3 rounded-lg text-sm"></div>
+      <main class="p-4 sm:p-6 max-w-7xl w-full mx-auto flex-1 space-y-6">
 
-            <form id="booking-form" class="space-y-4">
-              <div>
-                <label for="bk-unit" class="block text-sm font-medium text-slate-700 mb-1">Unit Kendaraan</label>
-                <input id="bk-unit" type="text" list="vehicle-options" placeholder="Contoh: Gran Max Box • L 8821 MP" required
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600" />
-                <datalist id="vehicle-options"></datalist>
-              </div>
-
-              <!-- 4 Field Waktu -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="bk-tgl-pakai" class="block text-sm font-medium text-slate-700 mb-1">Tanggal Pakai</label>
-                  <input id="bk-tgl-pakai" type="date" required
-                    class="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600" />
-                </div>
-                <div>
-                  <label for="bk-jam-pakai" class="block text-sm font-medium text-slate-700 mb-1">Jam Pakai</label>
-                  <input id="bk-jam-pakai" type="time" value="08:00" required
-                    class="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600" />
-                </div>
-                <div>
-                  <label for="bk-tgl-kembali" class="block text-sm font-medium text-slate-700 mb-1">Tanggal Kembali</label>
-                  <input id="bk-tgl-kembali" type="date" required
-                    class="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600" />
-                </div>
-                <div>
-                  <label for="bk-jam-kembali" class="block text-sm font-medium text-slate-700 mb-1">Jam Rencana Kembali</label>
-                  <input id="bk-jam-kembali" type="time" value="16:00" required
-                    class="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600" />
-                </div>
-              </div>
-
-              <div>
-                <label for="bk-tujuan" class="block text-sm font-medium text-slate-700 mb-1">Tujuan & Keperluan</label>
-                <input id="bk-tujuan" type="text" placeholder="Contoh: Kunjungan Outlet Kediri" required
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600" />
-              </div>
-
-              <button id="bk-submit-btn" type="submit"
-                class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-red-700 hover:bg-red-800 text-white font-semibold transition">
-                Kirim Booking Kendaraan
-              </button>
-            </form>
+        <!-- ==================== 1. DASHBOARD ==================== -->
+        <section id="mod-dashboard" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <div class="text-xs font-medium text-slate-500">Booking Menunggu ACC</div>
+              <div id="kpi-bk-pending" class="text-2xl font-bold text-amber-600 mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <div class="text-xs font-medium text-slate-500">Total Unit Kendaraan</div>
+              <div id="kpi-veh-total" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <div class="text-xs font-medium text-slate-500">Stok Menipis / Habis</div>
+              <div id="kpi-inv-low" class="text-2xl font-bold text-red-600 mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <div class="text-xs font-medium text-slate-500">Pengajuan Akun Pending</div>
+              <div id="kpi-acc-pending" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+            </div>
           </div>
 
-          <!-- Daftar Jadwal & Riwayat Booking -->
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <h2 class="text-lg font-bold text-slate-900">Daftar Booking Kendaraan</h2>
-              <button type="button" onclick="loadBookings()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 hover:bg-slate-50">Refresh</button>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="font-bold text-slate-900">Reminder Prioritas (KIR / STNK / Servis)</h2>
+                <button onclick="switchModule('kendaraan')" class="text-xs font-semibold text-red-700 hover:underline">Lihat Kendaraan</button>
+              </div>
+              <div id="dash-reminders" class="space-y-2 text-sm text-slate-600">
+                <p class="text-slate-400">Memuat jadwal kendaraan...</p>
+              </div>
             </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="font-bold text-slate-900">Notifikasi Booking Kendaraan Terbaru</h2>
+                <button onclick="switchModule('kendaraan')" class="text-xs font-semibold text-red-700 hover:underline">Kelola</button>
+              </div>
+              <div id="dash-bookings" class="space-y-2 text-sm text-slate-600">
+                <p class="text-slate-400">Memuat pengajuan booking...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. MODUL KENDARAAN (4 SUB-TAB) ==================== -->
+        <section id="mod-kendaraan" class="hidden space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 px-4 pt-3 flex gap-4 overflow-x-auto text-sm">
+            <button data-vtab="booking" onclick="switchVehicleTab('booking')" class="subtab-btn active pb-3 whitespace-nowrap">Form & Jadwal Booking</button>
+            <button data-vtab="handover" onclick="switchVehicleTab('handover')" class="subtab-btn pb-3 text-slate-600 whitespace-nowrap">Pengambilan & Pengembalian</button>
+            <button data-vtab="service" onclick="switchVehicleTab('service')" class="subtab-btn pb-3 text-slate-600 whitespace-nowrap">Riwayat & Jadwal Servis KM</button>
+            <button data-vtab="damage" onclick="switchVehicleTab('damage')" class="subtab-btn pb-3 text-slate-600 whitespace-nowrap">Kerusakan & Alat Standar</button>
+          </div>
+
+          <!-- Sub-tab 1: Form & Jadwal Booking -->
+          <div id="vtab-booking" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+              <h2 class="text-lg font-bold text-slate-900 mb-4">Form Booking Kendaraan</h2>
+              <div id="bk-alert" class="hidden mb-4 p-3 rounded-lg text-sm"></div>
+              <form id="booking-form" class="space-y-4">
+                <div>
+                  <label for="bk-unit" class="block text-sm font-medium text-slate-700 mb-1">Unit Kendaraan</label>
+                  <input id="bk-unit" type="text" list="vehicle-options" placeholder="Contoh: Gran Max Box • L 8821 MP" required
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600" />
+                  <datalist id="vehicle-options"></datalist>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="bk-tgl-pakai" class="block text-sm font-medium text-slate-700 mb-1">Tanggal Pakai</label>
+                    <input id="bk-tgl-pakai" type="date" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600" />
+                  </div>
+                  <div>
+                    <label for="bk-jam-pakai" class="block text-sm font-medium text-slate-700 mb-1">Jam Pakai</label>
+                    <input id="bk-jam-pakai" type="time" value="08:00" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600" />
+                  </div>
+                  <div>
+                    <label for="bk-tgl-kembali" class="block text-sm font-medium text-slate-700 mb-1">Tanggal Kembali</label>
+                    <input id="bk-tgl-kembali" type="date" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600" />
+                  </div>
+                  <div>
+                    <label for="bk-jam-kembali" class="block text-sm font-medium text-slate-700 mb-1">Jam Rencana Kembali</label>
+                    <input id="bk-jam-kembali" type="time" value="16:00" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600" />
+                  </div>
+                </div>
+                <div>
+                  <label for="bk-tujuan" class="block text-sm font-medium text-slate-700 mb-1">Tujuan & Keperluan</label>
+                  <input id="bk-tujuan" type="text" placeholder="Contoh: Kunjungan Outlet Kediri" required
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-600" />
+                </div>
+                <button id="bk-submit-btn" type="submit"
+                  class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-red-700 hover:bg-red-800 text-white font-semibold transition">
+                  Kirim Booking Kendaraan
+                </button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <h2 class="text-lg font-bold text-slate-900">Daftar Booking Kendaraan</h2>
+                <button type="button" onclick="loadBookings()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 hover:bg-slate-50">Refresh</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                    <tr>
+                      <th class="py-2.5 px-3 font-semibold">Unit</th>
+                      <th class="py-2.5 px-3 font-semibold">Periode & Jam</th>
+                      <th class="py-2.5 px-3 font-semibold">Peminjam</th>
+                      <th class="py-2.5 px-3 font-semibold">Tujuan</th>
+                      <th class="py-2.5 px-3 font-semibold">Status</th>
+                      <th class="th-bk-action hidden py-2.5 px-3 font-semibold">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bookings-tbody" class="divide-y divide-slate-100">
+                    <tr><td colspan="6" class="py-6 text-center text-slate-400">Memuat data booking...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-tab 2: Pengambilan & Pengembalian -->
+          <div id="vtab-handover" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+              <h2 class="text-lg font-bold text-slate-900 mb-4">Laporan Ambil / Kembali Unit</h2>
+              <div id="vl-alert" class="hidden mb-4 p-3 rounded-lg text-sm"></div>
+              <form id="vehicle-log-form" class="space-y-3">
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">Unit Kendaraan</label>
+                  <input id="vl-plat" type="text" list="vehicle-options" required class="w-full px-3.5 py-2 rounded-lg border border-slate-300" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Jenis Laporan</label>
+                    <select id="vl-jenis" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+                      <option value="Pengambilan">Pengambilan</option>
+                      <option value="Pengembalian">Pengembalian</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Spidometer (KM)</label>
+                    <input id="vl-km" type="number" min="0" required class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">Indikator Bensin</label>
+                  <select id="vl-bensin" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+                    <option value="Full">Full</option>
+                    <option value="3/4">3/4</option>
+                    <option value="1/2">1/2</option>
+                    <option value="1/4">1/4</option>
+                    <option value="Menipis">Menipis</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">Kelengkapan Alat Standar</label>
+                  <div class="grid grid-cols-2 gap-2 text-sm">
+                    <label class="flex items-center gap-2"><input id="vl-p3k" type="checkbox" checked /> P3K Lengkap</label>
+                    <label class="flex items-center gap-2"><input id="vl-dongkrak" type="checkbox" checked /> Dongkrak</label>
+                    <label class="flex items-center gap-2"><input id="vl-apar" type="checkbox" checked /> APAR</label>
+                    <label class="flex items-center gap-2"><input id="vl-ban" type="checkbox" checked /> Ban Serep</label>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-1">Catatan Kondisi</label>
+                  <textarea id="vl-catatan" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300" placeholder="Catat jika ada lecet, lampu mati, dsb."></textarea>
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-lg bg-red-700 hover:bg-red-800 text-white font-semibold">Simpan Laporan</button>
+              </form>
+            </div>
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+              <h2 class="text-lg font-bold text-slate-900 mb-4">Riwayat Ambil & Kembali</h2>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-slate-50 text-slate-600 border-b">
+                    <tr>
+                      <th class="py-2 px-3">Unit</th>
+                      <th class="py-2 px-3">Jenis</th>
+                      <th class="py-2 px-3">KM</th>
+                      <th class="py-2 px-3">Bensin</th>
+                      <th class="py-2 px-3">Pelapor</th>
+                    </tr>
+                  </thead>
+                  <tbody id="vlogs-tbody" class="divide-y divide-slate-100">
+                    <tr><td colspan="5" class="py-4 text-center text-slate-400">Memuat riwayat...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-tab 3: Riwayat & Jadwal Servis KM -->
+          <div id="vtab-service" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <h2 class="text-lg font-bold text-slate-900 mb-4">Master Unit, KIR, STNK & Jadwal Servis</h2>
             <div class="overflow-x-auto">
               <table class="w-full text-sm text-left">
-                <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <thead class="bg-slate-50 text-slate-600 border-b">
                   <tr>
-                    <th class="py-2.5 px-3 font-semibold">Unit</th>
-                    <th class="py-2.5 px-3 font-semibold">Periode & Jam</th>
-                    <th class="py-2.5 px-3 font-semibold">Peminjam</th>
-                    <th class="py-2.5 px-3 font-semibold">Tujuan</th>
-                    <th class="py-2.5 px-3 font-semibold">Status</th>
-                    <th id="th-bk-action" class="hidden py-2.5 px-3 font-semibold">Aksi</th>
+                    <th class="py-2.5 px-3">Plat Nomor</th>
+                    <th class="py-2.5 px-3">Nama Unit</th>
+                    <th class="py-2.5 px-3">KM Terkini</th>
+                    <th class="py-2.5 px-3">Jatuh Tempo KIR</th>
+                    <th class="py-2.5 px-3">Jatuh Tempo STNK</th>
+                    <th class="py-2.5 px-3">Servis Berikutnya</th>
+                    <th class="py-2.5 px-3">Status</th>
                   </tr>
                 </thead>
-                <tbody id="bookings-tbody" class="divide-y divide-slate-100">
-                  <tr><td colspan="6" class="py-6 text-center text-slate-400">Memuat data booking...</td></tr>
+                <tbody id="vehicles-tbody" class="divide-y divide-slate-100">
+                  <tr><td colspan="7" class="py-4 text-center text-slate-400">Memuat data unit...</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
-        </div>
-      </section>
-
-      <!-- ==================== MODUL INVENTARIS (PLACEHOLDER REVISI BERIKUTNYA) ==================== -->
-      <section id="mod-inventaris" class="hidden">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-          <h2 class="text-lg font-bold text-slate-900 mb-2">Inventaris (ATK & Seragam Outlet)</h2>
-          <p class="text-sm text-slate-500">Modul ini disiapkan untuk tahap revisi berikutnya setelah modul Kendaraan selesai diuji.</p>
-        </div>
-      </section>
-
-      <!-- ==================== MODUL PERSETUJUAN AKUN (ADMIN) ==================== -->
-      <section id="mod-approval" class="hidden">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <h2 class="text-lg font-bold text-slate-900">Persetujuan Akun Karyawan</h2>
-            <button type="button" onclick="loadAccountRequests()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 hover:bg-slate-50">Refresh</button>
+          <!-- Sub-tab 4: Kerusakan & Alat Standar -->
+          <div id="vtab-damage" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <h2 class="text-lg font-bold text-slate-900 mb-4">Checklist Alat Standar & Laporan Kerusakan</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-slate-600 border-b">
+                  <tr>
+                    <th class="py-2.5 px-3">Unit</th>
+                    <th class="py-2.5 px-3">P3K</th>
+                    <th class="py-2.5 px-3">Dongkrak</th>
+                    <th class="py-2.5 px-3">APAR</th>
+                    <th class="py-2.5 px-3">Ban Serep</th>
+                    <th class="py-2.5 px-3">Catatan</th>
+                  </tr>
+                </thead>
+                <tbody id="vdamage-tbody" class="divide-y divide-slate-100">
+                  <tr><td colspan="6" class="py-4 text-center text-slate-400">Memuat checklist...</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
-                <tr>
-                  <th class="py-2.5 px-3 font-semibold">NIK</th>
-                  <th class="py-2.5 px-3 font-semibold">Nama Lengkap</th>
-                  <th class="py-2.5 px-3 font-semibold">Departemen</th>
-                  <th class="py-2.5 px-3 font-semibold">Status</th>
-                  <th class="py-2.5 px-3 font-semibold">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="approval-tbody" class="divide-y divide-slate-100">
-                <tr><td colspan="5" class="py-6 text-center text-slate-400">Memuat pengajuan akun...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+        </section>
 
-    </main>
+        <!-- ==================== 3. MODUL INVENTARIS ==================== -->
+        <section id="mod-inventaris" class="hidden space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">Inventory Management (ATK, Seragam & Non-Aset)</h2>
+                <p class="text-sm text-slate-500">Pengelolaan persediaan dan pengajuan barang outlet.</p>
+              </div>
+              <button onclick="loadInventory()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 hover:bg-slate-50">Refresh</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-slate-600 border-b">
+                  <tr>
+                    <th class="py-2.5 px-3">Kode</th>
+                    <th class="py-2.5 px-3">Kategori</th>
+                    <th class="py-2.5 px-3">Nama Barang</th>
+                    <th class="py-2.5 px-3">Varian/Ukuran</th>
+                    <th class="py-2.5 px-3">Stok</th>
+                    <th class="py-2.5 px-3">Satuan</th>
+                  </tr>
+                </thead>
+                <tbody id="inv-tbody" class="divide-y divide-slate-100">
+                  <tr><td colspan="6" class="py-6 text-center text-slate-400">Memuat inventaris...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. MODUL ASET & STOCK OPNAME ==================== -->
+        <section id="mod-aset" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+              <h2 class="text-lg font-bold text-slate-900 mb-3">Scan / Input Stock Opname</h2>
+              <div id="so-alert" class="hidden mb-3 p-3 rounded-lg text-sm"></div>
+              <form id="so-form" class="space-y-3">
+                <input id="so-kode" type="text" placeholder="Kode QR / Aset" required class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+                <select id="so-kondisi" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+                  <option value="Baik">Baik</option>
+                  <option value="Rusak Ringan">Rusak Ringan</option>
+                  <option value="Rusak Berat">Rusak Berat</option>
+                  <option value="Hilang">Hilang</option>
+                </select>
+                <div class="space-y-2">
+                  <button type="button" onclick="openCamera()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white">Jepret Foto Kamera Langsung</button>
+                  <video id="so-video" class="hidden w-full rounded-lg border" autoplay playsinline></video>
+                  <canvas id="so-canvas" class="hidden"></canvas>
+                  <button id="so-snap-btn" type="button" onclick="capturePhoto()" class="hidden px-3 py-1.5 text-xs font-semibold rounded-lg bg-red-700 text-white">Ambil Gambar</button>
+                  <img id="so-preview" class="hidden w-full max-h-40 object-cover rounded-lg border" />
+                </div>
+                <textarea id="so-notes" rows="2" placeholder="Catatan opname" class="w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
+                <button type="submit" class="px-5 py-2.5 rounded-lg bg-red-700 hover:bg-red-800 text-white font-semibold">Simpan Hasil SO</button>
+              </form>
+            </div>
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+              <h2 class="text-lg font-bold text-slate-900 mb-4">Daftar Aset</h2>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-slate-50 text-slate-600 border-b">
+                    <tr>
+                      <th class="py-2 px-3">Kode</th>
+                      <th class="py-2 px-3">Nama Aset</th>
+                      <th class="py-2 px-3">Lokasi</th>
+                      <th class="py-2 px-3">Kondisi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="assets-tbody" class="divide-y divide-slate-100">
+                    <tr><td colspan="4" class="py-4 text-center text-slate-400">Memuat aset...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. MODUL GARANSI ==================== -->
+        <section id="mod-garansi" class="hidden">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-4">Pemantauan Garansi Aset</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-slate-600 border-b">
+                  <tr>
+                    <th class="py-2.5 px-3">Item / Aset</th>
+                    <th class="py-2.5 px-3">Vendor</th>
+                    <th class="py-2.5 px-3">Berakhir</th>
+                    <th class="py-2.5 px-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="warranty-tbody" class="divide-y divide-slate-100">
+                  <tr><td colspan="4" class="py-4 text-center text-slate-400">Memuat garansi...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. MODUL PERENCANAAN & TAGIHAN ==================== -->
+        <section id="mod-perencanaan" class="hidden">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-4">Perencanaan Kerja & Tagihan Rutin</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-slate-600 border-b">
+                  <tr>
+                    <th class="py-2.5 px-3">Periode</th>
+                    <th class="py-2.5 px-3">Judul / Program</th>
+                    <th class="py-2.5 px-3">Kategori</th>
+                    <th class="py-2.5 px-3">PIC</th>
+                    <th class="py-2.5 px-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="plans-tbody" class="divide-y divide-slate-100">
+                  <tr><td colspan="5" class="py-4 text-center text-slate-400">Memuat rencana kerja...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 7. MODUL LAPORAN KINERJA ==================== -->
+        <section id="mod-kinerja" class="hidden">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="text-sm text-slate-500">Total Booking Kendaraan</div>
+              <div id="perf-bk" class="text-3xl font-bold text-slate-900 mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="text-sm text-slate-500">Hasil Scan Stock Opname</div>
+              <div id="perf-so" class="text-3xl font-bold text-slate-900 mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="text-sm text-slate-500">Rencana & Tagihan Tercatat</div>
+              <div id="perf-wp" class="text-3xl font-bold text-slate-900 mt-1">0</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 8. MODUL PERSETUJUAN AKUN ==================== -->
+        <section id="mod-approval" class="hidden">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h2 class="text-lg font-bold text-slate-900">Persetujuan Akun Karyawan</h2>
+              <button type="button" onclick="loadAccountRequests()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 hover:bg-slate-50">Refresh</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <tr>
+                    <th class="py-2.5 px-3 font-semibold">NIK</th>
+                    <th class="py-2.5 px-3 font-semibold">Nama Lengkap</th>
+                    <th class="py-2.5 px-3 font-semibold">Departemen</th>
+                    <th class="py-2.5 px-3 font-semibold">Status</th>
+                    <th class="py-2.5 px-3 font-semibold">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="approval-tbody" class="divide-y divide-slate-100">
+                  <tr><td colspan="5" class="py-6 text-center text-slate-400">Memuat pengajuan akun...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
   </div>
 
   <script>
@@ -252,30 +581,47 @@
 
     let currentUser = null;
     let currentProfile = null;
+    let cameraStream = null;
+    let soPhotoDataUrl = null;
 
-    // Helper UI Alert
+    const moduleTitles = {
+      dashboard: 'Dashboard GA',
+      kendaraan: 'Manajemen Kendaraan',
+      inventaris: 'Inventaris (ATK & Seragam Outlet)',
+      aset: 'Aset & Stock Opname',
+      garansi: 'Pemantauan Garansi',
+      perencanaan: 'Perencanaan Kerja & Tagihan',
+      kinerja: 'Laporan Kinerja Tim GA',
+      approval: 'Persetujuan Akun'
+    };
+
     function showAlert(elId, msg, type = 'error') {
       const el = document.getElementById(elId);
       if (!el) return;
       el.textContent = msg;
       el.className = 'mb-4 p-3 rounded-lg text-sm ' + (
-        type === 'success'
-          ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-          : 'bg-red-50 text-red-700 border border-red-200'
+        type === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200'
       );
       el.classList.remove('hidden');
     }
-
-    function hideAlert(elId) {
-      document.getElementById(elId)?.classList.add('hidden');
-    }
-
+    function hideAlert(elId) { document.getElementById(elId)?.classList.add('hidden'); }
     function isAdmin() {
       const r = (currentProfile?.role || '').toLowerCase();
       return r === 'admin_ga' || r === 'super_admin';
     }
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+    function fmtDate(d) {
+      if (!d) return '-';
+      const [y, m, day] = String(d).slice(0, 10).split('-');
+      return (day && m && y) ? `${day}/${m}/${y}` : d;
+    }
+    function fmtTime(t) { return t ? String(t).slice(0, 5) : '-'; }
+    function extractPlat(val) {
+      const parts = val.split('•');
+      return (parts.length > 1 ? parts[parts.length - 1] : val).trim();
+    }
 
-    // ==================== AUTH TAB ====================
+    // ==================== AUTH ====================
     function switchAuthTab(tab) {
       hideAlert('auth-alert');
       const isLogin = tab === 'login';
@@ -289,64 +635,40 @@
         : 'flex-1 py-2 text-sm font-semibold rounded-md text-slate-600';
     }
 
-    // ==================== LOGIN ====================
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       hideAlert('auth-alert');
       const nik = document.getElementById('login-nik').value.trim().toLowerCase();
       const password = document.getElementById('login-password').value;
       const email = nik.includes('@') ? nik : `${nik}@ga-internal.local`;
-
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) {
-        showAlert('auth-alert', 'Login gagal: ' + error.message);
-        return;
-      }
+      if (error) { showAlert('auth-alert', 'Login gagal: ' + error.message); return; }
       await initSession(data.user);
     });
 
-    // ==================== PENGAJUAN AKUN ====================
     document.getElementById('request-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       hideAlert('auth-alert');
       const employee_nik = document.getElementById('req-nik').value.trim();
       const full_name = document.getElementById('req-name').value.trim();
       const department = document.getElementById('req-dept').value.trim();
-
-      const { error } = await sb.from('ga_account_requests').insert({
-        employee_nik,
-        full_name,
-        department,
-        status: 'pending'
-      });
-
-      if (error) {
-        showAlert('auth-alert', 'Gagal mengirim pengajuan: ' + error.message);
-        return;
-      }
+      const { error } = await sb.from('ga_account_requests').insert({ employee_nik, full_name, department, status: 'pending' });
+      if (error) { showAlert('auth-alert', 'Gagal mengirim pengajuan: ' + error.message); return; }
       document.getElementById('request-form').reset();
       showAlert('auth-alert', 'Pengajuan akun terkirim. Silakan tunggu persetujuan Admin GA.', 'success');
     });
 
-    // ==================== LOGOUT ====================
     async function logout() {
       await sb.auth.signOut();
-      currentUser = null;
-      currentProfile = null;
+      currentUser = null; currentProfile = null;
       document.getElementById('app-view').classList.add('hidden');
       document.getElementById('force-pwd-modal').classList.add('hidden');
       document.getElementById('auth-view').classList.remove('hidden');
     }
 
-    // ==================== INIT SESSION ====================
     async function initSession(user) {
       currentUser = user;
-      const { data: profile } = await sb
-        .from('ga_user_profiles')
-        .select('*')
-        .eq('id', user.id)
-        .maybeSingle();
-
+      const { data: profile } = await sb.from('ga_user_profiles').select('*').eq('id', user.id).maybeSingle();
       currentProfile = profile || {
         full_name: user.email?.split('@')[0] || 'User',
         employee_nik: user.email?.split('@')[0] || '-',
@@ -357,12 +679,13 @@
 
       document.getElementById('auth-view').classList.add('hidden');
       document.getElementById('app-view').classList.remove('hidden');
-      document.getElementById('user-badge').textContent =
-        `${currentProfile.full_name} (${currentProfile.employee_nik}) • ${currentProfile.role}`;
+      const badgeText = `${currentProfile.full_name} (${currentProfile.employee_nik}) • ${currentProfile.role}`;
+      document.getElementById('user-badge-side').textContent = badgeText;
+      document.getElementById('user-badge-top').textContent = badgeText;
 
       const admin = isAdmin();
-      document.getElementById('nav-approval-btn').classList.toggle('hidden', !admin);
-      document.getElementById('th-bk-action').classList.toggle('hidden', !admin);
+      document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !admin));
+      document.querySelectorAll('.th-bk-action').forEach(el => el.classList.toggle('hidden', !admin));
 
       if (currentProfile.must_change_password === true && (currentProfile.role || '').toLowerCase() !== 'super_admin') {
         document.getElementById('force-pwd-modal').classList.remove('hidden');
@@ -370,83 +693,99 @@
         document.getElementById('force-pwd-modal').classList.add('hidden');
       }
 
-      await loadVehicles();
-      await loadBookings();
-      if (admin) await loadAccountRequests();
+      await Promise.all([
+        loadVehicles(),
+        loadBookings(),
+        loadVehicleLogs(),
+        loadInventory(),
+        admin ? loadAssets() : Promise.resolve(),
+        admin ? loadWarranties() : Promise.resolve(),
+        admin ? loadPlans() : Promise.resolve(),
+        admin ? loadAccountRequests() : Promise.resolve()
+      ]);
+      switchModule('dashboard');
     }
 
-    // ==================== WAJIB GANTI PASSWORD ====================
     document.getElementById('force-pwd-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       hideAlert('force-pwd-alert');
       const p1 = document.getElementById('new-pwd').value;
       const p2 = document.getElementById('confirm-pwd').value;
-      if (p1 !== p2) {
-        showAlert('force-pwd-alert', 'Konfirmasi password tidak cocok.');
-        return;
-      }
-
-      const { error: uErr } = await sb.auth.updateUser({ password: p1 });
-      if (uErr) {
-        showAlert('force-pwd-alert', 'Gagal ganti password: ' + uErr.message);
-        return;
-      }
+      if (p1 !== p2) { showAlert('force-pwd-alert', 'Konfirmasi password tidak cocok.'); return; }
+      const { error } = await sb.auth.updateUser({ password: p1 });
+      if (error) { showAlert('force-pwd-alert', 'Gagal ganti password: ' + error.message); return; }
       await sb.from('ga_user_profiles').update({ must_change_password: false }).eq('id', currentUser.id);
       currentProfile.must_change_password = false;
       document.getElementById('force-pwd-modal').classList.add('hidden');
     });
 
-    // ==================== NAVIGASI MODUL ====================
+    // ==================== NAVIGASI ====================
     function switchModule(mod) {
-      ['kendaraan', 'inventaris', 'approval'].forEach(m => {
-        document.getElementById(`mod-${m}`).classList.toggle('hidden', m !== mod);
+      Object.keys(moduleTitles).forEach(m => {
+        document.getElementById(`mod-${m}`)?.classList.toggle('hidden', m !== mod);
       });
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.nav === mod;
-        btn.className = active
-          ? 'nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-red-700 text-white whitespace-nowrap'
-          : 'nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap';
+      document.getElementById('page-title').textContent = moduleTitles[mod] || 'Dashboard GA';
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === mod);
+      });
+    }
+
+    function switchVehicleTab(tab) {
+      ['booking', 'handover', 'service', 'damage'].forEach(t => {
+        document.getElementById(`vtab-${t}`)?.classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.subtab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.vtab === tab);
       });
     }
 
     // ==================== MODUL KENDARAAN ====================
     async function loadVehicles() {
-      const { data } = await sb.from('vehicles').select('plat_nomor, nama_unit').order('nama_unit');
+      const { data } = await sb.from('vehicles').select('*').order('nama_unit');
+      const list = data || [];
+      document.getElementById('kpi-veh-total').textContent = list.length;
+
       const dl = document.getElementById('vehicle-options');
-      if (!dl || !data) return;
-      dl.innerHTML = data.map(v => `<option value="${v.nama_unit} • ${v.plat_nomor}"></option>`).join('');
+      if (dl) dl.innerHTML = list.map(v => `<option value="${v.nama_unit} • ${v.plat_nomor}"></option>`).join('');
+
+      const tbody = document.getElementById('vehicles-tbody');
+      if (tbody) {
+        tbody.innerHTML = list.length === 0
+          ? '<tr><td colspan="7" class="py-4 text-center text-slate-400">Belum ada data kendaraan.</td></tr>'
+          : list.map(v => `
+            <tr>
+              <td class="py-2.5 px-3 font-medium">${v.plat_nomor || '-'}</td>
+              <td class="py-2.5 px-3">${v.nama_unit || '-'}</td>
+              <td class="py-2.5 px-3">${v.km_terkini ?? '-'}</td>
+              <td class="py-2.5 px-3">${fmtDate(v.kir_jatuh_tempo)}</td>
+              <td class="py-2.5 px-3">${fmtDate(v.stnk_jatuh_tempo)}</td>
+              <td class="py-2.5 px-3">${fmtDate(v.servis_berikutnya)}</td>
+              <td class="py-2.5 px-3">${v.status || '-'}</td>
+            </tr>`).join('');
+      }
+
+      const rem = document.getElementById('dash-reminders');
+      if (rem) {
+        const soon = list.slice(0, 5);
+        rem.innerHTML = soon.length === 0
+          ? '<p class="text-slate-400">Tidak ada data kendaraan.</p>'
+          : soon.map(v => `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex justify-between">
+              <span class="font-medium">${v.nama_unit} (${v.plat_nomor})</span>
+              <span class="text-xs text-slate-500">KIR: ${fmtDate(v.kir_jatuh_tempo)} • STNK: ${fmtDate(v.stnk_jatuh_tempo)}</span>
+            </div>`).join('');
+      }
     }
 
     const tglPakaiEl = document.getElementById('bk-tgl-pakai');
     const tglKembaliEl = document.getElementById('bk-tgl-kembali');
-
     tglPakaiEl.addEventListener('change', () => {
-      if (!tglKembaliEl.value || tglKembaliEl.value < tglPakaiEl.value) {
-        tglKembaliEl.value = tglPakaiEl.value;
-      }
+      if (!tglKembaliEl.value || tglKembaliEl.value < tglPakaiEl.value) tglKembaliEl.value = tglPakaiEl.value;
     });
-
-    function fmtDate(d) {
-      if (!d) return '-';
-      const [y, m, day] = String(d).slice(0, 10).split('-');
-      return `${day}/${m}/${y}`;
-    }
-
-    function fmtTime(t) {
-      return t ? String(t).slice(0, 5) : '-';
-    }
-
-    function extractPlat(val) {
-      const parts = val.split('•');
-      return (parts.length > 1 ? parts[parts.length - 1] : val).trim();
-    }
 
     document.getElementById('booking-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       hideAlert('bk-alert');
-
-      const unitRaw = document.getElementById('bk-unit').value.trim();
-      const platNomor = extractPlat(unitRaw);
+      const platNomor = extractPlat(document.getElementById('bk-unit').value.trim());
       const tglPakai = tglPakaiEl.value;
       const jamPakai = document.getElementById('bk-jam-pakai').value;
       const tglKembali = tglKembaliEl.value || tglPakai;
@@ -455,36 +794,27 @@
 
       const startAt = new Date(`${tglPakai}T${jamPakai}:00`).getTime();
       const endAt = new Date(`${tglKembali}T${jamKembali}:00`).getTime();
-
       if (!startAt || !endAt || endAt <= startAt) {
         showAlert('bk-alert', 'Tanggal/jam kembali harus setelah tanggal/jam pakai.');
         return;
       }
 
       const btn = document.getElementById('bk-submit-btn');
-      btn.disabled = true;
-      btn.textContent = 'Memeriksa jadwal...';
-
+      btn.disabled = true; btn.textContent = 'Memeriksa jadwal...';
       try {
         const { data: existing, error: fetchErr } = await sb
           .from('vehicle_bookings')
           .select('id, plat_nomor, tanggal_pakai, tanggal_kembali, jam_pakai, jam_mulai, jam_kembali, jam_selesai, status')
           .ilike('plat_nomor', platNomor)
           .in('status', ['approved', 'disetujui', 'APPROVED']);
-
         if (fetchErr) throw fetchErr;
 
         const isConflict = (existing || []).some(row => {
-          const rStartStr = `${row.tanggal_pakai}T${(row.jam_pakai || row.jam_mulai || '08:00').slice(0, 5)}:00`;
-          const rEndStr = `${row.tanggal_kembali || row.tanggal_pakai}T${(row.jam_kembali || row.jam_selesai || '16:00').slice(0, 5)}:00`;
-          const rStart = new Date(rStartStr).getTime();
-          const rEnd = new Date(rEndStr).getTime();
+          const rStart = new Date(`${row.tanggal_pakai}T${(row.jam_pakai || row.jam_mulai || '08:00').slice(0,5)}:00`).getTime();
+          const rEnd = new Date(`${row.tanggal_kembali || row.tanggal_pakai}T${(row.jam_kembali || row.jam_selesai || '16:00').slice(0,5)}:00`).getTime();
           return startAt < rEnd && endAt > rStart;
         });
-
-        if (isConflict) {
-          throw new Error('Booking bentrok dengan jadwal kendaraan yang sudah APPROVED.');
-        }
+        if (isConflict) throw new Error('Booking bentrok dengan jadwal kendaraan yang sudah APPROVED.');
 
         const kodeBooking = 'BK-' + Date.now().toString().slice(-5);
         const { error: insErr } = await sb.from('vehicle_bookings').insert({
@@ -501,7 +831,6 @@
           tujuan,
           status: 'pending'
         });
-
         if (insErr) throw insErr;
 
         document.getElementById('booking-form').reset();
@@ -512,123 +841,212 @@
       } catch (err) {
         showAlert('bk-alert', err.message || 'Gagal mengirim booking.');
       } finally {
-        btn.disabled = false;
-        btn.textContent = 'Kirim Booking Kendaraan';
+        btn.disabled = false; btn.textContent = 'Kirim Booking Kendaraan';
       }
     });
 
     async function loadBookings() {
       const tbody = document.getElementById('bookings-tbody');
-      const { data, error } = await sb
-        .from('vehicle_bookings')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(50);
+      const { data, error } = await sb.from('vehicle_bookings').select('*').order('created_at', { ascending: false }).limit(50);
+      if (error) { tbody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-red-600">${error.message}</td></tr>`; return; }
+      const list = data || [];
+      const pendingCount = list.filter(r => (r.status || '').toLowerCase() === 'pending').length;
+      document.getElementById('kpi-bk-pending').textContent = pendingCount;
+      document.getElementById('perf-bk').textContent = list.length;
+      const bdg = document.getElementById('badge-bk-pending');
+      if (bdg) { bdg.textContent = pendingCount; bdg.classList.toggle('hidden', pendingCount === 0); }
 
-      if (error) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-red-600">${error.message}</td></tr>`;
-        return;
-      }
-      if (!data || data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">Belum ada data booking kendaraan.</td></tr>`;
-        return;
+      const dashBk = document.getElementById('dash-bookings');
+      if (dashBk) {
+        dashBk.innerHTML = list.length === 0
+          ? '<p class="text-slate-400">Belum ada pengajuan booking.</p>'
+          : list.slice(0, 4).map(r => `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 flex justify-between">
+              <div><div class="font-medium">${r.plat_nomor} • ${r.peminjam_nama}</div><div class="text-xs text-slate-500">${fmtDate(r.tanggal_pakai)} (${fmtTime(r.jam_pakai || r.jam_mulai)}-${fmtTime(r.jam_kembali || r.jam_selesai)})</div></div>
+              <span class="text-xs font-semibold">${r.status || 'pending'}</span>
+            </div>`).join('');
       }
 
+      if (list.length === 0) { tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">Belum ada data booking kendaraan.</td></tr>'; return; }
       const admin = isAdmin();
-      tbody.innerHTML = data.map(row => {
-        const t1 = fmtDate(row.tanggal_pakai);
-        const t2 = fmtDate(row.tanggal_kembali || row.tanggal_pakai);
+      tbody.innerHTML = list.map(row => {
+        const t1 = fmtDate(row.tanggal_pakai), t2 = fmtDate(row.tanggal_kembali || row.tanggal_pakai);
         const periode = t1 === t2 ? t1 : `${t1} - ${t2}`;
         const jam = `${fmtTime(row.jam_pakai || row.jam_mulai)} - ${fmtTime(row.jam_kembali || row.jam_selesai)}`;
         const st = (row.status || 'pending').toLowerCase();
-        const badgeCls = st === 'approved' || st === 'disetujui'
-          ? 'bg-emerald-100 text-emerald-800'
-          : st === 'rejected' || st === 'cancelled'
-          ? 'bg-red-100 text-red-700'
-          : st === 'completed'
-          ? 'bg-slate-200 text-slate-700'
-          : 'bg-amber-100 text-amber-800';
-
-        const actionHtml = admin ? `
-          <td class="py-2.5 px-3 whitespace-nowrap space-x-1">
-            <button onclick="updateBookingStatus('${row.id}', 'approved')" class="px-2 py-1 text-xs rounded bg-emerald-600 text-white hover:bg-emerald-700">ACC</button>
-            <button onclick="updateBookingStatus('${row.id}', 'rejected')" class="px-2 py-1 text-xs rounded bg-red-600 text-white hover:bg-red-700">Tolak</button>
-            <button onclick="updateBookingStatus('${row.id}', 'completed')" class="px-2 py-1 text-xs rounded bg-slate-600 text-white hover:bg-slate-700">Selesai</button>
-          </td>` : '';
-
-        return `
-          <tr>
-            <td class="py-2.5 px-3 font-medium text-slate-900 whitespace-nowrap">${row.plat_nomor || '-'}</td>
-            <td class="py-2.5 px-3 whitespace-nowrap">
-              <div class="text-slate-900">${periode}</div>
-              <div class="text-xs text-slate-500">${jam}</div>
-            </td>
-            <td class="py-2.5 px-3">
-              <div>${row.peminjam_nama || '-'}</div>
-              <div class="text-xs text-slate-500">${row.departemen || '-'}</div>
-            </td>
-            <td class="py-2.5 px-3">${row.tujuan || '-'}</td>
-            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${badgeCls}">${row.status || 'pending'}</span></td>
-            ${actionHtml}
-          </tr>`;
+        const badgeCls = st === 'approved' || st === 'disetujui' ? 'bg-emerald-100 text-emerald-800'
+          : st === 'rejected' || st === 'cancelled' ? 'bg-red-100 text-red-700'
+          : st === 'completed' ? 'bg-slate-200 text-slate-700' : 'bg-amber-100 text-amber-800';
+        const actionHtml = admin ? `<td class="py-2.5 px-3 whitespace-nowrap space-x-1">
+          <button onclick="updateBookingStatus('${row.id}','approved')" class="px-2 py-1 text-xs rounded bg-emerald-600 text-white">ACC</button>
+          <button onclick="updateBookingStatus('${row.id}','rejected')" class="px-2 py-1 text-xs rounded bg-red-600 text-white">Tolak</button>
+          <button onclick="updateBookingStatus('${row.id}','completed')" class="px-2 py-1 text-xs rounded bg-slate-600 text-white">Selesai</button>
+        </td>` : '';
+        return `<tr>
+          <td class="py-2.5 px-3 font-medium whitespace-nowrap">${row.plat_nomor || '-'}</td>
+          <td class="py-2.5 px-3 whitespace-nowrap"><div>${periode}</div><div class="text-xs text-slate-500">${jam}</div></td>
+          <td class="py-2.5 px-3"><div>${row.peminjam_nama || '-'}</div><div class="text-xs text-slate-500">${row.departemen || '-'}</div></td>
+          <td class="py-2.5 px-3">${row.tujuan || '-'}</td>
+          <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${badgeCls}">${row.status || 'pending'}</span></td>
+          ${actionHtml}
+        </tr>`;
       }).join('');
     }
 
     async function updateBookingStatus(id, status) {
       hideAlert('bk-alert');
       const { error } = await sb.from('vehicle_bookings').update({ status }).eq('id', id);
-      if (error) {
-        showAlert('bk-alert', error.message);
-        return;
-      }
+      if (error) { showAlert('bk-alert', error.message); return; }
       await loadBookings();
     }
 
-    // ==================== PERSETUJUAN AKUN (ADMIN) ====================
+    document.getElementById('vehicle-log-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert('vl-alert');
+      const { error } = await sb.from('vehicle_logs').insert({
+        plat_nomor: extractPlat(document.getElementById('vl-plat').value.trim()),
+        jenis_laporan: document.getElementById('vl-jenis').value,
+        pelapor_nama: currentProfile?.full_name || 'Karyawan',
+        kilometer: parseInt(document.getElementById('vl-km').value || '0', 10),
+        indikator_bensin: document.getElementById('vl-bensin').value,
+        p3k_ok: document.getElementById('vl-p3k').checked,
+        dongkrak_ok: document.getElementById('vl-dongkrak').checked,
+        apar_ok: document.getElementById('vl-apar').checked,
+        ban_serep_ok: document.getElementById('vl-ban').checked,
+        catatan: document.getElementById('vl-catatan').value.trim()
+      });
+      if (error) { showAlert('vl-alert', error.message); return; }
+      document.getElementById('vehicle-log-form').reset();
+      showAlert('vl-alert', 'Laporan kondisi kendaraan tersimpan.', 'success');
+      await loadVehicleLogs();
+    });
+
+    async function loadVehicleLogs() {
+      const { data } = await sb.from('vehicle_logs').select('*').order('waktu_lapor', { ascending: false }).limit(30);
+      const list = data || [];
+      const tbody = document.getElementById('vlogs-tbody');
+      if (tbody) tbody.innerHTML = list.length === 0 ? '<tr><td colspan="5" class="py-4 text-center text-slate-400">Belum ada laporan.</td></tr>'
+        : list.map(l => `<tr><td class="py-2 px-3 font-medium">${l.plat_nomor}</td><td class="py-2 px-3">${l.jenis_laporan}</td><td class="py-2 px-3">${l.kilometer}</td><td class="py-2 px-3">${l.indikator_bensin}</td><td class="py-2 px-3">${l.pelapor_nama}</td></tr>`).join('');
+      const dtbody = document.getElementById('vdamage-tbody');
+      if (dtbody) dtbody.innerHTML = list.length === 0 ? '<tr><td colspan="6" class="py-4 text-center text-slate-400">Belum ada checklist.</td></tr>'
+        : list.map(l => `<tr><td class="py-2 px-3 font-medium">${l.plat_nomor}</td><td class="py-2 px-3">${l.p3k_ok ? '✅' : '❌'}</td><td class="py-2 px-3">${l.dongkrak_ok ? '✅' : '❌'}</td><td class="py-2 px-3">${l.apar_ok ? '✅' : '❌'}</td><td class="py-2 px-3">${l.ban_serep_ok ? '✅' : '❌'}</td><td class="py-2 px-3">${l.catatan || '-'}</td></tr>`).join('');
+    }
+
+    // ==================== MODUL INVENTARIS ====================
+    async function loadInventory() {
+      const tbody = document.getElementById('inv-tbody');
+      const { data } = await sb.from('ga_inventory_items').select('*').order('item_name');
+      const list = data || [];
+      const low = list.filter(i => (i.current_stock ?? 0) <= (i.min_stock_alert ?? 5)).length;
+      document.getElementById('kpi-inv-low').textContent = low;
+      tbody.innerHTML = list.length === 0 ? '<tr><td colspan="6" class="py-6 text-center text-slate-400">Belum ada data inventaris.</td></tr>'
+        : list.map(i => `<tr><td class="py-2.5 px-3">${i.item_code}</td><td class="py-2.5 px-3">${i.category}</td><td class="py-2.5 px-3 font-medium">${i.item_name}</td><td class="py-2.5 px-3">${i.variant_size || '-'}</td><td class="py-2.5 px-3">${i.current_stock}</td><td class="py-2.5 px-3">${i.unit}</td></tr>`).join('');
+    }
+
+    // ==================== MODUL ASET & STOCK OPNAME ====================
+    async function openCamera() {
+      const video = document.getElementById('so-video');
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        video.srcObject = cameraStream;
+        video.classList.remove('hidden');
+        document.getElementById('so-snap-btn').classList.remove('hidden');
+      } catch (err) {
+        showAlert('so-alert', 'Gagal membuka kamera: ' + err.message);
+      }
+    }
+    function capturePhoto() {
+      const video = document.getElementById('so-video');
+      const canvas = document.getElementById('so-canvas');
+      canvas.width = video.videoWidth || 640;
+      canvas.height = video.videoHeight || 480;
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+      soPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.7);
+      const prev = document.getElementById('so-preview');
+      prev.src = soPhotoDataUrl; prev.classList.remove('hidden');
+      video.classList.add('hidden');
+      document.getElementById('so-snap-btn').classList.add('hidden');
+      cameraStream?.getTracks().forEach(t => t.stop());
+    }
+
+    document.getElementById('so-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideAlert('so-alert');
+      const { error } = await sb.from('stock_opname_scans').insert({
+        kode_qr: document.getElementById('so-kode').value.trim(),
+        kondisi: document.getElementById('so-kondisi').value,
+        catatan: document.getElementById('so-notes').value.trim(),
+        auditor_nama: currentProfile?.full_name || 'GA',
+        foto_url: soPhotoDataUrl || null
+      });
+      if (error) { showAlert('so-alert', error.message); return; }
+      soPhotoDataUrl = null;
+      document.getElementById('so-preview').classList.add('hidden');
+      document.getElementById('so-form').reset();
+      showAlert('so-alert', 'Hasil Stock Opname tersimpan.', 'success');
+      await loadAssets();
+    });
+
+    async function loadAssets() {
+      const { data } = await sb.from('assets').select('*').limit(50);
+      const { count } = await sb.from('stock_opname_scans').select('*', { count: 'exact', head: true });
+      document.getElementById('perf-so').textContent = count || 0;
+      const list = data || [];
+      document.getElementById('assets-tbody').innerHTML = list.length === 0
+        ? '<tr><td colspan="4" class="py-4 text-center text-slate-400">Belum ada data aset.</td></tr>'
+        : list.map(a => `<tr><td class="py-2 px-3">${a.kode_qr || a.asset_code || '-'}</td><td class="py-2 px-3 font-medium">${a.nama_aset || a.asset_name || '-'}</td><td class="py-2 px-3">${a.outlet_terdaftar || a.current_location || '-'}</td><td class="py-2 px-3">${a.kondisi || a.condition || '-'}</td></tr>`).join('');
+    }
+
+    // ==================== GARANSI & PERENCANAAN ====================
+    async function loadWarranties() {
+      const { data } = await sb.from('ga_warranties').select('*').order('warranty_end');
+      const list = data || [];
+      document.getElementById('warranty-tbody').innerHTML = list.length === 0
+        ? '<tr><td colspan="4" class="py-4 text-center text-slate-400">Belum ada data garansi.</td></tr>'
+        : list.map(w => `<tr><td class="py-2 px-3 font-medium">${w.item_name}</td><td class="py-2 px-3">${w.vendor_name}</td><td class="py-2 px-3">${fmtDate(w.warranty_end)}</td><td class="py-2 px-3">${w.claim_status}</td></tr>`).join('');
+    }
+
+    async function loadPlans() {
+      const { data } = await sb.from('work_plans').select('*').limit(50);
+      const list = data || [];
+      document.getElementById('perf-wp').textContent = list.length;
+      document.getElementById('plans-tbody').innerHTML = list.length === 0
+        ? '<tr><td colspan="5" class="py-4 text-center text-slate-400">Belum ada rencana kerja / tagihan.</td></tr>'
+        : list.map(p => `<tr><td class="py-2 px-3">${p.period_month || '-'}</td><td class="py-2 px-3 font-medium">${p.program_title || p.judul || '-'}</td><td class="py-2 px-3">${p.category || p.kategori || '-'}</td><td class="py-2 px-3">${p.pic_ga || '-'}</td><td class="py-2 px-3">${p.status || '-'}</td></tr>`).join('');
+    }
+
+    // ==================== PERSETUJUAN AKUN ====================
     async function loadAccountRequests() {
       const tbody = document.getElementById('approval-tbody');
-      const { data, error } = await sb
-        .from('ga_account_requests')
-        .select('*')
-        .order('created_at', { ascending: false });
+      const { data, error } = await sb.from('ga_account_requests').select('*').order('created_at', { ascending: false });
+      if (error) { tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-red-600">${error.message}</td></tr>`; return; }
+      const list = data || [];
+      const pending = list.filter(r => (r.status || '').toLowerCase() === 'pending').length;
+      document.getElementById('kpi-acc-pending').textContent = pending;
+      const bdg = document.getElementById('badge-acc-pending');
+      if (bdg) { bdg.textContent = pending; bdg.classList.toggle('hidden', pending === 0); }
 
-      if (error) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-red-600">${error.message}</td></tr>`;
-        return;
-      }
-      if (!data || data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">Belum ada pengajuan akun.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = data.map(r => `
-        <tr>
+      tbody.innerHTML = list.length === 0 ? '<tr><td colspan="5" class="py-6 text-center text-slate-400">Belum ada pengajuan akun.</td></tr>'
+        : list.map(r => `<tr>
           <td class="py-2.5 px-3 font-medium">${r.employee_nik}</td>
           <td class="py-2.5 px-3">${r.full_name}</td>
           <td class="py-2.5 px-3">${r.department || '-'}</td>
           <td class="py-2.5 px-3">${r.status || 'pending'}</td>
-          <td class="py-2.5 px-3">
-            ${(r.status || '').toLowerCase() === 'pending'
-              ? `<button onclick="approveAccount('${r.id}')" class="px-3 py-1 text-xs font-semibold rounded bg-emerald-600 text-white hover:bg-emerald-700">ACC</button>`
-              : `<span class="text-xs text-slate-400">-</span>`}
-          </td>
+          <td class="py-2.5 px-3">${(r.status || '').toLowerCase() === 'pending'
+            ? `<button onclick="approveAccount('${r.id}')" class="px-3 py-1 text-xs font-semibold rounded bg-emerald-600 text-white">ACC</button>`
+            : '<span class="text-xs text-slate-400">-</span>'}</td>
         </tr>`).join('');
     }
 
     async function approveAccount(id) {
       const { error } = await sb.from('ga_account_requests').update({ status: 'approved' }).eq('id', id);
-      if (error) {
-        alert('Gagal ACC: ' + error.message);
-        return;
-      }
+      if (error) { alert('Gagal ACC: ' + error.message); return; }
       await loadAccountRequests();
     }
 
-    // ==================== CEK SESI AWAL ====================
+    // ==================== AUTO-START ====================
     (async () => {
       const { data: { session } } = await sb.auth.getSession();
-      if (session?.user) {
-        await initSession(session.user);
-      }
+      if (session?.user) await initSession(session.user);
     })();
   </script>
 </body>
