@@ -1073,6 +1073,55 @@
         <!-- PANEL 3: INVENTARIS (ATK, SERAGAM OUTLET, NON-ASET) -->
         <div id="mod-inventaris" class="card module-panel hidden">
           <h3 style="margin:0 0 6px;">Manajemen Inventaris (ATK & Seragam Outlet)</h3>
+          <div id="inv-stock-add-box" class="admin-only-block" style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px; background:#faf8f5;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <div>
+                <h4 style="margin:0;">Tambah / Update Stok ATK & Seragam Outlet (Khusus Super Admin / GA)</h4>
+                <div style="font-size:12px; color:var(--muted);">Kelola stok langsung dari dashboard dan sinkronkan otomatis saat pengajuan di-ACC.</div>
+              </div>
+              <span id="inv-stock-count" class="badge badge-approved">0 Item Stok</span>
+            </div>
+            <form onsubmit="submitInventoryStock(event)" class="grid-4" style="margin:0;">
+              <div class="form-group" style="margin:0;">
+                <label for="stk-cat">Kategori</label>
+                <select id="stk-cat">
+                  <option value="ATK">ATK</option>
+                  <option value="Seragam Outlet">Seragam Outlet</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label for="stk-name">Nama Barang / Jenis Seragam</label>
+                <input type="text" id="stk-name" placeholder="Contoh: Kertas Struk / Seragam Crew" required />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label for="stk-size">Ukuran (Opsional untuk ATK)</label>
+                <input type="text" id="stk-size" placeholder="S / M / L / XL / XXL atau -" />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label for="stk-qty">Tambah Stok (Qty)</label>
+                <input type="number" id="stk-qty" min="1" value="10" required />
+              </div>
+              <div style="grid-column: 1 / -1; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <button type="submit" id="btn-save-inv-stock" class="btn btn-gold">+ Tambah Stok</button>
+                <span id="stk-msg" class="alert hidden" style="margin:0;"></span>
+              </div>
+            </form>
+            <div class="table-wrap" style="margin-top:12px; max-height:190px; overflow-y:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kategori</th>
+                    <th>Nama / Ukuran</th>
+                    <th>Stok Tersedia</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-inv-stock">
+                  <tr><td colspan="3">Memuat daftar stok...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <div class="sub-tabs">
             <button type="button" class="sub-btn active" onclick="selectInvCategory('ATK', this)">📝 ATK</button>
             <button type="button" class="sub-btn" onclick="selectInvCategory('Seragam Outlet', this)">👔 Seragam Outlet</button>
@@ -1137,6 +1186,38 @@
               <div class="stat-label">Total Riwayat Pemakaian</div>
               <div id="total-booking-val" class="stat-val">0</div>
             </div>
+          </div>
+
+          <div id="veh-master-add-box" class="admin-only-block" style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:14px; background:#faf8f5;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <div>
+                <h4 style="margin:0;">Tambah / Update Unit Armada (Khusus Super Admin / GA)</h4>
+                <div style="font-size:12px; color:var(--muted);">Daftarkan unit baru langsung dari dashboard agar otomatis masuk ke pilihan booking & serah terima.</div>
+              </div>
+              <span id="veh-master-count" class="badge badge-approved">0 Unit</span>
+            </div>
+            <form onsubmit="submitVehicleMaster(event)" class="grid-4" style="margin:0;">
+              <div class="form-group" style="margin:0;">
+                <label for="veh-master-name">Nama Unit</label>
+                <input type="text" id="veh-master-name" placeholder="Contoh: Gran Max Box" required />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label for="veh-master-plate">Plat Nomor</label>
+                <input type="text" id="veh-master-plate" placeholder="Contoh: L 8821 MP" required />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label for="veh-master-loc">Lokasi / Base</label>
+                <input type="text" id="veh-master-loc" placeholder="Contoh: HO / TC Rungkut" />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label for="veh-master-km">KM Awal / Terkini</label>
+                <input type="number" id="veh-master-km" min="0" value="0" />
+              </div>
+              <div style="grid-column: 1 / -1; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <button type="submit" id="btn-save-veh-master" class="btn btn-primary">+ Simpan Unit Kendaraan</button>
+                <span id="veh-master-msg" class="alert hidden" style="margin:0;"></span>
+              </div>
+            </form>
           </div>
 
           <div class="sub-tabs">
@@ -3073,6 +3154,7 @@
     }
 
     async function loadInventoryRequests() {
+      await loadInventoryStock();
       const tbody = document.getElementById('tbody-inventory');
       const { data, error } = await supabaseClient
         .from('atk_requests')
@@ -3135,13 +3217,223 @@
       await loadInventoryRequests();
     }
 
+    let cacheInvStock = [];
+    let cacheVehicleMaster = [];
+
+    function parseStockPlanRow(row) {
+      const title = String(row.program_title || row.title || '');
+      if (!title.startsWith('[STOK_INV]')) return null;
+      const parts = title.replace('[STOK_INV]', '').split('|');
+      return {
+        id: row.id,
+        category: (parts[0] || 'ATK').trim(),
+        item_name: (parts[1] || '-').trim(),
+        variant_size: (parts[2] || '-').trim(),
+        stock: Number(parts[3] || 0),
+      };
+    }
+
+    async function loadInventoryStock() {
+      const tbody = document.getElementById('tbody-inv-stock');
+      const countEl = document.getElementById('inv-stock-count');
+      let items = [];
+
+      const { data: atkData, error: atkErr } = await supabaseClient.from('atk_items').select('*').limit(300);
+      if (!atkErr && Array.isArray(atkData) && atkData.length) {
+        items = atkData.map((r) => ({
+          id: r.id,
+          category: r.kategori || r.category || 'ATK',
+          item_name: r.nama_barang || r.item_name || '-',
+          variant_size: r.ukuran || r.variant_size || '-',
+          stock: Number(r.stok_tersedia ?? r.current_stock ?? 0),
+        }));
+      }
+
+      const { data: planData } = await supabaseClient
+        .from('work_plans')
+        .select('*')
+        .ilike('program_title', '[STOK_INV]%')
+        .limit(300);
+
+      const planItems = (planData || []).map(parseStockPlanRow).filter(Boolean);
+      const mergedMap = new Map();
+      [...items, ...planItems].forEach((it) => {
+        const key = `${it.category.toLowerCase()}|${it.item_name.toLowerCase()}|${it.variant_size.toLowerCase()}`;
+        if (mergedMap.has(key)) {
+          mergedMap.get(key).stock += Number(it.stock || 0);
+        } else {
+          mergedMap.set(key, { ...it });
+        }
+      });
+
+      cacheInvStock = Array.from(mergedMap.values());
+      if (countEl) countEl.textContent = `${cacheInvStock.length} Item Stok`;
+      if (!tbody) return;
+
+      if (!cacheInvStock.length) {
+        tbody.innerHTML = '<tr><td colspan="3">Belum ada stok ATK/Seragam tercatat. Gunakan form di atas untuk menambah.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = cacheInvStock.map((it) => `
+        <tr>
+          <td><span class="badge badge-pending">${escapeHtml(it.category)}</span></td>
+          <td><strong>${escapeHtml(it.item_name)}</strong> <span style="color:var(--muted);font-size:12px;">(${escapeHtml(it.variant_size)})</span></td>
+          <td><strong>${Number(it.stock || 0).toLocaleString('id-ID')}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    async function submitInventoryStock(e) {
+      e.preventDefault();
+      if (!isEffectiveAdmin()) return;
+      hideAlert('stk-msg');
+      const btn = document.getElementById('btn-save-inv-stock');
+      const category = document.getElementById('stk-cat').value;
+      const itemName = document.getElementById('stk-name').value.trim();
+      const variantSize = (document.getElementById('stk-size').value || '-').trim();
+      const addQty = Number(document.getElementById('stk-qty').value || 0);
+
+      if (!itemName || addQty <= 0) {
+        showAlert('stk-msg', 'Nama barang dan jumlah stok wajib diisi.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        let savedInAtkItems = false;
+        const { data: existingRows, error: findErr } = await supabaseClient
+          .from('atk_items')
+          .select('*')
+          .ilike('nama_barang', itemName)
+          .limit(5);
+
+        if (!findErr) {
+          const match = (existingRows || []).find(
+            (r) => String(r.ukuran || r.variant_size || '-').trim().toLowerCase() === variantSize.toLowerCase()
+          );
+          if (match) {
+            const nextStock = Number(match.stok_tersedia ?? match.current_stock ?? 0) + addQty;
+            const { error: updErr } = await supabaseClient
+              .from('atk_items')
+              .update({ stok_tersedia: nextStock })
+              .eq('id', match.id);
+            savedInAtkItems = !updErr;
+          } else {
+            const code = `${category === 'Seragam Outlet' ? 'SRG' : 'ATK'}-${Date.now().toString().slice(-6)}`;
+            const { error: insErr } = await supabaseClient.from('atk_items').insert({
+              kode_barang: code,
+              nama_barang: itemName,
+              kategori: category,
+              ukuran: variantSize,
+              stok_tersedia: addQty,
+              stok_minimum: 5,
+              satuan: 'pcs',
+            });
+            savedInAtkItems = !insErr;
+          }
+        }
+
+        if (!savedInAtkItems) {
+          const title = `[STOK_INV]${category}|${itemName}|${variantSize}|${addQty}`;
+          const { error: planErr } = await supabaseClient.from('work_plans').insert({
+            program_title: title,
+            pic_ga: getOfficerDisplayName(),
+            target_date: new Date().toISOString().slice(0, 10),
+            item_type: 'Stok Inventaris',
+            status: 'Stok Inventaris',
+          });
+          if (planErr) {
+            showAlert('stk-msg', 'Gagal menambah stok: ' + planErr.message);
+            return;
+          }
+        }
+
+        e.target.reset();
+        document.getElementById('stk-qty').value = '10';
+        showAlert('stk-msg', `+${addQty} stok ${category} (${itemName}) berhasil ditambahkan.`, false);
+        await loadInventoryStock();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '+ Tambah Stok';
+      }
+    }
+
     async function approveInventory(id) {
+      const reqRow = (cacheInventory || []).find((r) => String(r.id) === String(id));
       const { error } = await supabaseClient.from('atk_requests').update({ status: 'approved' }).eq('id', id);
       if (error) {
         alert('Gagal ACC barang: ' + error.message);
         return;
       }
+      if (reqRow) {
+        const qty = Number(reqRow.quantity || 0);
+        const itemName = String(reqRow.item_name || '').trim();
+        const { data: rows } = await supabaseClient.from('atk_items').select('*').ilike('nama_barang', itemName).limit(1);
+        if (rows && rows[0] && qty > 0) {
+          const current = Number(rows[0].stok_tersedia ?? rows[0].current_stock ?? 0);
+          await supabaseClient.from('atk_items').update({ stok_tersedia: Math.max(0, current - qty) }).eq('id', rows[0].id);
+        }
+      }
       await loadInventoryRequests();
+      await loadInventoryStock();
+    }
+
+    async function loadVehicleMaster() {
+      const countEl = document.getElementById('veh-master-count');
+      const { data, error } = await supabaseClient.from('vehicles').select('*').limit(300);
+      if (!error && Array.isArray(data)) {
+        cacheVehicleMaster = data;
+      } else {
+        cacheVehicleMaster = [];
+      }
+      if (countEl) countEl.textContent = `${cacheVehicleMaster.length} Unit`;
+    }
+
+    async function submitVehicleMaster(e) {
+      e.preventDefault();
+      if (!isEffectiveAdmin()) return;
+      hideAlert('veh-master-msg');
+      const btn = document.getElementById('btn-save-veh-master');
+      const unitName = document.getElementById('veh-master-name').value.trim();
+      const plate = document.getElementById('veh-master-plate').value.trim().toUpperCase();
+      const baseLoc = (document.getElementById('veh-master-loc').value || '-').trim();
+      const kmNow = Number(document.getElementById('veh-master-km').value || 0);
+
+      if (!unitName || !plate) {
+        showAlert('veh-master-msg', 'Nama unit dan plat nomor wajib diisi.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      try {
+        const payload = {
+          plat_nomor: plate,
+          nama_unit: unitName,
+          lokasi_base: baseLoc,
+          km_terkini: kmNow,
+          status: 'Tersedia',
+        };
+        const { error } = await supabaseClient.from('vehicles').upsert(payload, { onConflict: 'plat_nomor' });
+        if (error) {
+          showAlert('veh-master-msg', 'Gagal menyimpan unit ke tabel vehicles: ' + error.message);
+          return;
+        }
+        const label = `${unitName} • ${plate}`;
+        ['book-only-unit', 'book-unit', 'srv-unit', 'iss-unit'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && !el.value) el.value = label;
+        });
+        e.target.reset();
+        document.getElementById('veh-master-km').value = '0';
+        showAlert('veh-master-msg', `Unit ${label} berhasil disimpan.`, false);
+        await loadVehicleBookings();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '+ Simpan Unit Kendaraan';
+      }
     }
 
     // KENDARAAN (BOOKING, PENGAMBILAN/PENGEMBALIAN, SERVIS KM, KERUSAKAN & ALAT STANDAR)
@@ -3187,6 +3479,10 @@
       (cacheBookings || []).forEach((r) => r.vehicle_name && names.add(String(r.vehicle_name).trim()));
       (cacheVehicleHandovers || []).forEach((r) => r.vehicle_name && names.add(String(r.vehicle_name).trim()));
       (cacheVehicleServices || []).forEach((r) => r.vehicle_name && names.add(String(r.vehicle_name).trim()));
+      (cacheVehicleMaster || []).forEach((r) => {
+        const label = `${r.nama_unit || 'Unit'} • ${r.plat_nomor || ''}`.trim();
+        if (label) names.add(label);
+      });
       dl.innerHTML = Array.from(names).map((n) => `<option value="${escapeHtml(n)}"></option>`).join('');
     }
 
@@ -3274,7 +3570,7 @@
           : '<tr><td colspan="4">Belum ada booking kendaraan.</td></tr>';
       }
 
-      await Promise.all([loadVehicleHandovers(), loadVehicleServices(), loadVehicleIssues()]);
+      await Promise.all([loadVehicleMaster(), loadVehicleHandovers(), loadVehicleServices(), loadVehicleIssues()]);
       const latestRows = updateLatestOdometerDisplay(cacheBookings);
       const latestKm = latestRows?.length ? Number(latestRows[0].odometer_km || 0) : 0;
       updateServiceAlertSummary(latestKm);
