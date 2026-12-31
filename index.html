@@ -611,6 +611,51 @@
       display: block;
     }
 
+    /* Pemisahan Tampilan: Pengguna / Outlet vs Super Admin */
+    body.user-view-mode .sidebar {
+      background: linear-gradient(180deg, #1f2937 0%, #374151 100%);
+    }
+    body.user-view-mode .nav-item.active {
+      background: #fef3c7;
+      color: #111827;
+    }
+    body.user-view-mode .hero-banner {
+      background: linear-gradient(100deg, #f3f4f6 0%, #e5e7eb 60%, #fde68a 100%);
+      border-color: #d1d5db;
+    }
+    body.user-view-mode .hero-banner h2 {
+      color: #111827;
+    }
+    body.user-view-mode .hero-pill {
+      background: #374151;
+      color: #fef3c7;
+    }
+    body.user-view-mode .stat-box {
+      border-left-color: #4b5563;
+    }
+    body.user-view-mode .stat-val {
+      color: #111827;
+    }
+    body.user-view-mode .badge-role {
+      background: #e5e7eb;
+      color: #111827;
+      border-color: #9ca3af;
+    }
+    .user-mode-banner {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
   </style>
 </head>
 <body>
@@ -710,10 +755,14 @@
       <div class="content-wrap">
         <div class="hero-banner">
           <div>
-            <h2>Halo, GA Team & Operasional! — Manage, Monitor, Control</h2>
-            <p>Pusat kendali operasional General Affair 58 • Scan QR Stock Opname, Armada, Inventaris & Perencanaan.</p>
+            <h2 id="hero-title">Halo, GA Team & Operasional! — Manage, Monitor, Control</h2>
+            <p id="hero-subtitle">Pusat kendali operasional General Affair 58 • Scan QR Stock Opname, Armada, Inventaris & Perencanaan.</p>
           </div>
-          <span class="hero-pill">General Affair 58</span>
+          <span id="hero-pill" class="hero-pill">General Affair 58</span>
+        </div>
+        <div id="user-mode-banner" class="user-mode-banner hidden">
+          <span><strong>Mode Karyawan / Outlet:</strong> Hanya menampilkan menu operasional harian (Scan SO, Booking & Serah Terima Kendaraan, Pengajuan ATK/Seragam).</span>
+          <button type="button" id="btn-back-admin-view" class="btn btn-outline hidden" onclick="switchPreviewRole('actual')">Kembali ke Mode Super Admin</button>
         </div>
 
         <!-- PANEL 0: RINGKASAN DASHBOARD -->
@@ -742,8 +791,8 @@
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <button type="button" class="btn btn-primary" onclick="switchModule('aset', true)">📷 Mulai Scan QR Stock Opname</button>
               <button type="button" class="btn btn-outline" onclick="switchModule('kendaraan')">🚗 Update Spidometer / Booking Mobil</button>
-              <button type="button" class="btn btn-outline" onclick="switchModule('inventaris')">📦 Ajukan ATK / Seragam / Non-Aset</button>
-              <button type="button" class="btn btn-outline" onclick="switchModule('perencanaan')">📅 Rekap Tagihan & Rencana Kerja</button>
+              <button type="button" class="btn btn-outline" onclick="switchModule('inventaris')">📦 Ajukan ATK / Seragam</button>
+              <button type="button" class="btn btn-outline admin-only-block" onclick="switchModule('perencanaan')">📅 Rekap Tagihan & Rencana Kerja</button>
             </div>
           </div>
         </div>
@@ -1457,7 +1506,7 @@
     <button type="button" data-mod="aset" onclick="switchModule('aset', true)">Scan SO</button>
     <button type="button" data-mod="inventaris" onclick="switchModule('inventaris')">Barang</button>
     <button type="button" data-mod="kendaraan" onclick="switchModule('kendaraan')">Mobil</button>
-    <button type="button" data-mod="perencanaan" onclick="switchModule('perencanaan')">Tagihan</button>
+    <button type="button" data-mod="perencanaan" class="admin-only-nav" onclick="switchModule('perencanaan')">Tagihan</button>
   </nav>
 
   <!-- MODAL WAJIB GANTI PASSWORD -->
@@ -1775,13 +1824,44 @@
     function applyRoleVisibility() {
       const adminMode = isEffectiveAdmin();
       const effRole = getEffectiveRole();
+      const isUserPreview = isSuperAdminUser() && previewRoleOverride === 'user';
+
+      document.body.classList.toggle('user-view-mode', !adminMode);
+
       const previewSel = document.getElementById('preview-role-select');
       if (previewSel) {
         previewSel.classList.toggle('hidden', !isSuperAdminUser());
       }
 
       document.getElementById('role-badge').textContent =
-        previewRoleOverride === 'user' ? 'USER (PRATINJAU)' : effRole.toUpperCase();
+        isUserPreview ? 'USER (PRATINJAU)' : effRole.toUpperCase();
+
+      const heroTitle = document.getElementById('hero-title');
+      const heroSub = document.getElementById('hero-subtitle');
+      const heroPill = document.getElementById('hero-pill');
+      if (adminMode) {
+        if (heroTitle) heroTitle.textContent = 'Halo, Super Admin / GA Team! — Full Control & Monitoring';
+        if (heroSub) heroSub.textContent = 'Akses penuh: Master Aset, Cetak Label QR, Garansi, Persetujuan Akun, Laporan Kinerja & Operasional.';
+        if (heroPill) heroPill.textContent = 'SUPER ADMIN • GA 58';
+      } else {
+        if (heroTitle) heroTitle.textContent = 'Portal Karyawan & Outlet — Operasional Harian';
+        if (heroSub) heroSub.textContent = 'Fokus kerja outlet: Scan QR Stock Opname, Booking & Serah Terima Kendaraan, dan Pengajuan ATK/Seragam.';
+        if (heroPill) heroPill.textContent = 'MODE PENGGUNA';
+      }
+
+      const userBanner = document.getElementById('user-mode-banner');
+      const btnBackAdmin = document.getElementById('btn-back-admin-view');
+      if (userBanner) userBanner.classList.toggle('hidden', adminMode);
+      if (btnBackAdmin) btnBackAdmin.classList.toggle('hidden', !isUserPreview);
+
+      // Sembunyikan menu khusus pengelola/admin pada tampilan pengguna
+      const adminOnlyNavs = ['garansi', 'perencanaan', 'kinerja', 'akun'];
+      document.querySelectorAll('.nav-item, .mobile-bottom-nav button').forEach((btn) => {
+        const mod = btn.dataset.mod;
+        if (adminOnlyNavs.includes(mod)) {
+          btn.classList.toggle('hidden', !adminMode);
+        }
+      });
 
       document.getElementById('nav-akun-btn').classList.toggle('hidden', !adminMode);
       document.getElementById('th-book-aksi').classList.toggle('hidden', !adminMode);
@@ -1792,6 +1872,9 @@
 
       if (!adminMode) {
         switchAssetSubTab('so');
+        if (adminOnlyNavs.includes(activeModule)) {
+          switchModule('dashboard');
+        }
       }
     }
 
@@ -1872,6 +1955,9 @@
       }
 
       await loadMasterAssets();
+      if (!isEffectiveAdmin() && ['garansi', 'perencanaan', 'kinerja', 'akun'].includes(activeModule)) {
+        activeModule = 'dashboard';
+      }
       await refreshActiveView();
     }
 
@@ -1902,7 +1988,8 @@
         if (currentUser?.id) {
           await supabaseClient.from('ga_user_profiles').update({ must_change_password: false }).eq('id', currentUser.id);
         }
-        document.getElementById('force-pw-modal').classList.add('hidden');
+        document.body.classList.remove('user-view-mode');
+      document.getElementById('force-pw-modal').classList.add('hidden');
         alert('Password baru berhasil disimpan!');
       } catch (err) {
         showAlert('force-pw-msg', 'Terjadi kesalahan: ' + err.message);
@@ -1944,7 +2031,10 @@
     }
 
     async function switchModule(modKey, autoOpenCamera = false) {
-      if (modKey === 'akun' && !isEffectiveAdmin()) return;
+      const adminOnlyMods = ['garansi', 'perencanaan', 'kinerja', 'akun'];
+      if (adminOnlyMods.includes(modKey) && !isEffectiveAdmin()) {
+        modKey = 'dashboard';
+      }
       if (modKey !== 'aset' && isScannerRunning) {
         await stopQrScanner();
       }
